@@ -1,8 +1,8 @@
 # Packaging — Course intro (Angular AI Engineer)
 
 **File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE00-Course-Intro.mp4`
-**Thumbnail:** `lessons/L00-intro/thumbnail/AAE0_intro_thumb.png` (1280×720)
-**Thumbnail text:** ANGULAR / AI ENGINEER · chip "OpenAI + Claude · RAG · MCP" · pill "NEW SERIES · 36 LESSONS" · a code card with the real triage run.
+**Thumbnail:** `lessons/L00-intro/thumbnail/AAE0_intro_thumb_yt.png` (1280×720, scaled from the chosen design `AAE0_intro_thumb_n.png`, 1344×756)
+**Thumbnail text:** pill "12 MODULES • 36 LESSONS" · ANGULAR / AI ENGINEER · chip "OpenAI + Claude • RAG • MCP" · "AI Learning Stack" · Angular shield · roadmap card M01–M12.
 
 ## Title
 Angular AI Engineer: Build Production AI Apps with OpenAI, Claude, RAG & MCP | Course Intro
