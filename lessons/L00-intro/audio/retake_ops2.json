@@ -1,0 +1,5 @@
+[
+ {"op": "replace", "start": 397.26, "end": 399.52, "text": "The server log records the first delta,"},
+ {"op": "replace", "start": 473.50, "end": 476.52, "text": "re-tries, loading and error states."},
+ {"op": "replace", "start": 600.04, "end": 606.40, "text": "We bring Open A I, Clawed, rag, tools, M C P, and bounded agents together,"}
+]

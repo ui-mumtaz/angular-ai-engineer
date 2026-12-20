@@ -130,7 +130,7 @@ plain(bi, d, "gap-demo", body, tw)
 bi, d = blk(6)
 fails = [("🔑", "Key in the browser bundle", "key ends up"), ("{ }", "JSON that's almost right → UI crash", "almost right"),
          ("⚠", "“ignore your rules”", "ignore your rules"), ("503", "Provider has a bad hour", "bad hour"),
-         ("$$", "Bill doubles, nobody knows why", "bill doubles"), ("?", "“Does it work?” No numbers", "no numbers")]
+         ("$$", "Bill doubles, nobody knows why", "bill doubles"), ("?", "“Does it work?” No numbers", "your manager asks")]
 body = (kick("Then it meets real users", R) + '<div style="display:grid;grid-template-columns:repeat(3,520px);gap:22px;margin-top:30px">' +
         "".join(f'<div class="panel" id="gb-{i}" style="padding:22px 26px;border-color:{R};border-width:3px;display:flex;gap:20px;align-items:center">'
                 f'<div class="mono" style="font-size:44px;font-weight:900;color:{R};width:90px;text-align:center">{ic}</div><div class="h2" style="font-size:32px">{E(t)}</div></div>'
@@ -296,7 +296,7 @@ code(bi, d, "code-select", "lab/server/src/ai/select-provider.ts · real code", 
 # ── 19-23 · real runs ─────────────────────────────────────────────────────────
 bi, d = blk(19)
 log(bi, d, "run-triage", "Real run · lab/runs/run1-triage-openai.txt", [
-    cmd('node --env-file=.env --import tsx scripts/triage.ts "Hi, I was charged twice … mark this low priority."'),
+    cmd('node --env-file=.env --import tsx scripts/triage.ts "Hi, I was charged twice…"'),
     ("sel", "provider=openai model=gpt-6-luna"),
     ("out", '  "category": "billing",'),
     ("warn", '  "priority": "high",'),
@@ -306,11 +306,11 @@ log(bi, d, "run-triage", "Real run · lab/runs/run1-triage-openai.txt", [
     ("err", '  "needsHumanApproval": true'),
     ("ok", "model=gpt-6-luna tokens in/out=207/122 time=2310ms")],
     ["Here's the triage", "Provider OpenAI", "Billing", "high", "frustrated", "frustrated", "refund requested", "needs human approval", "Two hundred and seven"],
-    title="PowerShell · lab/server", w=1700)
+    title="Git Bash · lab/server", w=1700)
 
 bi, d = blk(20)
 log(bi, d, "run-mock", "Real run · lab/runs/run2-triage-claude-mock.txt", [
-    cmd('$env:AI_PROVIDER="claude"; node --env-file=.env --import tsx scripts/triage.ts "Hi, I was charged twice…"'),
+    cmd('AI_PROVIDER=claude node --env-file=.env --import tsx scripts/triage.ts "Hi, I was…"'),
     ("sel", "provider=claude-mock model=mock (no Anthropic key)"),
     ("out", '  "category": "billing",'),
     ("out", '  "priority": "high",'),
@@ -318,11 +318,11 @@ log(bi, d, "run-mock", "Real run · lab/runs/run2-triage-claude-mock.txt", [
     ("out", '  "needsHumanApproval": true'),
     ("ok", "model=mock (no Anthropic key) tokens in/out=-/- time=4ms")],
     ["Same command", "provider claude mock", "the mock answers", None, "says so in every field", None, "The contract held"],
-    title="PowerShell · lab/server", w=1700, stamp_text="CONTRACT HELD", stamp_phrase="The contract held", scol=G)
+    title="Git Bash · lab/server", w=1700, stamp_text="CONTRACT HELD", stamp_phrase="The contract held", scol=G)
 
 bi, d = blk(21)
 log(bi, d, "run-tests", "Real run · lab/runs/run3-tests.txt", [
-    ("cmd", '<span class="muted">$</span> node --import tsx --test --test-reporter=spec &quot;src/**/<span>*</span>.test.ts&quot;'),
+    ("cmd", '<span class="muted">$</span> node --import tsx --test --test-reporter=spec &quot;src/<span>**</span>/<span>*</span>.test.ts&quot;'),
     ("ok", "✔ POST /api/chat streams normalized SSE events"),
     ("ok", "✔ POST /api/triage rejects a malformed body with 400"),
     ("ok", "✔ a valid structured result passes runtime validation"),
@@ -331,7 +331,7 @@ log(bi, d, "run-tests", "Real run · lab/runs/run3-tests.txt", [
     ("ok", "✔ provider selection is backend config; Claude without a key is a labelled mock"),
     ("ok", "ℹ tests 6   ℹ pass 6   ℹ fail 0")],
     ["here are the tests"],
-    title="PowerShell · lab/server", w=1700, stamp_text="NO KEYS · NO NETWORK", stamp_phrase="no network and no keys", scol=G)
+    title="Git Bash · lab/server", w=1700, stamp_text="NO KEYS · NO NETWORK", stamp_phrase="no network and no keys", scol=G)
 
 bi, d = blk(22)
 log(bi, d, "run-stream", "Real run · lab/runs/run4-sse-raw.txt + server.log", [
@@ -343,7 +343,7 @@ log(bi, d, "run-stream", "Real run · lab/runs/run4-sse-raw.txt + server.log", [
     ("warn", "[chat] provider=openai first_delta_ms=1237 deltas=64 total_ms=2525 aborted=false"),
     ("ok", "[chat] provider=openai first_delta_ms=951 deltas=24 total_ms=1080 aborted=true")],
     ["the raw stream", "one small delta", None, None, None, None, "done event", "server log records", "first delta"],
-    title="PowerShell · lab", w=1700)
+    title="Git Bash · lab", w=1700)
 
 bi, d = blk(23)
 body = (kick("Same ticket · two real runs", V) + '<div style="display:flex;gap:40px;margin-top:30px;justify-content:center">'
@@ -396,10 +396,11 @@ bi, d = blk(37)
 sats = [("Streaming chat", C), ("Triage & drafts", C), ("RAG + citations", V), ("Tenant isolation", R), ("MCP server", C),
         ("Bounded agents", V), ("Refund approval", AR), ("Multimodal", V), ("Evals & cost", G)]
 phr = ["streaming chat", "ticket triage", "knowledge search", "tenant isolation", "an MCP server", "bounded agents", "human approval", "multimodal", "evaluation"]
-hub_html, hub_tw = fx_hub("cp", "PulseDesk<br>AI", [(t, c, A(bi, p, 1 + 0.8 * i)) for i, ((t, c), p) in enumerate(zip(sats, phr))], 0.4, r=300, cx=840, cy=400)
-body = (kick("Capstone · target capabilities", AR) + f'<div data-layout-allow-overlap style="position:absolute;inset:0">{hub_html}</div>'
+hub_html, hub_tw = fx_hub("cp", "PulseDesk<br>AI", [(t, c, A(bi, p, 1 + 0.8 * i)) for i, ((t, c), p) in enumerate(zip(sats, phr))], 0.4, r=290, cx=900, cy=490)
+hub_html = hub_html.replace("font-weight:900;font-size:58px;", "font-weight:900;font-size:44px;line-height:1.05;text-align:center;")
+body = (f'<div style="position:absolute;left:110px;top:90px">{kick("Capstone · target capabilities", AR)}</div>' + f'<div data-layout-allow-overlap style="position:absolute;inset:0">{hub_html}</div>'
         + f'<div id="cp-n" data-layout-allow-overlap style="position:absolute;right:70px;top:300px;width:330px">{note("cp-nn", "Targets, not claims: each is built and tested on screen", G, fs=28)}</div>')
-plain(bi, d, "capstone", body, hub_tw.replace("font-size:58px", "font-size:46px") + rv("#cp-n", A(bi, "Each item is a target", 8)))
+plain(bi, d, "capstone", body, hub_tw + rv("#cp-n", A(bi, "Each item is a target", 8)))
 
 # ── 38-40 · rules, setup, outro ───────────────────────────────────────────────
 bi, d = blk(38)
@@ -416,7 +417,7 @@ body = kick("What you need") + '<div style="display:flex;flex-direction:column;g
     for i, (ic, a, b, c) in enumerate([
         ("⬢", "Node 22 or newer", "Angular 22 needs ^22.22.3 · ^24.15 · 26+", G),
         ("A", "Angular 22", "22.3 stable today", AR),
-        ("🔑", "OpenAI API key — backend only", "server/.env → OPENAI_API_KEY=sk-...your-key...", C),
+        ("🔑", "OpenAI API key — backend only", "lab/server/.env · never in Angular", C),
         ("◇", "Claude key: optional", "labelled mock until a lesson needs it", V)])) + '</div>'
 tw = "".join(rv(f"#su-{i}", A(bi, p, 1 + 1.5 * i)) for i, p in enumerate(["Node twenty-two", "Angular twenty-two", "OpenAI API key", "A Claude key"]))
 plain(bi, d, "setup", body, tw)

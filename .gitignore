@@ -24,3 +24,9 @@ lessons/**/video/*.log
 lessons/**/video/fake_words.json
 lessons/**/capture/sheet.png
 lab/ng-new.log
+
+# lesson build artifacts
+lessons/**/audio/qc/
+lessons/**/video/snaps*/
+lessons/**/video/sheet_*.jpg
+lessons/**/video/*.wav

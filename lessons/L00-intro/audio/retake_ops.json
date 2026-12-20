@@ -1,0 +1,13 @@
+[
+ {"op": "replace", "start": 260.26, "end": 262.40, "text": "validated against a Zodd schema."},
+ {"op": "replace", "start": 286.72, "end": 289.20, "text": "We parse the result again, with our own schema."},
+ {"op": "replace", "start": 314.10, "end": 315.98, "text": "Provider selection is back-end configuration,"},
+ {"op": "replace", "start": 342.34, "end": 345.14, "text": "Provider Open A I, model G P T six Loona."},
+ {"op": "replace", "start": 393.56, "end": 396.04, "text": "The server log records the first delta"},
+ {"op": "replace", "start": 438.88, "end": 442.08, "text": "and your first secure Open A I and Clawed integration."},
+ {"op": "replace", "start": 469.82, "end": 471.86, "text": "retries, loading and error states."},
+ {"op": "replace", "start": 476.16, "end": 479.14, "text": "Open A I function calling, Clawed tool use,"},
+ {"op": "replace", "start": 594.22, "end": 598.24, "text": "We bring Open A I, Clawed, rag, tools, M C P,"},
+ {"op": "replace", "start": 654.36, "end": 664.56, "text": "What you need: Node twenty-two or newer, Angular twenty-two, an editor, and an Open A I A P I key that lives only in your backend's environment file."},
+ {"op": "replace", "start": 664.94, "end": 670.48, "text": "A Clawed key is optional. Until a lesson really needs it, Clawed runs as a labelled mock."}
+]

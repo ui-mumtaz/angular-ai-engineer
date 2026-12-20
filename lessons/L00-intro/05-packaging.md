@@ -35,7 +35,20 @@ What makes it different: real architecture, real code and real runs. Everything 
 📌 Course rules: every lesson is 18+ minutes of real implementation. Every output on screen is a real run, and anything not run is labelled "unverified". APIs and model names are checked against the official docs before use.
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 A real AI support ticket, triaged and streamed
+1:05 Angular AI Engineer: 36 lessons, 12 modules
+1:18 Why most AI features break in production
+2:10 Who this course is for (and what you don't need)
+2:54 The idea behind every lesson
+3:10 The architecture: Angular, backend, providers, data
+4:12 Real code: the provider contract and OpenAI adapter
+5:15 Provider selection and the Claude mock
+5:41 Real runs: triage, mock Claude, tests, SSE stream
+6:46 Same ticket, two answers: why we evaluate
+7:08 The roadmap: 12 modules
+9:51 Capstone: PulseDesk AI
+10:38 How the course works and what you need
+11:18 Next: Lesson 1
 
 #Angular #AIEngineering #OpenAI #Claude #TypeScript
 
