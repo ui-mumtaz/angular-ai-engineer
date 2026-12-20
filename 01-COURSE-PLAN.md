@@ -57,7 +57,7 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 
 | # | Script | Code verified | Tests | Narration QC | Render | Thumbnail | Package | Exported | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 Intro | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | 11:36, −14 LUFS; Whisper QC + 15 retakes; exported 2026-12-21 as AAE00-Course-Intro.mp4 |
+| 0 Intro | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | v2 2.5D motion graphics + kinetic captions, 11:36, −14 LUFS; exported 2026-12-21 as AAE00-Course-Intro.mp4 |
 | 1–33 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | not started |
 | 34–36 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | blocked: PulseDesk repo |
 

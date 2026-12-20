@@ -12,7 +12,7 @@ def chips(pfx, items):
 
 def box(pid, label, colour, w=300, sub=""):
     s = f'<div class="body" style="font-size:28px;margin-top:8px">{sub}</div>' if sub else ""
-    return (f'<div class="panel" id="{pid}" style="padding:20px 18px;width:{w}px;text-align:center;border-color:{colour};border-width:3px">'
+    return (f'<div class="panel" id="{pid}" style="padding:20px 18px;width:{w}px;text-align:center;border-color:{colour};border-width:2px">'
             f'<div class="h2" style="font-size:30px;color:{colour}">{label}</div>{s}</div>')
 
 
@@ -22,7 +22,7 @@ def pic(pid, files, w, url=PR):
     h = round(w * ih / iw)
     imgs = "".join(f'<img id="{pid}-{k}" src="assets/{f}.png" style="position:absolute;left:0;top:0;width:{w}px;height:{h}px{";opacity:0" if k else ""}" />'
                    for k, f in enumerate(files))
-    top = (f'<div style="height:44px;background:#1e2a4a;display:flex;align-items:center;padding:0 18px" class="mono muted"><span id="{pid}-url" data-layout-ignore style="font-size:24px;white-space:nowrap;overflow:hidden">{url}</span></div>')
+    top = (f'<div style="height:44px;background:rgba(255,255,255,.07);display:flex;align-items:center;padding:0 18px" class="mono muted"><span id="{pid}-url" data-layout-ignore style="font-size:24px;white-space:nowrap;overflow:hidden">{url}</span></div>')
     return (f'<div class="panel" id="{pid}" style="width:{w}px;flex-shrink:0;overflow:hidden;background:#ffffff;padding:0">'
             f'{top}<div style="position:relative;width:{w}px;height:{h}px">{imgs}</div></div>')
 
@@ -47,7 +47,7 @@ def stamp_at(sid_, text, colour, top, right=120):
 
 
 def card_list(pfx, items, w=1300):
-    return "".join(f'<div class="panel" id="{pfx}-{i}" style="padding:16px 28px;border-color:{c};border-width:3px;display:flex;gap:24px;align-items:center;width:{w}px">'
+    return "".join(f'<div class="panel" id="{pfx}-{i}" style="padding:16px 28px;border-color:{c};border-width:2px;display:flex;gap:24px;align-items:center;width:{w}px">'
                    f'<div class="h1" style="font-size:48px;color:{c}">{n}</div><div><div class="h2" style="font-size:34px">{_html.escape(t)}</div><div class="body" style="font-size:28px">{_html.escape(s)}</div></div></div>'
                    for i, (n, t, s, c) in enumerate(items))
 
@@ -74,8 +74,8 @@ def A(bi, p, fb):
 def trap(bi, d, sid, items, phrases):
     """items: (wrong, right) pairs."""
     rows = "".join(f'<div style="display:flex;gap:18px;align-items:stretch" id="tr-{i}">'
-                   f'<div class="panel" style="width:680px;padding:16px 24px;border-color:{R};border-width:3px"><div class="h2" style="font-size:30px;color:{R}">✗ {_html.escape(w_)}</div></div>'
-                   f'<div class="panel" style="width:780px;padding:16px 24px;border-color:{G};border-width:3px"><div class="h2" style="font-size:30px;color:{G}">✓ {_html.escape(r_)}</div></div></div>'
+                   f'<div class="panel" style="width:680px;padding:16px 24px;border-color:{R};border-width:2px"><div class="h2" style="font-size:30px;color:{R}">✗ {_html.escape(w_)}</div></div>'
+                   f'<div class="panel" style="width:780px;padding:16px 24px;border-color:{G};border-width:2px"><div class="h2" style="font-size:30px;color:{G}">✓ {_html.escape(r_)}</div></div></div>'
                    for i, (w_, r_) in enumerate(items))
     body = f"""<div class="kicker" style="color:{R}">The trap · the answer that sounds right</div>
       <div style="display:flex;flex-direction:column;gap:18px;margin-top:34px;align-items:center">{rows}</div>"""

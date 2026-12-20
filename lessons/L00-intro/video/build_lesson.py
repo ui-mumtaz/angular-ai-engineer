@@ -80,15 +80,20 @@ def words_of(bi, word):
 
 # ── 4. shared scene CSS + helpers ─────────────────────────────────────────────────
 CSS = """
-#root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #f5f7fa; }
+#root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #f6f4ff; }
 .scene { position: absolute; inset: 0; padding: 96px 120px 220px; display: flex; flex-direction: column; justify-content: center; }
-.kicker { font-size: 28px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #22d3ee; }
-.h1 { font-size: 88px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
-.h2 { font-size: 64px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
-.body { font-size: 36px; color: #9aa8cc; line-height: 1.45; }
-.panel { background: #111a33; border: 2px solid #1e2a4a; border-radius: 20px; }
-.chip { align-self: flex-start; display: inline-block; padding: 12px 24px; border-radius: 999px; background: #111a33; border: 2px solid #1e2a4a; font-size: 30px; font-weight: 700; margin: 0 12px 12px 0; }
-.gold { color: #22d3ee; } .red { color: #e23d5b; } .green { color: #4ade80; } .muted { color: #9aa8cc; }
+.kicker { align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; padding: 10px 24px 10px 18px; border-radius: 999px;
+          background: rgba(255,255,255,.055); border: 1.5px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+          font-size: 28px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #a78bfa; }
+.kicker::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: currentColor; box-shadow: 0 0 14px currentColor; flex: none; }
+.h1 { font-size: 88px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
+.h2 { font-size: 64px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.body { font-size: 36px; color: #aaa6cc; line-height: 1.45; }
+.panel { background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.025)); border: 1.5px solid rgba(255,255,255,.13); border-radius: 26px;
+         box-shadow: 0 30px 70px rgba(5,3,22,.55), inset 0 1px 0 rgba(255,255,255,.10); }
+.chip { align-self: flex-start; display: inline-block; padding: 12px 26px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.16);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.08); font-size: 30px; font-weight: 700; margin: 0 12px 12px 0; }
+.gold { color: #a78bfa; } .red { color: #ff5c7a; } .green { color: #4ade80; } .muted { color: #9d99c2; }
 .mono { font-family: 'JetBrains Mono', monospace; }
 """
 
@@ -110,9 +115,9 @@ def scene(sid, dur, body, tweens, fade_in=True):
         # staggered entrance of every block that has no tween of its own, staggered exit (above)
         own = sorted(set(re.findall(r"#([\w-]+)", tweens)))
         decor = f"""
-    <div class="mg-orb" id="{sid}-o1" data-layout-allow-overlap style="position:absolute;width:900px;height:900px;left:-300px;top:-350px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,0.10),rgba(124,196,255,0) 65%)"></div>
-    <div class="mg-orb" id="{sid}-o2" data-layout-allow-overlap style="position:absolute;width:800px;height:800px;right:-260px;bottom:-320px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,0.14),rgba(255,209,102,0) 65%)"></div>
-    <div id="{sid}-wipe" data-layout-allow-overlap style="position:absolute;inset:0;z-index:50;pointer-events:none;background:linear-gradient(100deg,#22d3ee 0%,#8b5cf6 55%,#22d3ee 100%);opacity:0"></div>"""
+    <div class="mg-orb" id="{sid}-o1" data-layout-allow-overlap style="position:absolute;width:900px;height:900px;left:-300px;top:-350px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,0.16),rgba(99,102,241,0) 65%)"></div>
+    <div class="mg-orb" id="{sid}-o2" data-layout-allow-overlap style="position:absolute;width:800px;height:800px;right:-260px;bottom:-320px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,0.20),rgba(139,92,246,0) 65%)"></div>
+    <div id="{sid}-wipe" data-layout-allow-overlap style="position:absolute;inset:0;z-index:50;pointer-events:none;background:linear-gradient(100deg,rgba(139,92,246,0) 20%,rgba(167,139,250,.55) 48%,rgba(96,165,250,.45) 54%,rgba(96,165,250,0) 80%);opacity:0"></div>"""
         fade = (f"tl.fromTo('#{sid}-o1', {{x: 0, y: 0}}, {{x: 260, y: 140, duration: {dur:.2f}, ease: 'none'}}, 0);\n"
                 f"tl.fromTo('#{sid}-o2', {{x: 0, y: 0}}, {{x: -220, y: -120, duration: {dur:.2f}, ease: 'none'}}, 0);\n" +
                 (f"tl.fromTo('#{sid}-wipe', {{xPercent: -101, opacity: 1}}, {{xPercent: 101, opacity: 1, duration: 0.7, ease: 'power2.inOut'}}, 0);\n"
@@ -123,10 +128,66 @@ def scene(sid, dur, body, tweens, fade_in=True):
                 f""
                 f"tl.to('#{sid}-wrap > *', {{opacity: 0, x: -160, duration: 0.4, stagger: 0.06, ease: 'power2.in'}}, {max(0.5, dur - 0.85):.2f});\n"
                 f"tl.to('#{sid}-wrap', {{opacity: 0, duration: 0.15}}, {max(0.6, dur - 0.18):.2f});\n")
+    if MOTION == "mg4":
+        # v4 "2.5D": everything is 2D, staged in perspective so it reads as 3D
+        own = sorted(set(re.findall(r"#([\w-]+)", tweens)))
+        k = sum(map(ord, sid)) % 4
+        sh = [("cube", "right:-70px;top:-60px", 260), ("ring", "left:-90px;top:380px", 200), ("orb", "right:60px;bottom:170px", 120)]
+        if k == 1: sh = [("ring", "right:-80px;top:-70px", 280), ("cube", "left:-80px;top:560px", 180), ("orb", "right:90px;bottom:190px", 110)]
+        if k == 2: sh = [("orb", "right:-40px;top:-30px", 230), ("cube", "left:-70px;top:300px", 170), ("ring", "right:40px;bottom:160px", 130)]
+        if k == 3: sh = [("cube", "left:-60px;top:-50px", 220), ("orb", "right:-60px;top:420px", 180), ("ring", "right:70px;bottom:170px", 120)]
+        def shape(n, kind, pos, size):
+            if kind == "cube":
+                inner = ('<svg viewBox="0 0 100 100" width="100%" height="100%"><defs>'
+                         '<linearGradient id="ct" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>'
+                         '<linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#3b1d8f"/></linearGradient>'
+                         '<linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#1e1b6b"/></linearGradient></defs>'
+                         '<polygon points="50,6 92,28 50,50 8,28" fill="url(#ct)"/><polygon points="8,28 50,50 50,96 8,72" fill="url(#cl)"/>'
+                         '<polygon points="92,28 50,50 50,96 92,72" fill="url(#cr)"/><polyline points="8,28 50,50 92,28" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>'
+                         '<line x1="50" y1="50" x2="50" y2="96" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/></svg>')
+                style = "filter:drop-shadow(0 30px 40px rgba(20,8,60,.7))"
+            elif kind == "ring":
+                inner = ""
+                style = ("border-radius:50%;border:" + str(max(14, size // 9)) + "px solid transparent;"
+                         "background:linear-gradient(#0d0a24,#0d0a24) padding-box,conic-gradient(from 200deg,#a78bfa,#60a5fa,#f0abfc,#a78bfa) border-box;"
+                         "box-shadow:0 0 50px rgba(139,92,246,.45),inset 0 0 30px rgba(96,165,250,.35);transform:rotateX(62deg)")
+            else:
+                inner = ""
+                style = ("border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffffff 0%,#c4b5fd 14%,#7c3aed 48%,#1e1b4b 100%);"
+                         "box-shadow:0 0 60px rgba(139,92,246,.55),0 40px 60px rgba(0,0,0,.45)")
+            return (f'<div id="{sid}-s{n}" data-layout-allow-overlap style="position:absolute;{pos};width:{size}px;height:{size}px;opacity:.75">'
+                    f'<div style="width:100%;height:100%;{style}">{inner}</div></div>')
+        decor = (f"""
+    <div id="{sid}-floor" data-layout-allow-overlap style="position:absolute;left:-600px;right:-600px;bottom:-160px;height:640px;transform:perspective(720px) rotateX(70deg);transform-origin:50% 100%;
+      background-image:linear-gradient(rgba(139,92,246,.55) 2px,rgba(0,0,0,0) 2px),linear-gradient(90deg,rgba(96,165,250,.45) 2px,rgba(0,0,0,0) 2px);background-size:130px 130px;
+      -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0) 80%);mask-image:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0) 80%);opacity:.45"></div>
+    <div id="{sid}-horizon" data-layout-allow-overlap style="position:absolute;left:0;right:0;bottom:395px;height:2px;background:linear-gradient(90deg,rgba(139,92,246,0),rgba(167,139,250,.6),rgba(96,165,250,0));opacity:.5"></div>"""
+                 + "".join(shape(n, *x) for n, x in enumerate(sh)) + f"""
+    <div id="{sid}-wipe" data-layout-allow-overlap style="position:absolute;inset:-200px;z-index:50;pointer-events:none;background:linear-gradient(110deg,rgba(139,92,246,0) 30%,rgba(196,181,253,.55) 48%,rgba(147,197,253,.5) 52%,rgba(96,165,250,0) 70%);opacity:0"></div>
+    <div id="{sid}-prog" data-layout-allow-overlap style="position:absolute;left:0;bottom:0;height:4px;width:100%;transform-origin:left center;background:linear-gradient(90deg,#8b5cf6,#60a5fa);box-shadow:0 0 12px rgba(139,92,246,.8)"></div>""")
+        P = "transformPerspective: 1600"
+        fade = (f"tl.fromTo('#{sid}-floor', {{backgroundPosition: '0px 0px'}}, {{backgroundPosition: '0px {int(dur * 40)}px', duration: {dur:.2f}, ease: 'none'}}, 0);\n"
+                f"tl.fromTo('#{sid}-wrap', {{rotationY: -3.5, rotationX: 2.5, scale: 0.99, {P}}}, {{rotationY: 3.5, rotationX: -1.5, scale: 1.035, duration: {dur:.2f}, ease: 'sine.inOut'}}, 0);\n"
+                f"tl.fromTo('#{sid}-prog', {{scaleX: 0}}, {{scaleX: 1, duration: {dur:.2f}, ease: 'none'}}, 0);\n")
+        for n in range(3):
+            sgn = 1 if n % 2 == 0 else -1
+            fade += (f"tl.fromTo('#{sid}-s{n}', {{y: {-30 * sgn}, x: {20 * sgn}, rotation: {-12 * sgn}, scale: 0.9}}, "
+                     f"{{y: {40 * sgn}, x: {-60 * sgn}, rotation: {14 * sgn}, scale: 1.08, duration: {dur:.2f}, ease: 'sine.inOut'}}, 0);\n")
+        shp = json.dumps([f"#{sid}-s{n}" for n in range(3)])
+        if fade_in:
+            fade += (f"tl.fromTo('#{sid}-wipe', {{xPercent: -70, opacity: 1}}, {{xPercent: 70, opacity: 1, duration: 0.8, ease: 'power2.inOut'}}, 0);\n"
+                     f"tl.set('#{sid}-wipe', {{opacity: 0}}, 0.82);\n"
+                     f"tl.fromTo('#{sid}-wrap', {{opacity: 0}}, {{opacity: 1, duration: 0.01}}, 0.2);\n"
+                     f"tl.fromTo({shp}, {{opacity: 0}}, {{opacity: 0.75, duration: 0.8}}, 0);\n"
+                     f"tl.fromTo(gsap.utils.toArray('#{sid}-wrap > *').filter(e => !{json.dumps(own)}.includes(e.id)), "
+                     f"{{opacity: 0, rotationX: -50, y: 90, z: -260, {P}, transformOrigin: '50% 100%'}}, "
+                     f"{{opacity: 1, rotationX: 0, y: 0, z: 0, duration: 0.9, stagger: 0.13, ease: 'expo.out'}}, 0.3);\n")
+        fade += (f"tl.to('#{sid}-wrap > *', {{opacity: 0, rotationY: 38, x: -240, z: -320, {P}, transformOrigin: '0% 50%', duration: 0.45, stagger: 0.05, ease: 'power3.in'}}, {max(0.5, dur - 0.85):.2f});\n"
+                 f"tl.to('#{sid}-wrap', {{opacity: 0, duration: 0.15}}, {max(0.6, dur - 0.18):.2f});\n")
     if MOTION == "mg3":
         # v3 (from Lesson 11.1): slow camera drift on the whole scene + a progress line along the bottom
         decor += f"""
-    <div id="{sid}-prog" data-layout-allow-overlap style="position:absolute;left:0;bottom:0;height:6px;width:100%;transform-origin:left center;background:linear-gradient(90deg,#8b5cf6,#22d3ee);opacity:0.85"></div>"""
+    <div id="{sid}-prog" data-layout-allow-overlap style="position:absolute;left:0;bottom:0;height:4px;width:100%;transform-origin:left center;background:linear-gradient(90deg,#8b5cf6,#60a5fa);opacity:0.9;box-shadow:0 0 12px rgba(139,92,246,.8)"></div>"""
         fade += (f"tl.fromTo('#{sid}-wrap', {{scale: 1}}, {{scale: 1.035, duration: {dur:.2f}, ease: 'none'}}, 0);\n"
                  f"tl.fromTo('#{sid}-prog', {{scaleX: 0}}, {{scaleX: 1, duration: {dur:.2f}, ease: 'none'}}, 0);\n")
     return f"""<template>
@@ -147,6 +208,10 @@ def scene(sid, dur, body, tweens, fade_in=True):
 def rv(sel, t, y=24, dur=0.35):
     if MOTION == "classic":
         return f"tl.fromTo('{sel}', {{opacity: 0, y: {y}}}, {{opacity: 1, y: 0, duration: {dur}, ease: 'power3.out'}}, {max(0.05, t):.2f});\n"
+    if MOTION == "mg4":
+        # 3D swing-in: the element turns toward the camera out of depth
+        return (f"tl.fromTo('{sel}', {{opacity: 0, x: 140, y: {y}, z: -220, rotationY: -42, rotationX: 6, transformPerspective: 1400, transformOrigin: '0% 50%'}}, "
+                f"{{opacity: 1, x: 0, y: 0, z: 0, rotationY: 0, rotationX: 0, duration: 0.8, ease: 'expo.out'}}, {max(0.05, t):.2f});\n")
     # move in from the right with a small overshoot (y only for elements that asked to drop/rise)
     return (f"tl.fromTo('{sel}', {{opacity: 0, x: 90, y: {y // 2}, scale: 0.96}}, "
             f"{{opacity: 1, x: 0, y: 0, scale: 1, duration: 0.55, ease: 'back.out(1.6)'}}, {max(0.05, t):.2f});\n")
@@ -169,24 +234,36 @@ for i, t in enumerate(disp):
 if cur:
     groups.append(cur)
 
+KEY = {"openai", "claude", "anthropic", "angular", "rag", "mcp", "zod", "pgvector", "postgresql", "backend", "schema", "untrusted", "probabilistic",
+       "metered", "streaming", "streamed", "tokens", "evaluation", "agents", "agentic", "pulsedesk", "signals", "rxjs", "contract", "aborted", "mock",
+       "measurable", "safe", "useful", "security", "capstone", "real", "stop", "refund", "approval", "injection", "multimodal", "sse"}
 cap_html, cap_tw = [], []
 for g, idxs in enumerate(groups):
-    s = max(0.15, times[idxs[0]][0] - 0.05)
+    s_ = max(0.15, times[idxs[0]][0] - 0.05)
     e = times[idxs[-1]][1] + 0.25
     if g + 1 < len(groups):
         e = min(e, times[groups[g + 1][0]][0] - 0.06)
-    e = max(e, s + 0.3)
-    spans = "".join(f'<span id="w{i}">{html.escape(disp[i])}</span> ' for i in idxs)
-    cap_html.append(f'<div id="cg{g}" class="clip cap" data-start="{s:.2f}" data-duration="{e - s:.2f}"><span class="cap-in">{spans.strip()}</span></div>')
+    e = max(e, s_ + 0.3)
+    spans = "".join(f'<span id="w{i}" class="w{" key" if norm(disp[i]) in KEY else ""}">{html.escape(disp[i])}</span>' for i in idxs)
+    cap_html.append(f'<div id="cg{g}" class="clip cap" data-start="{s_:.2f}" data-duration="{e - s_:.2f}"><span class="cap-in" id="ci{g}">{spans}</span></div>')
+    cap_tw.append(f"tl.fromTo('#ci{g}', {{opacity: 0, rotationX: -75, y: 40, scale: 0.92, transformPerspective: 900, transformOrigin: '50% 100%'}}, "
+                  f"{{opacity: 1, rotationX: 0, y: 0, scale: 1, duration: 0.32, ease: 'back.out(1.7)', immediateRender: true}}, {s_:.2f});")
     for i in idxs:
-        cap_tw.append(f"tl.set('#w{i}', {{color: '#22d3ee'}}, {times[i][0]:.2f}); tl.set('#w{i}', {{color: '#ffffff'}}, {times[i][1]:.2f});")
+        a, b = times[i]
+        rest = "#c4b5fd" if norm(disp[i]) in KEY else "#f4f2ff"
+        cap_tw.append(f"tl.to('#w{i}', {{backgroundColor: 'rgba(139,92,246,0.95)', boxShadow: '0 6px 22px rgba(139,92,246,0.65)', scale: 1.06, y: -3, zIndex: 3, color: '#ffffff', duration: 0.07}}, {a:.2f}); "
+                      f"tl.to('#w{i}', {{backgroundColor: 'rgba(139,92,246,0)', boxShadow: '0 0 0 rgba(139,92,246,0)', scale: 1, y: 0, zIndex: 1, color: '{rest}', duration: 0.1}}, {max(a + 0.08, b):.2f});")
 
 captions = f"""<template>
   <style>
     #root {{ position: absolute; inset: 0; font-family: Inter, sans-serif; }}
     .cap {{ position: absolute; left: 0; right: 0; bottom: 96px; text-align: center; overflow: visible; }}
-    .cap-in {{ display: inline-block; max-width: 1600px; padding: 10px 26px; border-radius: 12px; background: rgba(0,0,0,0.55);
-              color: #ffffff; font-size: 44px; font-weight: 700; line-height: 1.3; }}
+    .cap-in {{ display: inline-block; max-width: 1600px; padding: 12px 22px; border-radius: 22px;
+              background: linear-gradient(rgba(16,11,38,.86),rgba(16,11,38,.86)) padding-box, linear-gradient(90deg,rgba(167,139,250,.75),rgba(96,165,250,.55),rgba(240,171,252,.6)) border-box;
+              border: 2px solid transparent; box-shadow: 0 18px 50px rgba(6,3,24,.6), 0 0 30px rgba(139,92,246,.25);
+              color: #f4f2ff; font-size: 44px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }}
+    .w {{ display: inline-block; position: relative; z-index: 1; padding: 0 9px; margin: 0 2px; border-radius: 12px; }}
+    .key {{ color: #c4b5fd; text-shadow: 0 0 18px rgba(167,139,250,.75); }}
   </style>
   <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
     {chr(10).join(cap_html)}
@@ -220,9 +297,9 @@ index = f"""<!doctype html>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-      html, body {{ margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #070b1c; }}
+      html, body {{ margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0b0920; }}
       #root {{ width: 100%; height: 100%; position: relative; }}
-      #bg {{ position: absolute; inset: 0; background: radial-gradient(1200px 760px at 75% 12%, rgba(139,92,246,.28) 0%, rgba(139,92,246,0) 60%), radial-gradient(1000px 700px at 10% 95%, rgba(34,211,238,.16) 0%, rgba(34,211,238,0) 60%), linear-gradient(180deg, #0a1030 0%, #060a1f 100%); }}
+      #bg {{ position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.022) 0 2px, rgba(255,255,255,0) 2px 46px), radial-gradient(1100px 760px at 80% 8%, rgba(124,92,246,.38) 0%, rgba(124,92,246,0) 62%), radial-gradient(900px 640px at 8% 100%, rgba(59,130,246,.22) 0%, rgba(59,130,246,0) 60%), linear-gradient(180deg, #120d2c 0%, #0a0820 100%); }}
       #vig {{ position: absolute; inset: 0; background: radial-gradient(1400px 900px at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,10,.55) 100%); }}
     </style>
   </head>

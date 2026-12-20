@@ -31,7 +31,7 @@ def fx_giant(gid, text, t, size=420, sub=""):
     """3 · one giant word that fills the frame, gradient fill, hits on the beat."""
     s = f'<div class="h2" id="{gid}-s" style="font-size:54px;margin-top:10px;color:#cfe0ff;text-align:center">{sub}</div>' if sub else ""
     html = (f'<div id="{gid}" style="text-align:center;line-height:.9"><div id="{gid}-w" style="font-family:Inter,sans-serif;font-weight:900;font-size:{size}px;letter-spacing:-.04em;'
-            f'background:linear-gradient(180deg,#ffffff 0%,#a5f3fc 50%,#a78bfa 100%);-webkit-background-clip:text;background-clip:text;color:transparent;'
+            f'background:linear-gradient(180deg,#ffffff 0%,#c7d2fe 50%,#a78bfa 100%);-webkit-background-clip:text;background-clip:text;color:transparent;'
             f'filter:drop-shadow(0 20px 60px rgba(139,92,246,.45))">{text}</div>{s}</div>')
     tw = (f"tl.fromTo('#{gid}-w', {{opacity: 0, scale: 1.35, filter: 'blur(18px)'}}, {{opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.45, ease: 'expo.out', immediateRender: true}}, {t:.2f});\n"
           f"tl.to('#{gid}-w', {{scale: 1.06, duration: 3, ease: 'none'}}, {t + 0.45:.2f});\n")
@@ -40,7 +40,7 @@ def fx_giant(gid, text, t, size=420, sub=""):
     return html, tw
 
 
-def fx_stat(sid_, big, label, points, t, w=900, h=420, colour="#7cc4ff"):
+def fx_stat(sid_, big, label, points, t, w=900, h=420, colour="#9db4ff"):
     """4 · glass stat card: big number + a line chart that draws itself. points: y values 0..1."""
     cw, ch = w - 120, 150
     xs = [i * cw / (len(points) - 1) for i in range(len(points))]
@@ -61,7 +61,7 @@ def fx_stat(sid_, big, label, points, t, w=900, h=420, colour="#7cc4ff"):
 def fx_button_click(bid, label, t_click, x=760, y=430):
     """2 · glossy hero button; a cursor glides in and clicks it; a ripple spreads."""
     html = (f'<div id="{bid}" data-layout-allow-overlap style="position:absolute;left:{x}px;top:{y}px;padding:34px 90px;border-radius:999px;font-weight:800;font-size:58px;color:#fff;'
-            f'background:linear-gradient(180deg,#22d3ee 0%,#0ea5c6 55%,#0b7fa0 100%);box-shadow:0 0 0 2px rgba(255,255,255,.35) inset,0 25px 70px rgba(40,90,255,.6),0 0 120px rgba(80,140,255,.45)">{label}</div>'
+            f'background:linear-gradient(180deg,#7c9dff 0%,#0ea5c6 55%,#0b7fa0 100%);box-shadow:0 0 0 2px rgba(255,255,255,.35) inset,0 25px 70px rgba(40,90,255,.6),0 0 120px rgba(80,140,255,.45)">{label}</div>'
             f'<div id="{bid}-rip" data-layout-allow-overlap style="position:absolute;left:{x + 150}px;top:{y + 20}px;width:120px;height:120px;border-radius:50%;border:4px solid rgba(255,255,255,.8);opacity:0"></div>'
             f'<svg id="{bid}-cur" data-layout-allow-overlap width="70" height="90" viewBox="0 0 24 30" style="position:absolute;left:{x + 230}px;top:{y + 70}px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))">'
             f'<path d="M2 2 L2 24 L8 18 L12 28 L16 26 L12 17 L20 17 Z" fill="#fff" stroke="#0a0f22" stroke-width="1.6" stroke-linejoin="round"/></svg>')
@@ -102,7 +102,7 @@ def fx_beams(bid, pills, target_html, t, x0=150, x1=1180, y0=180, gap=120):
     for i, p in enumerate(pills):
         y = y0 + gap * i + 40
         d = f"M{x0 + 440},{y} C{x0 + 720},{y} {x1 - 300},{ty} {x1},{ty}"
-        html += (f'<path id="{bid}-l{i}" d="{d}" fill="none" stroke="rgba(140,190,255,.9)" stroke-width="3" style="stroke-dasharray:14 22;filter:drop-shadow(0 0 8px #7cc4ff);opacity:0"/>')
+        html += (f'<path id="{bid}-l{i}" d="{d}" fill="none" stroke="rgba(140,190,255,.9)" stroke-width="3" style="stroke-dasharray:14 22;filter:drop-shadow(0 0 8px #9db4ff);opacity:0"/>')
         tw += (f"tl.fromTo('#{bid}-l{i}', {{opacity: 0}}, {{opacity: 1, duration: 0.4}}, {t + 0.3 + 0.15 * i:.2f});\n"
                f"tl.fromTo('#{bid}-l{i}', {{strokeDashoffset: 0}}, {{strokeDashoffset: -360, duration: 6, ease: 'none'}}, {t:.2f});\n")
     html += "</svg>"

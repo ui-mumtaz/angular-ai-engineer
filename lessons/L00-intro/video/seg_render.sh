@@ -8,7 +8,7 @@ while [ $s -lt $END ]; do e=$((s+300)); [ $e -gt $END ] && e=$END
   npx hyperframes render . -o "$SEG/p$i.mp4" --start $s --end $e --quality delivery --skill=hyperframes > "$SEG/p$i.log" 2>&1 || { echo "piece $i failed"; tail -5 "$SEG/p$i.log"; exit 1; }
   echo "file 'p$i.mp4'" >> "$SEG/list.txt"; s=$e; i=$((i+1)); done
 cd "$SEG"; ffmpeg -v error -y -f concat -safe 0 -i list.txt -i "$WAV" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT/$NAME"
-cd "$OUT"; rm -rf "$SEG"
+cd "$OUT"; rm -rf "$SEG" || echo "note: could not remove $SEG (in use)"
 ffmpeg -i "$NAME" -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+I:|^\s+Peak:"
 ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate,nb_frames -of compact "$NAME"
 echo RENDER_DONE

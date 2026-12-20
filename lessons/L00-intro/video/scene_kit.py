@@ -11,17 +11,17 @@ def blk(bi):
 def term_html(tid, rows, title="Windows PowerShell", height=560, width=1500, prompt=None):
     """rows: list of (kind, html). kind: cmd | out | ok | warn | err | gold | sel"""
     p = PROMPT if prompt is None else prompt
-    colour = {"cmd": "#f5f7fa", "out": "#c9d4e3", "ok": "#4ade80", "warn": "#22d3ee", "err": "#ff6b81", "gold": "#22d3ee", "sel": "#7cc4ff"}
+    colour = {"cmd": "#f5f7fa", "out": "#c9d4e3", "ok": "#4ade80", "warn": "#7c9dff", "err": "#ff6b81", "gold": "#7c9dff", "sel": "#9db4ff"}
     lines = "".join(
         f'<div id="{tid}-{i}" class="mono" style="font-size:30px;line-height:1.5;white-space:pre;color:{colour[k]};'
         f'{"font-weight:700;" if k in ("gold", "sel") else ""}opacity:0">{(p if k == "cmd" else "") + h}</div>'
         for i, (k, h) in enumerate(rows))
     return f"""
-      <div class="panel" style="width:{width}px;height:{height}px;overflow:hidden;background:#0a0f22">
-        <div style="height:56px;background:#1e2a4a;display:flex;align-items:center;gap:12px;padding:0 24px">
-          <span style="width:16px;height:16px;border-radius:50%;background:#e23d5b"></span>
-          <span style="width:16px;height:16px;border-radius:50%;background:#22d3ee"></span>
-          <span style="width:16px;height:16px;border-radius:50%;background:#4ade80"></span>
+      <div class="panel" style="width:{width}px;height:{height}px;overflow:hidden;background:rgba(12,9,32,.82)">
+        <div style="height:56px;background:rgba(255,255,255,.07);display:flex;align-items:center;gap:12px;padding:0 24px">
+          <span style="width:16px;height:16px;border-radius:50%;background:#ff5f57"></span>
+          <span style="width:16px;height:16px;border-radius:50%;background:#febc2e"></span>
+          <span style="width:16px;height:16px;border-radius:50%;background:#28c840"></span>
           <span class="mono muted" style="font-size:28px;margin-left:12px">{title}</span>
         </div>
         <div style="padding:24px 32px">{lines}</div>
@@ -31,14 +31,14 @@ def term_html(tid, rows, title="Windows PowerShell", height=560, width=1500, pro
 def browser_html(url, inner, width=1500, height=600, bid="br"):
     return f"""
       <div class="panel" id="{bid}" style="width:{width}px;height:{height}px;overflow:hidden;background:#ffffff">
-        <div style="height:56px;background:#1e2a4a;display:flex;align-items:center;padding:0 24px" class="mono muted"><span style="font-size:28px">{url}</span></div>
+        <div style="height:56px;background:rgba(255,255,255,.07);display:flex;align-items:center;padding:0 24px" class="mono muted"><span style="font-size:28px">{url}</span></div>
         <div style="padding:48px 64px;color:#0d1726">{inner}</div>
       </div>"""
 
 
 TOK = [(r"('[^']*')", '<span style="color:#a5e075">\\1</span>'),
        (r"\b(import|from|export|class|protected|readonly|const)\b", '<span style="color:#c792ea">\\1</span>'),
-       (r"(@\w+)", '<span style="color:#22d3ee">\\1</span>')]
+       (r"(@\w+)", '<span style="color:#7c9dff">\\1</span>')]
 
 
 def code_html(cid, filename, lines, width=1500, height=600, fs=30):
@@ -52,9 +52,9 @@ def code_html(cid, filename, lines, width=1500, height=600, fs=30):
     rows = "".join(f'<div id="{cid}-{i}" class="mono" style="font-size:{fs}px;line-height:1.55;white-space:pre;color:#e6edf6;padding:0 12px;border-radius:6px">{hl(l)}</div>'
                    for i, l in enumerate(lines))
     return f"""
-      <div class="panel" style="width:{width}px;height:{height}px;overflow:hidden;background:#0a0f22">
-        <div style="height:56px;background:#111a33;display:flex;align-items:center;padding:0 24px;border-bottom:2px solid #1e2a4a">
-          <span class="mono" style="font-size:28px;color:#f5f7fa;padding:8px 18px;background:#0a0f22;border-radius:8px 8px 0 0">{filename}</span></div>
+      <div class="panel" style="width:{width}px;height:{height}px;overflow:hidden;background:rgba(12,9,32,.82)">
+        <div style="height:56px;background:rgba(255,255,255,.045);display:flex;align-items:center;padding:0 24px;border-bottom:2px solid rgba(255,255,255,.1)">
+          <span class="mono" style="font-size:28px;color:#f5f7fa;padding:8px 18px;background:rgba(12,9,32,.82);border-radius:8px 8px 0 0">{filename}</span></div>
         <div style="padding:24px 20px">{rows}</div>
       </div>"""
 
@@ -70,7 +70,7 @@ def show(sel, t):
     return f"tl.fromTo('{sel}', {{opacity: 0}}, {{opacity: 1, duration: 0.2}}, {max(0.05, t):.2f});\n"
 
 
-def mark(sel, t, colour="rgba(34,211,238,0.16)"):
+def mark(sel, t, colour="rgba(124,157,255,0.16)"):
     """Highlight a code line."""
     return f"tl.fromTo('{sel}', {{backgroundColor: 'rgba(0,0,0,0)'}}, {{backgroundColor: '{colour}', duration: 0.3}}, {max(0.05, t):.2f});\n"
 
@@ -94,15 +94,15 @@ def kin_html(kid, text, size=72, gold=(), extra_style=""):
     gold: words (exact) to colour gold."""
     words = text.split()
     spans = "".join(
-        f'<span class="kw" style="display:inline-block;margin-right:0.28em;{"color:#22d3ee;" if w.strip(".,:;!?") in gold else ""}">{w}</span>'
+        f'<span class="kw" style="display:inline-block;margin-right:0.28em;{"color:#7c9dff;" if w.strip(".,:;!?") in gold else ""}">{w}</span>'
         for w in words)
     return f'<div id="{kid}" class="h1" style="font-size:{size}px;line-height:1.12;{extra_style}">{spans}</div>'
 
 
 def kin(kid, t, stagger=0.09):
     """Fly the words of a kin_html headline in, one after another (deterministic, seek-safe)."""
-    return (f"tl.fromTo('#{kid} .kw', {{opacity: 0, y: 46, rotation: 6, scale: 0.9}}, "
-            f"{{opacity: 1, y: 0, rotation: 0, scale: 1, duration: 0.5, stagger: {stagger}, ease: 'back.out(1.7)', immediateRender: true}}, {max(0.05, t):.2f});\n")
+    return (f"tl.fromTo('#{kid} .kw', {{opacity: 0, y: 50, z: -120, rotationX: -95, transformPerspective: 900, transformOrigin: '50% 100%'}}, "
+            f"{{opacity: 1, y: 0, z: 0, rotationX: 0, duration: 0.7, stagger: {stagger}, ease: 'back.out(1.5)', immediateRender: true}}, {max(0.05, t):.2f});\n")
 
 
 def codebox(cid, filename, lines, fs=30, width=1500, height=None, callouts=()):
