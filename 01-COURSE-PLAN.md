@@ -67,7 +67,7 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 - 2026-12-20: embeddings use OpenAI for both providers, because Anthropic has no embedding model (ADR-0003).
 
 ### Repository
-- GitHub: https://github.com/ui-mumtaz/angular-ai-engineer (private, created 2026-12-20, branch `main`). Secrets, reference videos and large media are git-ignored.
+- GitHub: https://github.com/ui-mumtaz/angular-ai-engineer (public since 2026-12-20, branch `main`; commits use the GitHub noreply email). Secrets, reference videos and large media are git-ignored.
 
 ### Branches / tags
 - `lab`: tag `intro` once the intro demo is verified. One tag per lesson after that (`lesson-01`, …).
