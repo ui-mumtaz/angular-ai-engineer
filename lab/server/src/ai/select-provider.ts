@@ -1,20 +1,17 @@
 import type { AiProvider } from './contract.js';
+import type { AppConfig } from '../config.js';
 import { OpenAiProvider } from './openai.provider.js';
 import { ClaudeProvider } from './claude.provider.js';
 import { MockClaudeProvider } from './mock-claude.provider.js';
 import { MOCK_TRIAGE } from '../triage/triage.schema.js';
 
 /** Provider selection is backend configuration — never a browser decision. */
-export function selectProvider(env: NodeJS.ProcessEnv = process.env): AiProvider {
-  const choice = env.AI_PROVIDER ?? 'openai';
-  if (choice === 'openai') {
-    if (!env.OPENAI_API_KEY) throw new Error('OPENAI_API_KEY is not set (see .env.example)');
-    return new OpenAiProvider(env.OPENAI_MODEL ?? 'gpt-6-luna', env.OPENAI_API_KEY);
+export function selectProvider(config: AppConfig): AiProvider {
+  if (config.AI_PROVIDER === 'openai') {
+    // loadConfig() already guaranteed the key exists; reveal() happens here, once.
+    return new OpenAiProvider(config.OPENAI_MODEL, config.OPENAI_API_KEY!.reveal());
   }
-  if (choice === 'claude') {
-    return env.ANTHROPIC_API_KEY
-      ? new ClaudeProvider(env.ANTHROPIC_MODEL ?? 'claude-haiku-5-5', env.ANTHROPIC_API_KEY)
-      : new MockClaudeProvider(MOCK_TRIAGE);
-  }
-  throw new Error(`Unknown AI_PROVIDER "${choice}" (expected openai | claude)`);
+  return config.ANTHROPIC_API_KEY
+    ? new ClaudeProvider(config.ANTHROPIC_MODEL, config.ANTHROPIC_API_KEY.reveal())
+    : new MockClaudeProvider(MOCK_TRIAGE);
 }

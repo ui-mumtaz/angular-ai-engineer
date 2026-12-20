@@ -47,3 +47,10 @@ Local machine: Node v22.23.4. Node current LTS is v26 (Lithium), and v24 and v22
 
 ## Data
 - pgvector: v1.0.0 per the README (supports Postgres 15+). The release date is UNVERIFIED.
+
+## Re-check before Lesson 1 (2026-12-21)
+Run with `npm view <pkg> version` on 2026-12-21:
+- openai 7.80.0 · @anthropic-ai/sdk 1.23.0 · @angular/core 22.3.4 · zod 4.6.7 · express 5.3.0 · tsx 4.23.16 — unchanged.
+- typescript latest is now **7.1.2**, but `@angular/compiler-cli@22.3.4` declares the peer range `typescript >=6.0 <6.1`. The lab stays on TypeScript 6.0.
+- Local Node used for the runs: v22.23.4 (inside Angular 22's supported `^22.22.3` range).
+- Node's `--env-file-if-exists` does not overwrite variables already set in the shell. That is how `l01-run2-failfast.txt` blanked the key for one run without editing `.env`.

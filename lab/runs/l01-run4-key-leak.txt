@@ -1,0 +1,15 @@
+$ npx ng build --output-path ../experiments/l01-key-leak/dist
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-G6T5IM43.js    | main          | 120.29 kB |                36.47 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+                    | Initial total | 120.29 kB |                36.47 kB
+Application bundle generation complete. [1.666 seconds] - 2026-12-20T20:47:33.582Z
+Output location: C:\AI\ANGULAR AI ENGINEER\lab\experiments\l01-key-leak\dist
+
+$ grep -o "sk-FAKE[A-Z0-9-]*" ../experiments/l01-key-leak/dist/browser/*.js
+sk-FAKE-DEMO-KEY-NOT-REAL-0000
+
+$ grep -o ".\{60\}sk-FAKE-DEMO-KEY-NOT-REAL-0000.\{40\}" ../experiments/l01-key-leak/dist/browser/main-*.js
+L({token:e,factory:e.\u0275fac,providedIn:"root"})};var og="sk-FAKE-DEMO-KEY-NOT-REAL-0000",xr=class e{ask(t){return fetch("https:

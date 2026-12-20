@@ -1,0 +1,15 @@
+page: http://localhost:4300/   triage click → result in 5869 ms
+requests made by the browser: 13
+distinct hosts contacted: localhost:4300
+requests to api.openai.com: 0
+requests to api.anthropic.com: 0
+
+API calls from the browser:
+  POST /api/triage  status=200  x-request-id=557be869
+
+triage result shown in the page:
+  Category: billing
+  Priority: high
+  Sentiment: frustrated
+  Summary: The customer reports being charged twice for their Pro plan and requests an immediate refund of the duplicate charge, threatening to cancel otherwise.
+  Refund: requested

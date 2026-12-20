@@ -1,0 +1,22 @@
+✔ a missing key fails fast at startup and names the variable (3.0875ms)
+✔ every config problem is reported at once, without echoing values (0.7102ms)
+✔ a Secret never prints its value: string, JSON or console (0.2439ms)
+✔ describeConfig reports presence, never values (0.1898ms)
+[chat] provider=claude-mock first_delta_ms=0 deltas=6 total_ms=1 aborted=false
+[http] id=7842d984 POST /api/chat status=200 ms=17
+✔ POST /api/chat streams normalized SSE events (81.6094ms)
+[http] id=7313789d POST /api/triage status=400 ms=2
+✔ POST /api/triage rejects a malformed body with 400 (11.6311ms)
+✔ GET /api/health reports configuration without leaking the key, and tags the request (40.2903ms)
+✔ a valid structured result passes runtime validation (2.1229ms)
+✔ model output that breaks the schema is rejected, not trusted (0.7091ms)
+✔ empty and oversized tickets never reach the provider (0.3095ms)
+✔ provider selection is backend config; Claude without a key is a labelled mock (3.4178ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1061.0514

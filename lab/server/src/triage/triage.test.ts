@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import type { AiProvider } from '../ai/contract.js';
 import { MockClaudeProvider } from '../ai/mock-claude.provider.js';
 import { selectProvider } from '../ai/select-provider.js';
+import { loadConfig } from '../config.js';
 import { triageTicket } from './triage.service.js';
 import { MOCK_TRIAGE } from './triage.schema.js';
 
@@ -26,8 +27,8 @@ test('empty and oversized tickets never reach the provider', async () => {
 });
 
 test('provider selection is backend config; Claude without a key is a labelled mock', () => {
-  assert.equal(selectProvider({ AI_PROVIDER: 'claude' }).name, 'claude-mock');
-  assert.equal(selectProvider({ AI_PROVIDER: 'openai', OPENAI_API_KEY: 'test' }).name, 'openai');
-  assert.throws(() => selectProvider({ AI_PROVIDER: 'openai' }), /OPENAI_API_KEY is not set/);
-  assert.throws(() => selectProvider({ AI_PROVIDER: 'gemini' }), /Unknown AI_PROVIDER/);
+  assert.equal(selectProvider(loadConfig({ AI_PROVIDER: 'claude' })).name, 'claude-mock');
+  assert.equal(selectProvider(loadConfig({ AI_PROVIDER: 'openai', OPENAI_API_KEY: 'test' })).name, 'openai');
+  assert.throws(() => loadConfig({ AI_PROVIDER: 'openai' }), /OPENAI_API_KEY: required when AI_PROVIDER=openai/);
+  assert.throws(() => loadConfig({ AI_PROVIDER: 'gemini' }), /AI_PROVIDER/);
 });

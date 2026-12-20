@@ -1,8 +1,9 @@
 import { selectProvider } from '../src/ai/select-provider.js';
+import { loadConfig } from '../src/config.js';
 import { triageTicket } from '../src/triage/triage.service.js';
 
 const text = process.argv.slice(2).join(' ');
-const provider = selectProvider();
+const provider = selectProvider(loadConfig());
 console.log(`provider=${provider.name} model=${provider.model}`);
 const started = performance.now();
 const result = await triageTicket(provider, text);

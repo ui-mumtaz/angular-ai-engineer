@@ -2,18 +2,25 @@ import express from 'express';
 import { z } from 'zod';
 import type { AiProvider, StreamEvent } from '../ai/contract.js';
 import { triageTicket } from '../triage/triage.service.js';
+import type { describeConfig } from '../config.js';
+import { requestLog } from './request-log.js';
 
 const ChatBody = z.object({
   messages: z.array(z.object({ role: z.enum(['user', 'assistant']), content: z.string().min(1).max(4000) })).min(1).max(20),
 });
 const CHAT_INSTRUCTIONS = 'You are a concise support assistant for a SaaS product. Answer in at most 4 sentences.';
 
-export function createApp(provider: AiProvider) {
+const startedAt = Date.now();
+
+export function createApp(provider: AiProvider, config?: ReturnType<typeof describeConfig>, log?: (line: string) => void) {
   const app = express();
+  app.disable('x-powered-by');
+  app.use(requestLog(log));
   app.use(express.json({ limit: '32kb' }));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, provider: provider.name, model: provider.model });
+    // Presence of configuration, never values: this endpoint is reachable from the browser.
+    res.json({ ok: true, provider: provider.name, model: provider.model, uptimeS: Math.round((Date.now() - startedAt) / 1000), config });
   });
 
   app.post('/api/triage', async (req, res) => {

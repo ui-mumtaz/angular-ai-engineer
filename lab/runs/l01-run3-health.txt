@@ -1,0 +1,14 @@
+$ curl -s -i localhost:3100/api/health
+HTTP/1.1 200 OK
+x-request-id: 04c63414
+Content-Type: application/json; charset=utf-8
+Content-Length: 241
+ETag: W/"f1-PRD0jAQentDvjroUyxPurAvX98E"
+Date: Sun, 20 Dec 2026 20:47:07 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"ok":true,"provider":"openai","model":"gpt-6-luna","uptimeS":6,"config":{"provider":"openai","openai":{"key":"set","model":"gpt-6-luna"},"anthropic":{"key":"missing (Claude runs as a labelled mock)","model":"claude-haiku-5-5"},"port":3100}}
+
+$ curl -s localhost:3100/api/nope -o /dev/null -w "%{http_code}"
+404

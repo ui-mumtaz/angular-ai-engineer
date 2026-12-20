@@ -1,0 +1,8 @@
+$ OPENAI_API_KEY= npm start
+
+> angular-ai-engineer-lab-server@0.1.0 start
+> node --env-file-if-exists=.env --import tsx src/main.ts
+
+Invalid server configuration:
+  - OPENAI_API_KEY: required when AI_PROVIDER=openai (put it in server/.env)
+exit code: 1
