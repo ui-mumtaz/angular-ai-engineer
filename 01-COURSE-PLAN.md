@@ -66,6 +66,9 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 - 2026-12-20: OpenAI Responses API is the primary integration, and Claude is mocked until a key exists (ADR-0002).
 - 2026-12-20: embeddings use OpenAI for both providers, because Anthropic has no embedding model (ADR-0003).
 
+### Repository
+- GitHub: https://github.com/ui-mumtaz/angular-ai-engineer (private, created 2026-12-20, branch `main`). Secrets, reference videos and large media are git-ignored.
+
 ### Branches / tags
 - `lab`: tag `intro` once the intro demo is verified. One tag per lesson after that (`lesson-01`, …).
 

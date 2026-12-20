@@ -3,7 +3,7 @@
 **Playlist:** Angular AI Engineer — From Angular UI Lead to Full-Stack AI Engineer
 **Subtitle:** Build Production-Grade GenAI, RAG and Agentic Applications with Angular
 **Channel:** AI Learning Stack (English, no human presenter)
-**Course folder:** `C:\AI\ANGULAR AI ENGINEER`
+**Course folder:** `C:\AI\ANGULAR AI ENGINEER`  ·  **Repo:** https://github.com/ui-mumtaz/angular-ai-engineer (private)
 **Source:** adapted from `Angular_AI_Engineer_Claude_Master_Instructions (1).txt` (Downloads), 2026-12-20.
 
 Paste this file into every new working session for this playlist. It overrides older habits. When it conflicts with the source file, the source file wins, and this file is corrected.
