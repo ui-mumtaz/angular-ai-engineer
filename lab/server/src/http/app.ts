@@ -1,0 +1,58 @@
+import express from 'express';
+import { z } from 'zod';
+import type { AiProvider, StreamEvent } from '../ai/contract.js';
+import { triageTicket } from '../triage/triage.service.js';
+
+const ChatBody = z.object({
+  messages: z.array(z.object({ role: z.enum(['user', 'assistant']), content: z.string().min(1).max(4000) })).min(1).max(20),
+});
+const CHAT_INSTRUCTIONS = 'You are a concise support assistant for a SaaS product. Answer in at most 4 sentences.';
+
+export function createApp(provider: AiProvider) {
+  const app = express();
+  app.use(express.json({ limit: '32kb' }));
+
+  app.get('/api/health', (_req, res) => {
+    res.json({ ok: true, provider: provider.name, model: provider.model });
+  });
+
+  app.post('/api/triage', async (req, res) => {
+    const body = z.object({ text: z.string() }).safeParse(req.body);
+    if (!body.success) return res.status(400).json({ error: 'Body must be { text: string }' });
+    try {
+      res.json(await triageTicket(provider, body.data.text));
+    } catch (err) {
+      if (err instanceof RangeError) return res.status(400).json({ error: err.message });
+      console.error('[triage] failed:', (err as Error).message); // never log keys or raw tickets
+      res.status(502).json({ error: 'AI provider unavailable. Please retry.' });
+    }
+  });
+
+  app.post('/api/chat', async (req, res) => {
+    const body = ChatBody.safeParse(req.body);
+    if (!body.success) return res.status(400).json({ error: 'Invalid chat request' });
+
+    res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
+    const abort = new AbortController();
+    res.on('close', () => abort.abort()); // browser left: stop paying for tokens
+
+    const send = (e: StreamEvent) => res.write(`event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`);
+    const started = performance.now();
+    let firstDeltaMs: number | undefined;
+    let deltas = 0;
+    try {
+      for await (const event of provider.streamText(CHAT_INSTRUCTIONS, body.data.messages, abort.signal)) {
+        if (event.type === 'delta' && deltas++ === 0) firstDeltaMs = Math.round(performance.now() - started);
+        send(event);
+      }
+    } catch (err) {
+      if (!abort.signal.aborted) send({ type: 'error', message: 'AI provider unavailable. Please retry.' });
+    }
+    // Metadata only: never log message content or keys.
+    console.log(`[chat] provider=${provider.name} first_delta_ms=${firstDeltaMs ?? '-'} deltas=${deltas} ` +
+      `total_ms=${Math.round(performance.now() - started)} aborted=${abort.signal.aborted}`);
+    res.end();
+  });
+
+  return app;
+}

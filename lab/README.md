@@ -1,0 +1,45 @@
+# Course lab — Angular AI Engineer
+
+This is the support-desk slice shown in the course intro. It grows one lesson at a time (see `../01-COURSE-PLAN.md`).
+
+```
+lab/
+  server/   Node + TypeScript + Express 5 backend (owns every model call)
+    src/ai/contract.ts             application contract: generateStructured, streamText, normalized events
+    src/ai/openai.provider.ts      primary: OpenAI Responses API (openai 7.80.0)
+    src/ai/claude.provider.ts      secondary: Anthropic Messages API (@anthropic-ai/sdk 1.23.0)
+    src/ai/mock-claude.provider.ts used when AI_PROVIDER=claude and no ANTHROPIC_API_KEY (labelled mock)
+    src/ai/select-provider.ts      provider selection from backend env
+    src/triage/*                   ticket triage: Zod schema, instructions, service
+    src/http/app.ts                GET /api/health · POST /api/triage · POST /api/chat (SSE)
+    scripts/triage.ts              CLI triage run
+  client/   Angular 22.3 app: triage panel + streaming chat (Signals + RxJS, fetch-based SSE, Stop = abort)
+  runs/     real outputs captured on 2026-12-20 (used in the intro video)
+```
+
+## Setup
+```powershell
+cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm install
+Copy-Item .env.example .env   # then add your own key yourself; never commit .env
+```
+To save your key from the clipboard without it appearing on screen:
+```powershell
+Add-Content -Path "C:\AI\ANGULAR AI ENGINEER\lab\server\.env" -Value ("OPENAI_API_KEY=" + (Get-Clipboard))
+```
+
+## Run
+```powershell
+cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm start          # API on http://localhost:3100
+cd "C:\AI\ANGULAR AI ENGINEER\lab\client"; npx ng serve --port 4300   # proxies /api → 3100
+cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm run triage -- "I was charged twice…"
+cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm test         # 6 tests, no network, no keys
+```
+Switch provider: `AI_PROVIDER=claude` in `.env`. Without `ANTHROPIC_API_KEY` this gives the labelled mock.
+
+## Verified on 2026-12-20 (Node 22.23.4, Windows 11)
+- `tsc --noEmit`: clean. `npm test`: 6/6 pass (`runs/run3-tests.txt`).
+- Live OpenAI triage with `gpt-6-luna`: 207 in / 122 out tokens, 2310 ms (`runs/run1-triage-openai.txt`).
+- SSE stream through the Angular proxy. Stop aborts the upstream call; `server.log` shows `aborted=true`.
+- The live Claude adapter has **not** been run, because there is no Anthropic key. It compiles against the SDK types only (unverified at runtime).
+
+Ports 3100 and 4300 are used because 3000 and 4200 were busy on the recording machine.

@@ -1,0 +1,10 @@
+provider=claude-mock model=mock (no Anthropic key)
+{
+  "category": "billing",
+  "priority": "high",
+  "summary": "[mock] Customer reports a duplicate charge.",
+  "customerSentiment": "frustrated",
+  "refundRequested": true,
+  "needsHumanApproval": true
+}
+model=mock (no Anthropic key) tokens in/out=-/- time=4ms

@@ -1,0 +1,5 @@
+API on http://localhost:3100  provider=openai  model=gpt-6-luna
+[chat] provider=openai first_delta_ms=1278 deltas=60 total_ms=2595 aborted=false
+[chat] provider=openai first_delta_ms=1237 deltas=64 total_ms=2525 aborted=false
+[chat] provider=openai first_delta_ms=789 deltas=44 total_ms=1906 aborted=false
+[chat] provider=openai first_delta_ms=951 deltas=24 total_ms=1080 aborted=true

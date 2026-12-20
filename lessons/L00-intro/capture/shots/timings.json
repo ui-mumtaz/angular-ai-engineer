@@ -1,0 +1,18 @@
+[
+  {
+    "ms": 5674,
+    "m": "triage result after 2331 ms"
+  },
+  {
+    "ms": 6322,
+    "m": "first token after 160 ms"
+  },
+  {
+    "ms": 8246,
+    "m": "stream done after 2084 ms: openai · gpt-6-luna · 41 in / 91 out tokens"
+  },
+  {
+    "ms": 10053,
+    "m": "clicked Stop"
+  }
+]

@@ -1,0 +1,15 @@
+[chat] provider=claude-mock first_delta_ms=1 deltas=6 total_ms=2 aborted=false
+✔ POST /api/chat streams normalized SSE events (320.0672ms)
+✔ POST /api/triage rejects a malformed body with 400 (103.8628ms)
+✔ a valid structured result passes runtime validation (26.3494ms)
+✔ model output that breaks the schema is rejected, not trusted (4.9875ms)
+✔ empty and oversized tickets never reach the provider (6.4934ms)
+✔ provider selection is backend config; Claude without a key is a labelled mock (24.9363ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9991.3422

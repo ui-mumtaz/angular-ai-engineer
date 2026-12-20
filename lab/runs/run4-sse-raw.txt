@@ -1,0 +1,195 @@
+event: delta
+data: {"type":"delta","text":"Contact"}
+
+event: delta
+data: {"type":"delta","text":" our"}
+
+event: delta
+data: {"type":"delta","text":" support"}
+
+event: delta
+data: {"type":"delta","text":" team"}
+
+event: delta
+data: {"type":"delta","text":" through"}
+
+event: delta
+data: {"type":"delta","text":" the"}
+
+event: delta
+data: {"type":"delta","text":" app"}
+
+event: delta
+data: {"type":"delta","text":"’s"}
+
+event: delta
+data: {"type":"delta","text":" Help"}
+
+event: delta
+data: {"type":"delta","text":" or"}
+
+event: delta
+data: {"type":"delta","text":" Billing"}
+
+event: delta
+data: {"type":"delta","text":" section"}
+
+event: delta
+data: {"type":"delta","text":" and"}
+
+event: delta
+data: {"type":"delta","text":" request"}
+
+event: delta
+data: {"type":"delta","text":" a"}
+
+event: delta
+data: {"type":"delta","text":" refund"}
+
+event: delta
+data: {"type":"delta","text":" for"}
+
+event: delta
+data: {"type":"delta","text":" the"}
+
+event: delta
+data: {"type":"delta","text":" duplicate"}
+
+event: delta
+data: {"type":"delta","text":" charge"}
+
+event: delta
+data: {"type":"delta","text":"."}
+
+event: delta
+data: {"type":"delta","text":" Include"}
+
+event: delta
+data: {"type":"delta","text":" the"}
+
+event: delta
+data: {"type":"delta","text":" charge"}
+
+event: delta
+data: {"type":"delta","text":" dates"}
+
+event: delta
+data: {"type":"delta","text":","}
+
+event: delta
+data: {"type":"delta","text":" amounts"}
+
+event: delta
+data: {"type":"delta","text":","}
+
+event: delta
+data: {"type":"delta","text":" and"}
+
+event: delta
+data: {"type":"delta","text":" transaction"}
+
+event: delta
+data: {"type":"delta","text":" or"}
+
+event: delta
+data: {"type":"delta","text":" invoice"}
+
+event: delta
+data: {"type":"delta","text":" IDs"}
+
+event: delta
+data: {"type":"delta","text":","}
+
+event: delta
+data: {"type":"delta","text":" plus"}
+
+event: delta
+data: {"type":"delta","text":" the"}
+
+event: delta
+data: {"type":"delta","text":" email"}
+
+event: delta
+data: {"type":"delta","text":" on"}
+
+event: delta
+data: {"type":"delta","text":" your"}
+
+event: delta
+data: {"type":"delta","text":" account"}
+
+event: delta
+data: {"type":"delta","text":";"}
+
+event: delta
+data: {"type":"delta","text":" don"}
+
+event: delta
+data: {"type":"delta","text":"’t"}
+
+event: delta
+data: {"type":"delta","text":" send"}
+
+event: delta
+data: {"type":"delta","text":" your"}
+
+event: delta
+data: {"type":"delta","text":" full"}
+
+event: delta
+data: {"type":"delta","text":" card"}
+
+event: delta
+data: {"type":"delta","text":" number"}
+
+event: delta
+data: {"type":"delta","text":"."}
+
+event: delta
+data: {"type":"delta","text":" We"}
+
+event: delta
+data: {"type":"delta","text":" can"}
+
+event: delta
+data: {"type":"delta","text":" review"}
+
+event: delta
+data: {"type":"delta","text":" the"}
+
+event: delta
+data: {"type":"delta","text":" charges"}
+
+event: delta
+data: {"type":"delta","text":" and"}
+
+event: delta
+data: {"type":"delta","text":" let"}
+
+event: delta
+data: {"type":"delta","text":" you"}
+
+event: delta
+data: {"type":"delta","text":" know"}
+
+event: delta
+data: {"type":"delta","text":" whether"}
+
+event: delta
+data: {"type":"delta","text":" a"}
+
+event: delta
+data: {"type":"delta","text":" refund"}
+
+event: delta
+data: {"type":"delta","text":" is"}
+
+event: delta
+data: {"type":"delta","text":" due"}
+
+event: delta
+data: {"type":"delta","text":"."}
+
+event: done
+data: {"type":"done","provider":"openai","model":"gpt-6-luna","usage":{"inputTokens":41,"outputTokens":123}}
+

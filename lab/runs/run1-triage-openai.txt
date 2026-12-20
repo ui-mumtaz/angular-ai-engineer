@@ -1,0 +1,10 @@
+provider=openai model=gpt-6-luna
+{
+  "category": "billing",
+  "priority": "high",
+  "summary": "Customer reports being charged twice for the Pro plan and requests an immediate refund of the duplicate charge, threatening to cancel otherwise.",
+  "customerSentiment": "frustrated",
+  "refundRequested": true,
+  "needsHumanApproval": true
+}
+model=gpt-6-luna tokens in/out=207/122 time=2310ms

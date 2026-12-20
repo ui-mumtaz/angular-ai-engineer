@@ -1,0 +1,26 @@
+# Secrets: keys live only in .env files the user writes; never commit them
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+.angular/
+*.tsbuildinfo
+
+# Reference videos downloaded for study only (third-party content): keep notes, not media
+research/ref-video/*.webm
+research/ref-video/*.json
+research/ref-video/*.txt
+research/ref-video/*.png
+research/ref-video/*.log
+
+# Large or generated video-production media
+lessons/**/audio/*.wav
+lessons/**/audio/narrate.log
+lessons/**/video/project/
+lessons/**/video/*.log
+lessons/**/video/fake_words.json
+lessons/**/capture/sheet.png
+lab/ng-new.log
