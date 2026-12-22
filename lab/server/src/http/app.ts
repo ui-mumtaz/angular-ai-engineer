@@ -14,7 +14,7 @@ const CHAT_INSTRUCTIONS = 'You are a concise support assistant for a SaaS produc
 
 const startedAt = Date.now();
 
-export function createApp(provider: AiProvider, config?: ReturnType<typeof describeConfig>, log?: (line: string) => void) {
+export function createApp(provider: AiProvider, config?: ReturnType<typeof describeConfig>, log?: (line: string) => void, promptVersion?: number) {
   const app = express();
   app.disable('x-powered-by');
   app.use(requestLog(log));
@@ -41,9 +41,9 @@ export function createApp(provider: AiProvider, config?: ReturnType<typeof descr
     const body = z.object({ question: z.string().trim().min(1).max(2000) }).strict().safeParse(req.body);
     if (!body.success) return res.status(400).json({ code: 'invalid', message: 'Body must be { question: string }', retryable: false });
     try {
-      const r = await answerQuestion(provider, body.data.question);
+      const r = await answerQuestion(provider, body.data.question, { promptVersion });
       // The browser gets the answer and whether it is complete. Provider ids and usage stay in the log.
-      console.log(`[answer] provider=${r.provider} finish=${r.finish} in=${r.usage?.inputTokens ?? '-'} out=${r.usage?.outputTokens ?? '-'} attempts=${r.attempts} provider_request_id=${r.providerRequestId ?? '-'}`);
+      console.log(`[answer] prompt=${r.prompt} provider=${r.provider} finish=${r.finish} in=${r.usage?.inputTokens ?? '-'} out=${r.usage?.outputTokens ?? '-'} attempts=${r.attempts} provider_request_id=${r.providerRequestId ?? '-'}`);
       res.json({ text: r.text, finish: r.finish });
     } catch (err) {
       const e = toProviderError(err, provider.name);

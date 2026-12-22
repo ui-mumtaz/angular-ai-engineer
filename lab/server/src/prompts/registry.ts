@@ -1,0 +1,27 @@
+import { supportAnswer } from './support-answer.js';
+
+export interface PromptVersion<V> {
+  version: number;
+  /** What changed, and why. The first thing you read when answers get worse. */
+  note: string;
+  instructions: string;
+  input: (vars: V) => string;
+}
+
+export interface RenderedPrompt {
+  /** For logs and evaluations, for example "support-answer@3". */
+  ref: string;
+  instructions: string;
+  input: string;
+}
+
+/** Every version stays here. A published version is never edited: add the next one instead. */
+export const prompts = { 'support-answer': supportAnswer };
+export type PromptId = keyof typeof prompts;
+type VarsOf<I extends PromptId> = Parameters<(typeof prompts)[I][number]['input']>[0];
+
+export function renderPrompt<I extends PromptId>(id: I, version: number, vars: VarsOf<I>): RenderedPrompt {
+  const p = prompts[id].find((x) => x.version === version);
+  if (!p) throw new RangeError(`Unknown prompt ${id}@${version}. Known versions: ${prompts[id].map((x) => x.version).join(', ')}`);
+  return { ref: `${id}@${version}`, instructions: p.instructions, input: p.input(vars) };
+}

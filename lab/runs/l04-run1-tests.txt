@@ -1,0 +1,49 @@
+✔ openai: a finished answer has the same shape as every other provider (359.8604ms)
+✔ openai: running out of output tokens is finish=length, not an exception (41.2428ms)
+✔ openai: 401 and 429 become auth and rate_limit, and never carry the key (230.7945ms)
+✔ claude: a finished answer has the same shape as every other provider (92.7816ms)
+✔ claude: running out of output tokens is finish=length, not an exception (9.9487ms)
+✔ claude: 401 and 429 become auth and rate_limit, and never carry the key (58.6153ms)
+✔ each adapter sends its own vendor format (17.3788ms)
+✔ a timeout is per attempt: two retries mean three waits (1405.9018ms)
+✔ one deadline covers every attempt, for both providers (127.6174ms)
+✔ an empty truncated answer is retried once with a higher cap, and only once (3.4678ms)
+✔ a partial answer is returned as partial, without a second bill (0.6875ms)
+✔ the browser never learns that our key is wrong (0.5367ms)
+✔ cost adds input and output at their own prices (2.0567ms)
+✔ cached input is billed at the cached price (0.3512ms)
+✔ crossing the long-context threshold reprices the whole request (0.3372ms)
+✔ an unknown model has no price, so it is an error and not zero (1.0909ms)
+✔ history that fits is left alone (0.7707ms)
+✔ the oldest messages are dropped first and the result fits (3.3581ms)
+✔ a latest message that is too big fails clearly instead of being cut (1.0192ms)
+✔ a missing key fails fast at startup and names the variable (17.7401ms)
+✔ every config problem is reported at once, without echoing values (2.8642ms)
+✔ a Secret never prints its value: string, JSON or console (3.5878ms)
+✔ describeConfig reports presence, never values (0.9406ms)
+[chat] provider=claude-mock first_delta_ms=1 deltas=6 total_ms=2 aborted=false
+[http] id=2ce2bffc POST /api/chat status=200 ms=55
+✔ POST /api/chat streams normalized SSE events (233.7589ms)
+[http] id=00226c7b POST /api/triage status=400 ms=6
+✔ POST /api/triage rejects a malformed body with 400 (30.7173ms)
+✔ GET /api/health reports configuration without leaking the key, and tags the request (78.2517ms)
+✔ published prompt support-answer@1.txt has not changed (3.3953ms)
+✔ published prompt support-answer@2.txt has not changed (0.8139ms)
+✔ published prompt support-answer@3.txt has not changed (0.6784ms)
+✔ every snapshot still has its version: old versions are kept for rollback (6.0029ms)
+✔ customer text cannot close its own section (0.9719ms)
+✔ stable context comes first and the question comes last (0.8543ms)
+✔ an unknown version fails at startup, not on the first customer (13.3367ms)
+✔ configuration picks the version, and the result says which one was used (2.0304ms)
+✔ a valid structured result passes runtime validation (3.8394ms)
+✔ model output that breaks the schema is rejected, not trusted (1.2864ms)
+✔ empty and oversized tickets never reach the provider (0.5226ms)
+✔ provider selection is backend config; Claude without a key is a labelled mock (6.1443ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5765.1006

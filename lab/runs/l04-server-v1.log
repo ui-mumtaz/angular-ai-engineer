@@ -1,0 +1,4 @@
+[config] {"provider":"openai","openai":{"key":"set","model":"gpt-6-luna"},"anthropic":{"key":"missing (Claude runs as a labelled mock)","model":"claude-haiku-5-5"},"prompt":"support-answer@1","port":3178}
+API on http://localhost:3178  provider=openai  model=gpt-6-luna
+[answer] prompt=support-answer@1 provider=openai finish=complete in=40 out=92 attempts=1 provider_request_id=req_95bb9c9a8e3d4a929ba9f5114506e1be
+[http] id=67da7586 POST /api/answer status=200 ms=1957

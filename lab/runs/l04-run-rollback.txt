@@ -1,0 +1,14 @@
+# same server code, two configurations
+POST localhost:3177/api/answer
+{"text":"Open Settings, then Payments, then Receipts, and select last month’s Download PDF button.","finish":"complete"}
+POST localhost:3178/api/answer
+{"text":"Go to **Settings → Billing** (or **Plan & Billing**) and open **Invoices**. Find last month’s invoice, then select **Download PDF**. If you don’t see it, you may need to be an account owner or billing admin.","finish":"complete"}
+extra field promptVersion from the browser:
+{"code":"invalid","message":"Body must be { question: string }","retryable":false} status=400
+SUPPORT_ANSWER_PROMPT=9 npm start
+
+> angular-ai-engineer-lab-server@0.1.0 start
+> node --env-file-if-exists=.env --import tsx src/main.ts
+
+Invalid server configuration:
+  - SUPPORT_ANSWER_PROMPT: must be one of 1, 2, 3

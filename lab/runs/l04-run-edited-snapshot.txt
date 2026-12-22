@@ -1,0 +1,3 @@
+unchanged support-answer@1.txt
+unchanged support-answer@2.txt
+REFUSED   support-answer@3.txt: published text was edited. Add a new version instead.
