@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { AiProvider, ChatMessage, StreamEvent, StructuredRequest, StructuredResult } from './contract.js';
+import type { AiProvider, ChatMessage, StreamEvent, StructuredRequest, StructuredResult, TextRequest, TextResult } from './contract.js';
 
 /**
  * Used when AI_PROVIDER=claude and no ANTHROPIC_API_KEY is set.
@@ -11,6 +11,10 @@ export class MockClaudeProvider implements AiProvider {
 
   constructor(private readonly fixture: unknown) {}
 
+  async generateText(_req: TextRequest): Promise<TextResult> {
+    return { text: '[mock Claude] Same contract, different adapter.', finish: 'complete', provider: this.name, model: this.model };
+  }
+
   async generateStructured<S extends z.ZodType>(req: StructuredRequest<S>): Promise<StructuredResult<z.infer<S>>> {
     return { data: req.schema.parse(this.fixture), provider: this.name, model: this.model };
   }
@@ -19,6 +23,6 @@ export class MockClaudeProvider implements AiProvider {
     for (const word of '[mock Claude] Same contract, different adapter.'.split(' ')) {
       yield { type: 'delta', text: word + ' ' };
     }
-    yield { type: 'done', provider: this.name, model: this.model };
+    yield { type: 'done', provider: this.name, model: this.model, finish: 'complete' };
   }
 }

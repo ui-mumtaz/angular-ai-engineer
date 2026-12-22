@@ -1,0 +1,6 @@
+[config] {"provider":"openai","openai":{"key":"set","model":"gpt-6-luna"},"anthropic":{"key":"missing (Claude runs as a labelled mock)","model":"claude-haiku-5-5"},"port":3112}
+API on http://localhost:3112  provider=openai  model=gpt-6-luna
+[http] id=390a3eae GET /api/health status=200 ms=15
+[answer] failed kind=auth status=401 provider_request_id=req_78ace24c8ddf487da1cfb3da7467dc5e
+[http] id=7afb3ec8 POST /api/answer status=502 ms=1038
+[http] id=872d3d16 POST /api/answer status=400 ms=5

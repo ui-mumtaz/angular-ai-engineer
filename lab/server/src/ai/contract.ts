@@ -11,8 +11,35 @@ export interface ChatMessage {
 /** Normalized stream events, sent to the browser as SSE. */
 export type StreamEvent =
   | { type: 'delta'; text: string }
-  | { type: 'done'; provider: ProviderName; model: string; usage?: Usage }
+  | { type: 'done'; provider: ProviderName; model: string; finish: Finish; usage?: Usage }
   | { type: 'error'; message: string };
+
+/** Why the model stopped: it finished, it ran out of output tokens, or the provider refused or filtered it. */
+export type Finish = 'complete' | 'length' | 'blocked';
+
+export interface TextRequest {
+  instructions: string;
+  input: string;
+  /** Safety cap for everything the model generates, including reasoning. */
+  maxOutputTokens: number;
+}
+
+export interface TextResult {
+  text: string;
+  finish: Finish;
+  provider: ProviderName;
+  model: string;
+  usage?: Usage;
+  /** The provider's own id for this call: quote it when you contact their support. */
+  providerRequestId?: string;
+}
+
+/** Test seam: adapters accept a fake `fetch`, so the real SDK code runs without a network. */
+export interface ClientOptions {
+  fetch?: typeof fetch;
+  maxRetries?: number;
+  timeoutMs?: number;
+}
 
 export interface Usage {
   inputTokens: number;
@@ -36,6 +63,7 @@ export interface StructuredResult<T> {
 export interface AiProvider {
   readonly name: ProviderName;
   readonly model: string;
+  generateText(req: TextRequest, signal?: AbortSignal): Promise<TextResult>;
   generateStructured<S extends z.ZodType>(req: StructuredRequest<S>): Promise<StructuredResult<z.infer<S>>>;
   streamText(instructions: string, messages: ChatMessage[], signal?: AbortSignal): AsyncIterable<StreamEvent>;
 }

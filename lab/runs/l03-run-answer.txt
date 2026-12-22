@@ -1,0 +1,4 @@
+$ npm run l03 -- answer
+provider=openai model=gpt-6-luna finish=complete attempts=1
+usage={"inputTokens":39,"outputTokens":93} providerRequestId=present
+text: Go to **Settings → Billing → Invoices**, find last month’s invoice, and select **Download** or **PDF**. If you don’t see the billing section, you may need an account owner or billing admin to access it.

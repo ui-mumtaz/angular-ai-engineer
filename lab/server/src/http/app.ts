@@ -2,6 +2,8 @@ import express from 'express';
 import { z } from 'zod';
 import type { AiProvider, StreamEvent } from '../ai/contract.js';
 import { triageTicket } from '../triage/triage.service.js';
+import { answerQuestion } from '../answer/answer.service.js';
+import { toHttp, toProviderError } from '../ai/provider-error.js';
 import type { describeConfig } from '../config.js';
 import { requestLog } from './request-log.js';
 
@@ -32,6 +34,22 @@ export function createApp(provider: AiProvider, config?: ReturnType<typeof descr
       if (err instanceof RangeError) return res.status(400).json({ error: err.message });
       console.error('[triage] failed:', (err as Error).message); // never log keys or raw tickets
       res.status(502).json({ error: 'AI provider unavailable. Please retry.' });
+    }
+  });
+
+  app.post('/api/answer', async (req, res) => {
+    const body = z.object({ question: z.string().trim().min(1).max(2000) }).strict().safeParse(req.body);
+    if (!body.success) return res.status(400).json({ code: 'invalid', message: 'Body must be { question: string }', retryable: false });
+    try {
+      const r = await answerQuestion(provider, body.data.question);
+      // The browser gets the answer and whether it is complete. Provider ids and usage stay in the log.
+      console.log(`[answer] provider=${r.provider} finish=${r.finish} in=${r.usage?.inputTokens ?? '-'} out=${r.usage?.outputTokens ?? '-'} attempts=${r.attempts} provider_request_id=${r.providerRequestId ?? '-'}`);
+      res.json({ text: r.text, finish: r.finish });
+    } catch (err) {
+      const e = toProviderError(err, provider.name);
+      console.error(`[answer] failed kind=${e.kind} status=${e.status ?? '-'} provider_request_id=${e.providerRequestId ?? '-'}`);
+      const http = toHttp(e);
+      res.status(http.status).json(http.body);
     }
   });
 

@@ -1,0 +1,4 @@
+$ AI_PROVIDER=claude npm run l03 -- answer
+provider=claude-mock model=mock (no Anthropic key) finish=complete attempts=1
+usage=undefined providerRequestId=-
+text: [mock Claude] Same contract, different adapter.

@@ -1,0 +1,39 @@
+✔ openai: a finished answer has the same shape as every other provider (60.2241ms)
+✔ openai: running out of output tokens is finish=length, not an exception (3.5838ms)
+✔ openai: 401 and 429 become auth and rate_limit, and never carry the key (37.6279ms)
+✔ claude: a finished answer has the same shape as every other provider (41.092ms)
+✔ claude: running out of output tokens is finish=length, not an exception (7.2328ms)
+✔ claude: 401 and 429 become auth and rate_limit, and never carry the key (21.4166ms)
+✔ each adapter sends its own vendor format (15.0576ms)
+✔ an empty truncated answer is retried once with a higher cap, and only once (1.8146ms)
+✔ a partial answer is returned as partial, without a second bill (1.6073ms)
+✔ the browser never learns that our key is wrong (1.6954ms)
+✔ cost adds input and output at their own prices (2.9596ms)
+✔ cached input is billed at the cached price (0.5472ms)
+✔ crossing the long-context threshold reprices the whole request (0.4793ms)
+✔ an unknown model has no price, so it is an error and not zero (1.3822ms)
+✔ history that fits is left alone (1.0112ms)
+✔ the oldest messages are dropped first and the result fits (6.3009ms)
+✔ a latest message that is too big fails clearly instead of being cut (1.1636ms)
+✔ a missing key fails fast at startup and names the variable (27.5598ms)
+✔ every config problem is reported at once, without echoing values (5.5945ms)
+✔ a Secret never prints its value: string, JSON or console (7.8248ms)
+✔ describeConfig reports presence, never values (1.7612ms)
+[chat] provider=claude-mock first_delta_ms=1 deltas=6 total_ms=16 aborted=false
+[http] id=2d3d12b3 POST /api/chat status=200 ms=99
+✔ POST /api/chat streams normalized SSE events (538.3514ms)
+[http] id=ce8dc8c3 POST /api/triage status=400 ms=12
+✔ POST /api/triage rejects a malformed body with 400 (73.1514ms)
+✔ GET /api/health reports configuration without leaking the key, and tags the request (103.0258ms)
+✔ a valid structured result passes runtime validation (17.106ms)
+✔ model output that breaks the schema is rejected, not trusted (5.0853ms)
+✔ empty and oversized tickets never reach the provider (4.9219ms)
+✔ provider selection is backend config; Claude without a key is a labelled mock (19.0505ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7642.4078

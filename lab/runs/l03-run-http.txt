@@ -1,0 +1,10 @@
+$ curl -s -i -X POST localhost:3111/api/answer -d {"question":"How do I download last month's invoice?"}
+HTTP/1.1 200 OK
+x-request-id: 3adc8a7f
+Content-Type: application/json; charset=utf-8
+Content-Length: 292
+
+{"text":"Open your account’s **Billing** or **Plan & billing** settings, then go to **Invoices** or **Billing history**. Find last month’s invoice and select **Download PDF**; if you don’t see it, check that you’re signed in as an account owner or billing admin.","finish":"complete"}
+
+$ curl … -d {"question":"Hi","model":"gpt-6.3-astra"}
+{"code":"invalid","message":"Body must be { question: string }","retryable":false} [400]

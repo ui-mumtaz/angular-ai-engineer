@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 /** Mirrors the backend's normalized events. No provider formats in Angular. */
 export type StreamEvent =
   | { type: 'delta'; text: string }
-  | { type: 'done'; provider: string; model: string; usage?: { inputTokens: number; outputTokens: number } }
+  | { type: 'done'; provider: string; model: string; finish: 'complete' | 'length' | 'blocked'; usage?: { inputTokens: number; outputTokens: number } }
   | { type: 'error'; message: string };
 
 export interface ChatMessage { role: 'user' | 'assistant'; content: string }

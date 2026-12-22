@@ -1,0 +1,3 @@
+$ npm run l03 -- timeout
+caught: openai: timeout kind=timeout
+browser sees: {"status":504,"body":{"code":"timeout","message":"The assistant took too long. Please try again.","retryable":true}}

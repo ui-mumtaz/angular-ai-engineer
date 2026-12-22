@@ -1,0 +1,10 @@
+$ curl -s -i -X POST localhost:3112/api/answer -d {"question":"How do I download last month's invoice?"}
+HTTP/1.1 502 Bad Gateway
+x-request-id: 7afb3ec8
+Content-Type: application/json; charset=utf-8
+Content-Length: 79
+
+{"code":"failed","message":"The assistant could not answer.","retryable":false}
+
+$ curl … -d {"question":"Hi","model":"gpt-6.3-astra"}
+{"code":"invalid","message":"Body must be { question: string }","retryable":false} [400]
