@@ -1,0 +1,20 @@
+$ npm test   (summary)
+ok 1 - openai: a finished answer has the same shape as every other provider
+ok 2 - openai: running out of output tokens is finish=length, not an exception
+ok 3 - openai: 401 and 429 become auth and rate_limit, and never carry the key
+ok 4 - claude: a finished answer has the same shape as every other provider
+ok 5 - claude: running out of output tokens is finish=length, not an exception
+ok 6 - claude: 401 and 429 become auth and rate_limit, and never carry the key
+ok 13 - openai: a valid answer becomes typed data
+ok 14 - openai: broken JSON, wrong values and extra-long text are all rejected
+ok 15 - openai: a cut-off or refused answer is never parsed
+ok 16 - claude: a valid answer becomes typed data
+ok 17 - claude: broken JSON, wrong values and extra-long text are all rejected
+ok 18 - claude: a cut-off or refused answer is never parsed
+ok 19 - the error detail names the field and the rule, never the value
+ok 20 - one Zod schema, two vendor formats: only one of them is told the length limit as a rule
+ok 21 - business rules win over the model
+ok 39 - published prompt ticket-triage@1.txt has not changed
+# tests 48
+# pass 48
+# fail 0

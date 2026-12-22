@@ -27,13 +27,17 @@ export function createApp(provider: AiProvider, config?: ReturnType<typeof descr
 
   app.post('/api/triage', async (req, res) => {
     const body = z.object({ text: z.string() }).safeParse(req.body);
-    if (!body.success) return res.status(400).json({ error: 'Body must be { text: string }' });
+    if (!body.success) return res.status(400).json({ code: 'invalid', message: 'Body must be { text: string }', retryable: false });
     try {
-      res.json(await triageTicket(provider, body.data.text));
+      const r = await triageTicket(provider, body.data.text);
+      console.log(`[triage] prompt=${r.prompt} provider=${r.provider} in=${r.usage?.inputTokens ?? '-'} out=${r.usage?.outputTokens ?? '-'} provider_request_id=${r.providerRequestId ?? '-'}`);
+      res.json(r.data);
     } catch (err) {
-      if (err instanceof RangeError) return res.status(400).json({ error: err.message });
-      console.error('[triage] failed:', (err as Error).message); // never log keys or raw tickets
-      res.status(502).json({ error: 'AI provider unavailable. Please retry.' });
+      if (err instanceof RangeError) return res.status(400).json({ code: 'invalid', message: err.message, retryable: false });
+      const e = toProviderError(err, provider.name); // never log the ticket or the raw answer
+      console.error(`[triage] failed kind=${e.kind} detail=${e.detail ?? '-'} provider_request_id=${e.providerRequestId ?? '-'}`);
+      const http = toHttp(e);
+      res.status(http.status).json(http.body);
     }
   });
 

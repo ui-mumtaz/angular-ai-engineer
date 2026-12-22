@@ -3,9 +3,12 @@ import { zodTextFormat } from 'openai/helpers/zod';
 import type { z } from 'zod';
 import type { AiProvider, ChatMessage, ClientOptions, Finish, StreamEvent, StructuredRequest, StructuredResult, TextRequest, TextResult } from './contract.js';
 import { ProviderError, toProviderError } from './provider-error.js';
+import { readStructured } from './structured.js';
 
-const finishOf = (r: { status?: string | null; incomplete_details?: { reason?: string } | null }): Finish =>
-  r.status !== 'incomplete' ? 'complete' : r.incomplete_details?.reason === 'content_filter' ? 'blocked' : 'length';
+type Ended = Pick<OpenAI.Responses.Response, 'status' | 'incomplete_details' | 'output'>;
+const refused = (r: Ended) => (r.output ?? []).some((o) => o.type === 'message' && o.content.some((c) => c.type === 'refusal'));
+const finishOf = (r: Ended): Finish =>
+  refused(r) || r.incomplete_details?.reason === 'content_filter' ? 'blocked' : r.status === 'incomplete' ? 'length' : 'complete';
 
 /** Responses are stored by the provider unless we say no. We don't read them back, so customer text is not stored for retrieval. */
 const STORE = false;
@@ -19,10 +22,16 @@ export class OpenAiProvider implements AiProvider {
     this.client = new OpenAI({ apiKey, timeout: o.timeoutMs ?? 30_000, maxRetries: o.maxRetries ?? 2, fetch: o.fetch });
   }
 
-  async generateText(req: TextRequest, signal?: AbortSignal): Promise<TextResult> {
+  generateText(req: TextRequest, signal?: AbortSignal): Promise<TextResult> { return this.send(req, signal); }
+
+  async generateStructured<S extends z.ZodType>(req: StructuredRequest<S>, signal?: AbortSignal): Promise<StructuredResult<z.infer<S>>> {
+    return readStructured(req.schema, await this.send(req, signal, zodTextFormat(req.schema, req.schemaName)));
+  }
+
+  private async send(req: TextRequest, signal?: AbortSignal, format?: OpenAI.Responses.ResponseFormatTextConfig): Promise<TextResult> {
     try {
       const r = await this.client.responses.create(
-        { model: this.model, instructions: req.instructions, input: req.input, max_output_tokens: req.maxOutputTokens, store: STORE },
+        { model: this.model, instructions: req.instructions, input: req.input, max_output_tokens: req.maxOutputTokens, store: STORE, text: format && { format } },
         { signal },
       );
       if (r.status === 'failed') throw new ProviderError('unavailable', this.name, undefined, r._request_id ?? undefined);
@@ -32,24 +41,6 @@ export class OpenAiProvider implements AiProvider {
         providerRequestId: r._request_id ?? undefined,
       };
     } catch (err) { throw toProviderError(err, this.name); }
-  }
-
-  async generateStructured<S extends z.ZodType>(req: StructuredRequest<S>): Promise<StructuredResult<z.infer<S>>> {
-    const response = await this.client.responses.parse({
-      model: this.model,
-      instructions: req.instructions,
-      input: req.input,
-      store: STORE,
-      text: { format: zodTextFormat(req.schema, req.schemaName) },
-    });
-    if (response.output_parsed == null) throw new Error(`No parsed output (status: ${response.status})`);
-    return {
-      // Model output is untrusted: validate again at runtime with our own schema.
-      data: req.schema.parse(response.output_parsed),
-      provider: this.name,
-      model: response.model,
-      usage: response.usage && { inputTokens: response.usage.input_tokens, outputTokens: response.usage.output_tokens },
-    };
   }
 
   async *streamText(instructions: string, messages: ChatMessage[], signal?: AbortSignal): AsyncIterable<StreamEvent> {

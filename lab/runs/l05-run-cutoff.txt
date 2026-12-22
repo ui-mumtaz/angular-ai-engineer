@@ -1,0 +1,2 @@
+$ npm run l05 -- cutoff
+caught kind=bad_output detail=finish=length

@@ -2,10 +2,10 @@ import { Component, inject, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { ChatMessage, ChatStreamService } from './chat-stream.service';
 
+/** What our own backend promises. It has already checked the model's answer, so the browser never parses model text. */
 interface Triage {
-  data: { category: string; priority: string; summary: string; customerSentiment: string;
-          refundRequested: boolean; needsHumanApproval: boolean };
-  provider: string; model: string;
+  category: string; priority: string; summary: string; customerSentiment: string;
+  refundRequested: boolean; needsHumanApproval: boolean; orderId: string | null;
 }
 
 @Component({
@@ -19,14 +19,14 @@ interface Triage {
         <button (click)="triage()" [disabled]="triaging()">{{ triaging() ? 'Triaging…' : 'Triage ticket' }}</button>
         @if (result(); as r) {
           <dl>
-            <dt>Category</dt><dd>{{ r.data.category }}</dd>
-            <dt>Priority</dt><dd [class.hot]="r.data.priority === 'high' || r.data.priority === 'urgent'">{{ r.data.priority }}</dd>
-            <dt>Sentiment</dt><dd>{{ r.data.customerSentiment }}</dd>
-            <dt>Summary</dt><dd>{{ r.data.summary }}</dd>
-            <dt>Refund</dt><dd>{{ r.data.refundRequested ? 'requested' : 'no' }}</dd>
+            <dt>Category</dt><dd>{{ r.category }}</dd>
+            <dt>Priority</dt><dd [class.hot]="r.priority === 'high' || r.priority === 'urgent'">{{ r.priority }}</dd>
+            <dt>Sentiment</dt><dd>{{ r.customerSentiment }}</dd>
+            <dt>Summary</dt><dd>{{ r.summary }}</dd>
+            <dt>Order</dt><dd>{{ r.orderId ?? 'not given' }}</dd>
+            <dt>Refund</dt><dd>{{ r.refundRequested ? 'requested' : 'no' }}</dd>
           </dl>
-          @if (r.data.needsHumanApproval) { <p class="gate">Needs human approval before any refund</p> }
-          <small>{{ r.provider }} · {{ r.model }}</small>
+          @if (r.needsHumanApproval) { <p class="gate">Needs human approval before any refund</p> }
         }
         @if (triageError()) { <p role="alert">{{ triageError() }}</p> }
       </section>
@@ -83,7 +83,7 @@ export class App {
       const res = await fetch('/api/triage', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: this.ticket() }) });
       const body = await res.json();
-      if (!res.ok) throw new Error(body.error);
+      if (!res.ok) throw new Error(body.message);
       this.result.set(body);
     } catch (e) { this.triageError.set((e as Error).message); }
     finally { this.triaging.set(false); }

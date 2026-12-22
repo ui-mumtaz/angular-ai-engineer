@@ -1,4 +1,5 @@
 import { supportAnswer } from './support-answer.js';
+import { ticketTriage } from './ticket-triage.js';
 
 export interface PromptVersion<V> {
   version: number;
@@ -16,12 +17,12 @@ export interface RenderedPrompt {
 }
 
 /** Every version stays here. A published version is never edited: add the next one instead. */
-export const prompts = { 'support-answer': supportAnswer };
+export const prompts = { 'support-answer': supportAnswer, 'ticket-triage': ticketTriage };
 export type PromptId = keyof typeof prompts;
 type VarsOf<I extends PromptId> = Parameters<(typeof prompts)[I][number]['input']>[0];
 
 export function renderPrompt<I extends PromptId>(id: I, version: number, vars: VarsOf<I>): RenderedPrompt {
-  const p = prompts[id].find((x) => x.version === version);
+  const p = (prompts[id] as PromptVersion<VarsOf<I>>[]).find((x) => x.version === version);
   if (!p) throw new RangeError(`Unknown prompt ${id}@${version}. Known versions: ${prompts[id].map((x) => x.version).join(', ')}`);
   return { ref: `${id}@${version}`, instructions: p.instructions, input: p.input(vars) };
 }

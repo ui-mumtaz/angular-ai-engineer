@@ -46,24 +46,20 @@ export interface Usage {
   outputTokens: number;
 }
 
-export interface StructuredRequest<S extends z.ZodType> {
-  instructions: string;
-  input: string;
+export interface StructuredRequest<S extends z.ZodType> extends TextRequest {
   schema: S;
   schemaName: string;
 }
 
-export interface StructuredResult<T> {
+/** Only `data` that passed our own schema gets this far. */
+export interface StructuredResult<T> extends Omit<TextResult, 'text' | 'finish'> {
   data: T;
-  provider: ProviderName;
-  model: string;
-  usage?: Usage;
 }
 
 export interface AiProvider {
   readonly name: ProviderName;
   readonly model: string;
   generateText(req: TextRequest, signal?: AbortSignal): Promise<TextResult>;
-  generateStructured<S extends z.ZodType>(req: StructuredRequest<S>): Promise<StructuredResult<z.infer<S>>>;
+  generateStructured<S extends z.ZodType>(req: StructuredRequest<S>, signal?: AbortSignal): Promise<StructuredResult<z.infer<S>>>;
   streamText(instructions: string, messages: ChatMessage[], signal?: AbortSignal): AsyncIterable<StreamEvent>;
 }

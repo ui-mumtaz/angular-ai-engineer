@@ -2,7 +2,9 @@
 export type ProviderErrorKind = 'auth' | 'rate_limit' | 'timeout' | 'bad_request' | 'unavailable' | 'aborted' | 'bad_output';
 
 export class ProviderError extends Error {
-  constructor(readonly kind: ProviderErrorKind, readonly provider: string, readonly status?: number, readonly providerRequestId?: string) {
+  constructor(readonly kind: ProviderErrorKind, readonly provider: string, readonly status?: number, readonly providerRequestId?: string,
+    /** For our log, for example "summary:too_big". Field names and rules, never values. */
+    readonly detail?: string) {
     super(`${provider}: ${kind}${status ? ` (HTTP ${status})` : ''}`); // no vendor message: it can echo input or part of a key
   }
 }

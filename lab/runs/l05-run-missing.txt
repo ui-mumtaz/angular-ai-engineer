@@ -1,0 +1,11 @@
+$ npm run l05 -- missing 10
+model=gpt-6-luna
+ticket: Do you sponsor local football clubs? We already paid for the shirts.
+
+every field must have a value
+  10x {"category":"billing","orderId":"","amountUsd":0}
+
+with a way to say "I don't know"
+  10x {"category":"other","orderId":null,"amountUsd":null}
+
+20 calls, in=1610 out=1706 cost=$0.001014

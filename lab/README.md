@@ -35,9 +35,10 @@ lab/
     scripts/l02-tokens.ts          Lesson 2 experiments (npm run l02 -- <name>)
     scripts/l03-first-call.ts      Lesson 3 runs: answer, retry, timeout (npm run l03 -- <name>)
     scripts/l04-prompts.ts         Lesson 4: show a prompt, compare versions (npm run l04 -- <name>)
+    scripts/l05-structured.ts      Lesson 5: JSON by prompt vs schema, missing data, cut-off answers (npm run l05 -- <name>)
   client/   Angular 22.3 app: triage panel + streaming chat (Signals + RxJS, fetch-based SSE, Stop = abort)
   experiments/  l01-key-leak: why a key in Angular is public (fake key)
-  runs/     real outputs used in the videos: run* (intro), l01-*, l02-*, l03-*, l04-*
+  runs/     real outputs used in the videos: run* (intro), l01-*, l02-*, l03-*, l04-*, l05-*
 ```
 
 ## Setup
@@ -55,13 +56,14 @@ Add-Content -Path "C:\AI\ANGULAR AI ENGINEER\lab\server\.env" -Value ("OPENAI_AP
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm start          # API on http://localhost:3100
 cd "C:\AI\ANGULAR AI ENGINEER\lab\client"; npx ng serve --port 4300   # proxies /api → 3100
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm run triage -- "I was charged twice…"
-cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm test         # 38 tests, no network, no keys
+cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm test         # 48 tests, no network, no keys
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm run l02 -- count   # also: inference, limit, effort, varies, budget (real calls, tiny cost)
 ```
 Switch provider: `AI_PROVIDER=claude` in `.env`. Without `ANTHROPIC_API_KEY` this gives the labelled mock.
 
 ## Verified (Node 22.23.4, Windows 11)
 - 2026-12-22: Lesson 4: `npm test` 38/38 pass, 90 live calls comparing three prompt versions, edited-prompt and rollback runs (`runs/l04-*`).
+- 2026-12-23: Lesson 5: `npm test` 48/48 pass, live runs comparing three ways to get JSON (90 calls), missing-data runs (20 calls), one HTTP run (`runs/l05-*`).
 - 2026-12-22: Lesson 3: `npm test` 30/30 pass, live answer, retry, timeout and rejected-key runs (`runs/l03-*`).
 - 2026-12-22: `tsc --noEmit` clean, `npm test` 18/18 pass (`runs/l02-run1-tests.txt`), six live token experiments (`runs/l02-run2..7`).
 - 2026-12-21: health, fail-fast, key-leak and browser-network runs (`runs/l01-*`).

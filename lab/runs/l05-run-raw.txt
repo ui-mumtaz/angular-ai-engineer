@@ -1,0 +1,4 @@
+$ npm run l05 -- raw
+{"category":"Bug","priority":"medium","summary":"The export button has stopped working in Chrome on Windows 11 since this morning.","customerSentiment":"neutral","refundRequested":false,"needsHumanApproval":false,"orderId":null}
+
+rejected: category:invalid_value

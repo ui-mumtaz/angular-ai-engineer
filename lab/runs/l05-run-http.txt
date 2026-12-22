@@ -1,0 +1,3 @@
+$ curl -s -X POST localhost:3125/api/triage -d {"text":"I was charged twice for order PD-1042. Please give me my money back!"}
+{"category":"billing","priority":"high","summary":"The customer says they were charged twice for order PD-1042 and requests a refund.","customerSentiment":"frustrated","refundRequested":true,"needsHumanApproval":true,"orderId":"PD-1042"}
+[200]

@@ -9,7 +9,7 @@ export interface SupportVars {
 }
 
 /** Values are data. Escaping "<" means a value can never close its own section or open a new one. */
-const data = (v: string | number) => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+export const data = (v: string | number) => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 
 /** Stable parts first (they can be cached), the question last (it changes every time). */
 const withContext = (v: SupportVars) => [

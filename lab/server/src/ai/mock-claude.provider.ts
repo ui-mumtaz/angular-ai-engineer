@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import type { AiProvider, ChatMessage, StreamEvent, StructuredRequest, StructuredResult, TextRequest, TextResult } from './contract.js';
+import { readStructured } from './structured.js';
 
 /**
  * Used when AI_PROVIDER=claude and no ANTHROPIC_API_KEY is set.
@@ -16,7 +17,7 @@ export class MockClaudeProvider implements AiProvider {
   }
 
   async generateStructured<S extends z.ZodType>(req: StructuredRequest<S>): Promise<StructuredResult<z.infer<S>>> {
-    return { data: req.schema.parse(this.fixture), provider: this.name, model: this.model };
+    return readStructured(req.schema, { text: JSON.stringify(this.fixture), finish: 'complete', provider: this.name, model: this.model });
   }
 
   async *streamText(_i: string, _m: ChatMessage[]): AsyncIterable<StreamEvent> {

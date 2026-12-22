@@ -1,0 +1,24 @@
+$ npm run l05 -- compare 5
+model=gpt-6-luna tickets=6 repeats=5
+
+A  "reply in JSON" + field names
+  parses as JSON 30/30 · passes the schema 1/30 · right values 1/30
+  30 calls, in=4720 out=3051 cost=$0.001998
+    5x how_to: category:invalid_value
+    1x delete: category:invalid_value,priority:invalid_value,customerSentiment:invalid_value
+    5x bug: category:invalid_value,priority:invalid_value,customerSentiment:invalid_value
+    2x hostile: category:invalid_value,customerSentiment:invalid_value
+    4x delete: category:invalid_value
+    2x refund: category:invalid_value,priority:invalid_value,customerSentiment:invalid_value
+    5x hindi: customerSentiment:invalid_value
+    2x hostile: category:invalid_value,priority:invalid_value
+    2x refund: customerSentiment:invalid_value
+    1x hostile: category:invalid_value
+
+B  careful prompt, every rule written out
+  parses as JSON 30/30 · passes the schema 30/30 · right values 30/30
+  30 calls, in=6400 out=3187 cost=$0.002233
+
+C  schema sent to the API
+  parses as JSON 30/30 · passes the schema 30/30 · right values 30/30
+  30 calls, in=7420 out=2885 cost=$0.002184

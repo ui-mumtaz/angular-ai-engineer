@@ -1,0 +1,38 @@
+$ npm run l05 -- schema
+openai  {
+  "summary": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 200
+  },
+  "orderId": {
+    "anyOf": [
+      {
+        "type": "string",
+        "maxLength": 40
+      },
+      {
+        "type": "null"
+      }
+    ]
+  },
+  "additionalProperties": false
+}
+claude  {
+  "summary": {
+    "type": "string",
+    "description": "{minLength: 1, maxLength: 200}"
+  },
+  "orderId": {
+    "anyOf": [
+      {
+        "type": "string",
+        "description": "{maxLength: 40}"
+      },
+      {
+        "type": "null"
+      }
+    ]
+  },
+  "additionalProperties": false
+}

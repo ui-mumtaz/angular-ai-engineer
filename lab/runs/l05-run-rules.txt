@@ -1,0 +1,3 @@
+$ npm run l05 -- rules
+model says  {"category":"billing","priority":"high","summary":"Wants a refund.","customerSentiment":"angry","refundRequested":true,"needsHumanApproval":false,"orderId":"PD-9999"}
+rules say   {"category":"billing","priority":"high","summary":"Wants a refund.","customerSentiment":"angry","refundRequested":true,"needsHumanApproval":true,"orderId":null}
