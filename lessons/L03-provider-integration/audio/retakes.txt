@@ -1,0 +1,23 @@
+A five oh two, a short message, and one more field: re-try able, false.
+
+On a live system, those questions aren't rare.
+
+With Clawed selected and no key, it starts with the mock, and the health check tells you that.
+
+The user can't fix it by clicking a button again, so re-try able is false, and the message says only that the assistant couldn't answer.
+
+We'll build that in the lesson on tool calling.
+
+And the browser would see a five oh four, with a clear message, and re-try able set to true.
+
+Everything in between is real code: building the request, reading the answer, throwing the errors.
+
+Here's the same command, this time with Clawed as the provider.
+
+When you hit a rate limit, the provider can tell you how long to wait.
+
+And log the name of the model that answered. If quality drops one morning, that's the first thing you'll want to check.
+
+And show that partial text to the user, with a clear note that it was cut off. Half an answer that looks finished is worse than an error.
+
+A five oh two, a short message, and one more field. Can the user try again? False.

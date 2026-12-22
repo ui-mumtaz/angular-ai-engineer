@@ -258,7 +258,7 @@ code(bi, d, "first-call", KP, "openai.provider.ts", CALL, "Let's start at the bo
      marks=[(1, "a model,", HC), (2, "some instructions", HV), (3, "the user's input", HV), (4, "a limit on the output", HG), (5, "a setting called store", HR)], fs=38)
 
 big("field-model", "Field 1 · model", "A new model is a config change, not a code search.",
-    [("from configuration", G, "comes from configuration"), ("never from the browser", R, "never from the browser"), ("never typed into the code", AM, "never typed into")], gold=("config", "change,"), first="Models change often")
+    [("from configuration", G, "comes from configuration"), ("never from the browser", R, "never from the browser"), ("never typed into the code", AM, "never typed into"), ("log which model answered", C, "log the name")], gold=("config", "change,"), first="Models change often")
 
 bi, d = S("field-instructions")
 body = (kick("Fields 2 and 3 · keep them apart", V) + '<div style="display:flex;gap:28px;margin-top:40px">'

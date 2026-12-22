@@ -461,7 +461,7 @@ bi, d = S("interview-1")
 qa(bi, d, "interview-1", [("What's the difference between a system prompt and a user prompt?", "System: written by the developer: role, rules, format. User: the request and its data. The model gives the first more weight, but it isn't a security boundary.", "Question one", "The system prompt is")])
 bi, d = S("interview-2")
 qa(bi, d, "interview-2", [("What is context engineering?", "Choosing what the model sees for each request: facts, documents, history, and their order.", "Question two", "It's choosing what"),
-                          ("How do you change a prompt safely in production?", "New version, same test cases, release by configuration, log the version, keep the old one.", "Question three", "Add a new version")])
+                          ("How do you change a prompt safely on a live system?", "New version, same test cases, release by configuration, log the version, keep the old one.", "Question three", "Add a new version")])
 
 bi, d = S("challenge")
 body = (kick("Your challenge", AM) + f'<div id="ch-a" class="panel" style="margin-top:24px;padding:28px 34px;border-color:{AM};width:1600px"><div class="h2" style="font-size:42px">Write <span class="mono" style="color:{AM}">support-answer@4</span></div><div class="body" style="font-size:32px;margin-top:12px">keep the strict rule, but always mention the plan that solves the problem</div></div>'

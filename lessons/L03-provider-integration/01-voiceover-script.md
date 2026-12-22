@@ -27,7 +27,7 @@ By the end, you'll be able to do four things. Make a first call to the Responses
 
 **[SCREEN: naive]**
 
-Here's the version most tutorials show you. Create a client, send a prompt, return the text. Five lines, and it works. The trouble is everything it leaves out. What if the answer was cut off? What if the provider is slow, or busy? What if your key expired last night? In production, those questions aren't rare. They're a normal Tuesday.
+Here's the version most tutorials show you. Create a client, send a prompt, return the text. Five lines, and it works. The trouble is everything it leaves out. What if the answer was cut off? What if the provider is slow, or busy? What if your key expired last night? On a live system, those questions aren't rare. They're a normal Tuesday.
 
 **[SCREEN: architecture]**
 
@@ -43,7 +43,7 @@ Let's start at the bottom, with the call itself. OpenAI's main interface for thi
 
 **[SCREEN: field-model]**
 
-The model comes from configuration, never from the browser and never typed into the code. Models change often. Moving to a new one should be a config change and a test run, not a search through your source files.
+The model comes from configuration, never from the browser and never typed into the code. Models change often. Moving to a new one should be a config change and a test run, not a search through your source files. And log the name of the model that answered. If quality drops one morning, that's the first thing you'll want to check.
 
 **[SCREEN: field-instructions]**
 
@@ -95,7 +95,7 @@ And which adapter runs? One function decides, from validated configuration. If t
 
 **[SCREEN: config-check]**
 
-And if the key is missing? With OpenAI selected, the server doesn't start at all. It checks its configuration first, and names the missing variable, without printing any value. That's much better than finding out from your first customer. With Claude selected and no key, it starts with the mock, and the health endpoint says so.
+And if the key is missing? With OpenAI selected, the server doesn't start at all. It checks its configuration first, and names the missing variable, without printing any value. That's much better than finding out from your first customer. With Claude selected and no key, it starts with the mock, and the health check tells you that.
 
 **[SCREEN: why-not-browser]**
 
@@ -151,7 +151,7 @@ Next, retries. Both SDKs already retry for you, twice by default, on connection 
 
 **[SCREEN: retry-safe]**
 
-And is it always safe to retry? Here, yes. Generating text changes nothing in your system, so the worst case is paying twice. That stops being true when the model can take actions, like issuing a refund. Then a retry could do it two times, and you'll need protection against duplicates. We'll build that when we reach tools.
+And is it always safe to retry? Here, yes. Generating text changes nothing in your system, so the worst case is paying twice. That stops being true when the model can take actions, like issuing a refund. Then a retry could do it two times, and you'll need protection against duplicates. We'll build that in the lesson on tool calling.
 
 **[SCREEN: timeout-trap]**
 
@@ -175,7 +175,7 @@ Here's a real timeout, with the limit set to an impossible 50 milliseconds. The 
 
 **[SCREEN: guard]**
 
-Now let's keep a promise from lesson 2: the guard against empty answers. If the finish is length, and the text is empty, we try once more with four times the room. Once. Not in a loop. If the text is only partly there, we return it, marked as incomplete, and we don't pay a second time without asking.
+Now let's keep a promise from lesson 2: the guard against empty answers. If the finish is length, and the text is empty, we try once more with four times the room. Once. Not in a loop. If the text is only partly there, we return it, marked as incomplete, and we don't pay a second time without asking. And show that partial text to the user, with a clear note that it was cut off. Half an answer that looks finished is worse than an error.
 
 **[SCREEN: run-retry]**
 
@@ -195,7 +195,7 @@ So how do you test all this, without calling a provider? Many people mock their 
 
 **[SCREEN: fake-fetch]**
 
-Both SDKs accept a custom fetch function. Ours records the request, and returns a response in the provider's documented format. Everything in between is real code: building the request, parsing the answer, throwing the errors. No network, no key, no cost.
+Both SDKs accept a custom fetch function. Ours records the request, and returns a response in the provider's documented format. Everything in between is real code: building the request, reading the answer, throwing the errors. No network, no key, no cost.
 
 **[SCREEN: contract-tests]**
 
@@ -211,7 +211,7 @@ Let me be clear about what that proves for Claude, and what it doesn't. Our adap
 
 **[SCREEN: run-mock]**
 
-Here's the same command with the provider switched to Claude. One environment variable changed. The provider says claude-mock, the model says no Anthropic key, and there's no usage, because nothing was used. A mock should never be able to pass for the real thing.
+Here's the same command, this time with Claude as the provider. One environment variable changed. The provider says claude-mock, the model says no Anthropic key, and there's no usage, because nothing was used. A mock should never be able to pass for the real thing.
 
 **[SCREEN: angular]**
 
@@ -231,7 +231,7 @@ Two: your timeout is 30 seconds, but users report waiting much longer. Why? The 
 
 **[SCREEN: challenge]**
 
-Your challenge. When the provider is rate limited, it can say how long to wait. Pass that number through: add an optional retry-after value to our provider error, and send it to the browser as a header. You're done when a test shows it arriving, for both providers, with no vendor type in the route.
+Your challenge. When you hit a rate limit, the provider can tell you how long to wait. Pass that number through: add an optional retry-after value to our provider error, and send it to the browser as a header. You're done when a test shows it arriving, for both providers, with no vendor type in the route.
 
 **[SCREEN: checkpoint]**
 

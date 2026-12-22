@@ -1,6 +1,6 @@
 # Packaging — Lesson 3: The OpenAI and Claude APIs
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE03-OpenAI-Claude-APIs.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE03-OpenAI-Claude-APIs.mp4` (18:15)
 **Thumbnail:** `lessons/L03-provider-integration/thumbnail/AAE3_thumb.png` (1280×720, from `t_l03.html`)
 **Thumbnail text:** "30s TIMEOUT = 91s WAIT" (calculated worst case: three 30-second attempts plus backoff)
 
@@ -35,7 +35,26 @@ What you'll see, from real runs on 22 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint a471bfe)
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 I gave my backend a wrong key
+0:41 Lesson 3: the OpenAI and Claude APIs
+1:14 What the 5-line tutorial leaves out
+1:35 Route, service, adapter, provider
+2:10 The Responses API call, field by field
+3:16 store: false, and what it really means
+4:07 The same call for Claude
+4:48 One contract and the finish field
+6:04 Choosing the provider, and why not in the browser
+7:32 First real answer
+8:24 One vocabulary for errors
+9:55 Never forward a 401
+10:15 Retries: what the SDK already does
+10:58 A 30-second timeout can take 91 seconds
+12:30 The empty-answer guard and a billing bug
+13:59 Testing the real SDK with a fake network
+15:04 What we did not test
+15:40 The Angular side and common mistakes
+16:14 Interview questions and your challenge
+17:34 Recap and next: prompts and context
 
 #OpenAI #Claude #TypeScript #Angular #AIEngineering
 

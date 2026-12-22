@@ -63,7 +63,7 @@ So for our support assistant, the backend collects three things. The help articl
 
 **[SCREEN: who-fills]**
 
-Notice who fills in each value. The browser sends the question, and only the question. The backend adds the plan and the articles. If Angular could send the plan, then any user could open the developer tools and claim to be on a bigger one. In our lab, the customer is a fixed demo record, and sign-in will replace it later.
+Notice who fills in each value. The browser sends the question, and only the question. The backend adds the plan and the articles. If Angular could send the plan, then any user could open the developer tools and claim to be on a bigger one. In our lab, the customer is a fixed demo record, and sign-in will replace it later. The principle is simple: the browser can ask a question, but it can't decide who is asking.
 
 **[SCREEN: context-code]**
 
@@ -79,7 +79,7 @@ There's one small helper in there, called data. It replaces the opening angle br
 
 **[SCREEN: escape-limit]**
 
-Let me be honest about what that does. It protects the structure of the prompt. It doesn't make the model immune. A customer can still write, ignore your rules, in plain words, without any tags at all. So keep the escaping, and keep the real permissions in your backend code.
+Let me be honest about what that does. It protects the structure of the prompt. It doesn't make the model immune. A customer can still write, ignore your rules, in plain words, without any tags at all. So keep the escaping, and keep the real permissions in your backend code. Escaping protects the text. Your code protects the customer.
 
 **[SCREEN: versions-idea]**
 
@@ -99,7 +99,7 @@ Version 3 keeps the context, and writes better instructions. Answer only from th
 
 **[SCREEN: v3-why]**
 
-Look at how those rules are written. Each one describes a situation, and says what to do in it. Compare that with be accurate, or do not hallucinate. Those sound strict, but they don't tell the model what to do when the answer is missing. A useful rule gives it a way out.
+Look at how those rules are written. Each one describes a situation, and says what to do in it. Compare that with be accurate, or do not hallucinate. Those sound strict, but they don't tell the model what to do when the answer is missing. A useful rule gives it a way out. So for every rule, ask yourself: what should the model do when it can't follow it?
 
 **[SCREEN: measure-idea]**
 
@@ -135,7 +135,7 @@ I have to tell you about a mistake of my own. In the first round, my checks mark
 
 **[SCREEN: checks-kept]**
 
-I corrected those checks, ran everything again, and kept both files in the repository. That matters. If you quietly adjust the test until your favourite version wins, you haven't measured anything. Say what you changed, and run every version again with the same checks.
+I corrected those checks, ran everything again, and kept both files in the repository. That matters. If you quietly adjust the test until your favourite version wins, you haven't measured anything. Say what you changed, and run every version again with the same checks. It's a small habit, and it keeps you honest.
 
 **[SCREEN: cost-compare]**
 
@@ -147,7 +147,7 @@ The reason is the output. Version 1 used 105 output tokens on average, and versi
 
 **[SCREEN: small-test]**
 
-And please don't read too much into these numbers. Six questions and five runs is enough to see a big difference, like zero against 28. It isn't enough to say that 29 is better than 28. That could be luck. Later in the course, we'll build a proper evaluation set.
+And please don't read too much into these numbers. Six questions and five runs is enough to see a big difference, like zero against 28. It isn't enough to say that 29 is better than 28. That could be luck. And a different model can change the result, so run the comparison again whenever you switch. Later in the course, we'll build a proper evaluation set.
 
 **[SCREEN: snapshot-idea]**
 
@@ -199,7 +199,7 @@ What about Angular? Almost nothing changes, and that's good news. The component 
 
 **[SCREEN: examples]**
 
-One more technique you should know about: examples. Instead of describing the answer you want, you show one or two. That's often called few-shot prompting. It works well for tone and for format, but every example costs input tokens on every request. So add one when a rule isn't enough, and measure it as a new version.
+One more technique you should know about: examples. Instead of describing the answer you want, you show one or two. That's often called few-shot prompting. It works well for tone and for format, but every example costs input tokens on every request. So add one when a rule isn't enough, and measure it as a new version. And pick examples that look like your real customers' questions, not perfect ones that you made up at your desk.
 
 **[SCREEN: errors]**
 
@@ -211,7 +211,7 @@ Interview questions. Question one: what's the difference between a system prompt
 
 **[SCREEN: interview-2]**
 
-Question two: what is context engineering? It's choosing what the model sees for each request: which facts, which documents, how much history, and in which order. In our test, adding context took the score from zero to 28, without changing the instructions. Question three: how do you change a prompt safely in production? Add a new version, compare it on the same cases, release it by configuration, log the version, and keep the old one for rollback.
+Question two: what is context engineering? It's choosing what the model sees for each request: which facts, which documents, how much history, and in which order. In our test, adding context took the score from zero to 28, without changing the instructions. Question three: how do you change a prompt safely on a live system? Add a new version, compare it on the same cases, release it by configuration, log the version, and keep the old one for rollback.
 
 **[SCREEN: challenge]**
 
