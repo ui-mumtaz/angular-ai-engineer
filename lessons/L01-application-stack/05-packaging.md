@@ -13,12 +13,12 @@ angular ai, angular ai engineer, angular api key security, api key in angular, a
 ## Description
 I put a (fake) OpenAI key in an Angular service, ran a production build, and found it in the minified bundle with one grep, right next to the fetch call to the provider. Minifying doesn't hide it. Bundling doesn't hide it. If your Angular app can read a key, so can everyone.
 
-Lesson 1 of **Angular AI Engineer** turns that one fact into the architecture of every AI application in this course: five layers, three trust boundaries, and a backend that owns every secret.
+Lesson 1 of Angular AI Engineer turns that one fact into the architecture of every AI application in this course: five layers, three trust boundaries, and a backend that owns every secret.
 
 Everything on screen was run on 21 December 2026:
 • Production build: main-G6T5IM43.js, 120.29 kB raw. `grep` found the fake key in 1 command
 • `OPENAI_API_KEY= npm start` → one clear error line and exit code 1, no stack trace
-• `/api/health` → 200 with x-request-id, key *presence* only, no x-powered-by
+• `/api/health` → 200 with x-request-id, key presence only, no x-powered-by
 • Headless Chrome on the real Angular app: 13 requests, 1 host, 0 to api.openai.com, 0 to api.anthropic.com
 • One request ID (557be869) joins the browser trace to the server log line (5,840 ms)
 • 11 of 11 tests pass with no network and no keys
