@@ -42,6 +42,8 @@ Keep that contract small. It's tempting to add every option that either provider
 
 And which adapter runs? One function decides, from validated configuration. If the provider is Open A I, build that adapter. If it's Clawed and there's a key, build that one. It's also the only place in the whole codebase where a key is revealed, and that makes it very easy to review.
 
+And if the key is missing? With Open A I selected, the server doesn't start at all. It checks its configuration first, and names the missing variable, without printing any value. That's much better than finding out from your first customer. With Clawed selected and no key, it starts with the mock, and the health endpoint says so.
+
 You might ask: why not let the browser choose the model? It seems harmless. But the browser belongs to the user, and so does everything it sends. If the request can name a model, someone will name the most expensive one, on your bill.
 
 The S D K's agree with me. If you create either client inside a browser, it throws an error, unless you set an option called dangerously allow browser. When a library puts the word dangerously in an option name, that's not a feature to switch on. It's a sign that you're building in the wrong place.
@@ -75,6 +77,8 @@ But here's a trap. The default timeout in both S D K's is ten minutes. So most p
 Do the math. 30 seconds, then a re-try, then another re-try. Three waits, plus the pauses in between. More than 90 seconds, staring at a spinner. I tested it with a fake provider that never answers, and two re-tries. Three calls went out, exactly as the source code says.
 
 The fix is one deadline for the whole operation. We create an abort signal that fires after 45 seconds, and we pass the same signal to every call. It doesn't matter whether the time goes on a slow answer, an S D K re-try, or our own second attempt. When the deadline passes, everything stops, and the caller gets a timeout.
+
+The same signal helps in a second place. If a user closes the chat while an answer is streaming, our server aborts its call to the provider, instead of reading an answer that nobody will see. One small idea, the abort signal, covers both a deadline and a user who has left. So accept a signal in every adapter method that calls a provider.
 
 Here's a real timeout, with the limit set to an impossible 50 milliseconds. The adapter reports the kind: timeout. And the browser would see a five oh four, with a clear message, and re-tryable set to true. Because this time, trying again actually makes sense.
 

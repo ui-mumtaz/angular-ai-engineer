@@ -328,6 +328,9 @@ bi, d = S("budget-code")
 code(bi, d, "budget-code", "lab/server/src/ai/context-budget.ts · real code, types trimmed", "context-budget.ts", FIT, "Here's the real function",
      marks=[(0, "receives a counting function", HV), (2, "returned untouched", HG), (8, "a binary search", HC), (10, "every count is", HR)], fs=26)
 
+big("count-where", "Count locally or ask the provider?", "Ask the provider that will bill you.",
+    [("local library: fast", C, "They're fast"), ("must match the tokenizer", R, "they have to match"), ("provider count: a short wait", G, "accept a short wait"), ("too slow? reuse old counts", AM, "keep the numbers")], gold=("provider",), kc=V, first="So we ask the provider")
+
 bi, d = S("budget-throw")
 code(bi, d, "budget-throw", "lab/server/src/ai/context-budget.ts · fail clearly", "context-budget.ts", [
     "let best = await from(messages.length - 1);", "if (best.inputTokens > maxInputTokens) {", "  throw new ContextBudgetError(", "    `The latest message alone needs ${best.inputTokens} tokens; ` +",
@@ -445,6 +448,9 @@ tw = seq(bi, [("#ca-1", "a tenth of the price"), ("#ca-a", "put stable things"),
 plain(bi, d, "caching", body, tw)
 
 # ── limitations ───────────────────────────────────────────────────────────────
+big("cost-habit", "A habit to start today", "The bill says how much. Features say where.",
+    [("log tokens and cost per feature", C, "Log the tokens"), ("spot the 3× jump the same day", AM, "three times more"), ("know which prompt to open", G, "which prompt to open")], gold=("where.",), kc=G, first="A monthly bill")
+
 bi, d = S("varies")
 log(bi, d, "varies", "Real run · lab/runs/l02-run6-varies.txt · same prompt, three times", [
     cmd("npm run l02 -- varies"), ("ok", "run 1: Good news—your refund has been approved and will be processed shortly."), ("gold", "run 2: Your refund has been approved, and we’ll send it back to your"),

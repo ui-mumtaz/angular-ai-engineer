@@ -93,6 +93,10 @@ How do you choose the number? Work backwards. Start with what one request is all
 
 Here's the real function, fitToBudget. It receives a counting function as a parameter, so the tests can use a fake one with no network. If the whole history fits, it's returned untouched. If it doesn't, a binary search finds the largest recent slice that fits. That matters, because every count is a network request.
 
+**[SCREEN: count-where]**
+
+You may find libraries that count tokens on your own machine. They're fast, but they have to match the model's tokenizer exactly, and I couldn't confirm which one this model uses. So we ask the provider, and accept a short wait. If counting ever becomes too slow, keep the numbers you've already measured, and count only what's new.
+
 **[SCREEN: budget-throw]**
 
 And notice what it does when the latest message is too big on its own. It throws a clear error. It doesn't quietly cut the user's message in half, because half a question gives you a confident answer to something nobody asked.
@@ -164,6 +168,10 @@ Notice where the money goes, though. The output is the smaller number of tokens,
 **[SCREEN: caching]**
 
 Caching works on the beginning of your prompt. When a new request starts with the same long prefix as a recent one, the provider can reuse that work, and for this model you pay a tenth of the price for those tokens. So put stable things first, like instructions and examples, and put things that change last. It only starts at around 1,000 tokens, which is why every run today shows zero cached.
+
+**[SCREEN: cost-habit]**
+
+Here's a habit to start today. Log the tokens and the cost for each feature, not only for the whole app. A monthly bill tells you that you spent money. A cost per feature tells you where. When ticket summaries suddenly cost three times more than last week, you'll see it the same day, and you'll know which prompt to open first.
 
 **[SCREEN: varies]**
 

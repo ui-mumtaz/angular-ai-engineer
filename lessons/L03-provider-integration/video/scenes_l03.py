@@ -321,6 +321,9 @@ code(bi, d, "select", "lab/server/src/ai/select-provider.ts · real code", "sele
     "    ? new ClaudeProvider(config.ANTHROPIC_MODEL, config.ANTHROPIC_API_KEY.reveal())", "    : new MockClaudeProvider(MOCK_TRIAGE);", "}"],
     "One function decides", marks=[(1, "If the provider is OpenAI", HC), (4, "If it's Claude", HV), (2, "where a key is revealed", HR), (5, "where a key is revealed", HR)], fs=31)
 
+big("config-check", "Missing key?", "Fail at startup, not at the first customer.",
+    [("OpenAI, no key: won't start", R, "the server doesn't start"), ("names the variable, never the value", G, "names the missing variable"), ("Claude, no key: labelled mock", AM, "With Claude selected")], gold=("startup,",), kc=AM, first="It checks its configuration")
+
 big("why-not-browser", "Who picks the model?", "The browser belongs to the user.",
     [("so does everything it sends", AM, "so does everything"), ("someone names the most expensive model", R, "someone will name"), ("on your bill", R, "on your bill")], gold=("user.",), kc=AR, first="But the browser belongs")
 
@@ -420,6 +423,9 @@ code(bi, d, "deadline", "lab/server/src/answer/answer.service.ts · real code, t
     "const deadline = AbortSignal.timeout(deadlineMs); // 45_000", "const ask = (cap: number) => provider.generateText(", "  { instructions, input, maxOutputTokens: cap }, deadline);", "try {", "  const first = await ask(maxOutputTokens);", "  // …maybe a second attempt, same deadline", "} catch (err) {",
     "  if (deadline.aborted) throw new ProviderError('timeout', provider.name);", "  throw err;", "}"],
     "The fix is one", marks=[(0, "We create an abort", HG), (2, "the same signal", HC), (5, "our own second attempt", HV), (7, "the caller gets a timeout", HR)], fs=32)
+
+big("cancel", "One signal, two jobs", "The user left. Stop the call.",
+    [("deadline passed", AM, "covers both a deadline"), ("user closed the chat", C, "If a user closes"), ("server aborts the provider call", R, "aborts its call"), ("every adapter accepts a signal", G, "So accept a signal")], gold=("Stop",), kc=C, first="aborts its call")
 
 bi, d = S("run-timeout")
 log(bi, d, "run-timeout", "Real run · lab/runs/l03-run-timeout.txt · timeout forced to 50 ms", [

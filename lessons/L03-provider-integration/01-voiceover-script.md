@@ -93,6 +93,10 @@ Keep that contract small. It's tempting to add every option that either provider
 
 And which adapter runs? One function decides, from validated configuration. If the provider is OpenAI, build that adapter. If it's Claude and there's a key, build that one. It's also the only place in the whole codebase where a key is revealed, and that makes it very easy to review.
 
+**[SCREEN: config-check]**
+
+And if the key is missing? With OpenAI selected, the server doesn't start at all. It checks its configuration first, and names the missing variable, without printing any value. That's much better than finding out from your first customer. With Claude selected and no key, it starts with the mock, and the health endpoint says so.
+
 **[SCREEN: why-not-browser]**
 
 You might ask: why not let the browser choose the model? It seems harmless. But the browser belongs to the user, and so does everything it sends. If the request can name a model, someone will name the most expensive one, on your bill.
@@ -160,6 +164,10 @@ Do the math. 30 seconds, then a retry, then another retry. Three waits, plus the
 **[SCREEN: deadline]**
 
 The fix is one deadline for the whole operation. We create an abort signal that fires after 45 seconds, and we pass the same signal to every call. It doesn't matter whether the time goes on a slow answer, an SDK retry, or our own second attempt. When the deadline passes, everything stops, and the caller gets a timeout.
+
+**[SCREEN: cancel]**
+
+The same signal helps in a second place. If a user closes the chat while an answer is streaming, our server aborts its call to the provider, instead of reading an answer that nobody will see. One small idea, the abort signal, covers both a deadline and a user who has left. So accept a signal in every adapter method that calls a provider.
 
 **[SCREEN: run-timeout]**
 
