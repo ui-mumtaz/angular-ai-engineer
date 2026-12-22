@@ -336,7 +336,7 @@ plain(bi, d, "cases", body, seq(bi, [("#cs-0", "Download an invoice"), ("#cs-1",
 def score(sid, ver, vals, tot, colour, first, phrases, foot):
     """Real pass counts per case, as 5 pips each."""
     bi, d = S(sid)
-    body = kick(f"{ver} · real run · lab/runs/l04-run-compare.txt", colour) + '<div style="display:flex;gap:50px;margin-top:30px;align-items:center"><div style="display:flex;flex-direction:column;gap:14px">'
+    body = kick(f"{ver} · lab/runs/l04-run-compare.txt", colour) + '<div style="display:flex;gap:50px;margin-top:30px;align-items:center"><div style="display:flex;flex-direction:column;gap:14px">'
     for i, (c, v) in enumerate(zip(CS, vals)):
         col_ = G if v == 5 else (R if v == 0 else AM)
         pips = "".join(f'<span style="display:block;width:44px;height:44px;border-radius:12px;border:2px solid {G if k < v else R};background:{(G + "aa") if k < v else (R + "33")}"></span>' for k in range(5))
@@ -350,7 +350,7 @@ def score(sid, ver, vals, tot, colour, first, phrases, foot):
 
 
 score("run-v1", "Version 1 · question only", [0, 0, 0, 0, 0, 0], 0, R, "Zero out of 30", [0.4, 0.6, 0.8, 1.0, 1.2, "it wrote a poem"], ("good English, invented product", "a typical app"))
-score("run-v2", "Version 2 · same instructions + context", [5, 5, 4, 5, 5, 4], 28, G, "28 out of 30", [0.4, 0.6, 0.8, 1.0, 1.2, 1.4], ("first check what the model could see", "first check what"))
+score("run-v2", "Version 2 · + context", [5, 5, 4, 5, 5, 4], 28, G, "28 out of 30", [0.4, 0.6, 0.8, 1.0, 1.2, 1.4], ("first check what the model could see", "first check what"))
 
 bi, d = S("run-v2-fail")
 log(bi, d, "run-v2-fail", "Real run · lab/runs/l04-run-compare.txt · version 2 · injection", [
@@ -373,7 +373,7 @@ big("checks-kept", "Be honest with your own test", "Change the check? Run everyt
     [("both result files are in the repo", G, "kept both files"), ("don't tune until your favourite wins", R, "If you quietly adjust"), ("same checks for every version", C, "with the same checks")], gold=("everything",), kc=AM, first="I corrected those")
 
 bi, d = S("cost-compare")
-body = (kick("Measured averages per call · lab/runs/l04-run-compare.txt", C) + '<div style="margin-top:34px">' +
+body = (kick("Average input per call · calculated cost of 30 calls", C) + '<div style="margin-top:34px">' +
         bars("cc", [("v1 input", 40, C, "40 tokens"), ("v3 input", 289, C, "289 tokens")], 289, 900, 260) + '</div><div style="height:46px"></div>' +
         bars("ce", [("v1 · 30 calls", 1699, AM, "$0.001699"), ("v3 · 30 calls", 1888, AM, "$0.001888")], 1888, 900, 260) +
         f'<div id="cc-n" style="margin-top:44px">{note("cc-nn", "7× the input · 11% more cost", G, fs=42)}</div>')
@@ -427,9 +427,9 @@ log(bi, d, "config-version", "Real run · lab/runs/l04-run-rollback.txt", [
     ["one line of configuration", None, None, "I set it to 9", "the server refused", "it listed the versions"], title=LOG, stamp_text="CAUGHT AT STARTUP", stamp_phrase="find the mistake", scol=G)
 
 bi, d = S("rollback")
-log(bi, d, "rollback", "Real run · lab/runs/l04-run-rollback.txt · same code, two values (text shortened)", [
-    cmd("SUPPORT_ANSWER_PROMPT=3 npm start"), ("ok", "Open Settings, then Payments, then Receipts, and select last month’s"), ("ok", "Download PDF button."), ("out", ""), cmd("SUPPORT_ANSWER_PROMPT=1 npm start"), ("err", "Go to **Settings → Billing** (or **Plan & Billing**) and open **Invoices**.")],
-    ["you set the number", "With 3, it named", None, None, "With 1, it was", None], title=LOG, stamp_text="NO CODE CHANGE", stamp_phrase="No code change", scol=G)
+log(bi, d, "rollback", "Real run · lab/runs/l04-run-rollback.txt · shortened", [
+    cmd("SUPPORT_ANSWER_PROMPT=3 npm start"), ("ok", "Open Settings, then Payments, then Receipts, and select last month’s"), ("ok", "Download PDF button."), ("out", ""), cmd("SUPPORT_ANSWER_PROMPT=1 npm start"), ("err", "Go to **Settings → Billing** (or **Plan & Billing**) and open"), ("err", "**Invoices**. …")],
+    ["you set the number", "With 3, it named", None, None, "With 1, it was", None, None], title=LOG, stamp_text="NO CODE CHANGE", stamp_phrase="No code change", scol=G)
 
 bi, d = S("log-ref")
 log(bi, d, "log-ref", "Real run · lab/runs/l04-server-v3.log · provider ID shortened", [

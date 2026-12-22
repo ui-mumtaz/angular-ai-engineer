@@ -1,6 +1,6 @@
 # Packaging — Lesson 2: LLM fundamentals
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE02-LLM-Fundamentals.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE02-LLM-Fundamentals.mp4` (18:28)
 **Thumbnail:** `lessons/L02-llm-fundamentals/thumbnail/AAE2_thumb.png` (1280×720, from `t_l02.html`)
 **Thumbnail text:** "PAID FOR NOTHING?" · stamp "EMPTY · BUT BILLED" · card with the real run (64 output tokens, 64 reasoning, empty answer)
 
@@ -39,7 +39,24 @@ Real gpt-6-luna runs from 22 December 2026:
 Prices and limits were checked in OpenAI's documentation on 22 December 2026 and can change.
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 I paid for an empty answer
+0:34 Lesson 2: LLM fundamentals
+1:10 What a language model actually does
+1:53 Tokens, measured: English, code, JSON, UUIDs, Hindi
+3:56 Context windows are not memory
+4:55 Why you shouldn't send everything
+5:33 Building a context budget: fitToBudget
+7:05 Real run: 41 messages into 1,000 tokens
+7:45 Inference and the usage report
+8:24 Why the answer was empty: reasoning tokens
+9:56 Reasoning effort: 11x the output, same answer
+10:50 Turning tokens into money
+12:04 Prompt caching
+12:47 Same prompt, different answer: how to test
+13:27 Limits, prompt injection and trade-offs
+15:09 What it means in Angular, tests and mistakes
+16:08 Interview questions and your challenge
+17:45 Recap and next: the OpenAI and Claude APIs
 
 #LLM #AIEngineering #OpenAI #Angular #TypeScript
 

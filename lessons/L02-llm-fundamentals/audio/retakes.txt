@@ -1,0 +1,19 @@
+Send only the data that the model needs, and use short references instead of long identifiers.
+
+Leave space for the answer, including its reasoning.
+
+It needed only seven counting requests to find that, not forty-one.
+
+It just gave the model enough space to finish.
+
+The first attempt already cost you money.
+
+I ran a small refund calculation at four levels.
+
+The model can be fluent, and still be wrong, because likely text isn't checked against reality.
+
+Reasoning tokens are invisible, but you pay for them, and they use up your output limit.
+
+Next, lesson three: the A P I's from Open A I, and from Clawed.
+
+If it does, then your test is wrong, and the model is fine.

@@ -5,6 +5,7 @@ from pathlib import Path
 here = Path(__file__).parent
 tj = json.load(open(here / "video/project/timing.json"))
 t = {s["id"]: s["start"] for s in tj["scenes"]}
+t["brand-intro"] = t.get("brandin", 0)  # the brand kit names its scene itself
 total = tj["scenes"][-1]["end"]
 
 CHAPTERS = [

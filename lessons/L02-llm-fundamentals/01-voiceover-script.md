@@ -51,7 +51,7 @@ Now look at the bottom of the table. A UUID, only 36 characters long, costs 30 t
 
 **[SCREEN: count-lesson]**
 
-That gives you a practical rule. If you're filling a prompt with IDs, hashes and deeply nested JSON, you're paying for noise. Send the fields the model needs, and use short references instead of long identifiers. Your backend can map them back afterwards.
+That gives you a practical rule. If you're filling a prompt with IDs, hashes and deeply nested JSON, you're paying for noise. Send only the data that the model needs, and use short references instead of long identifiers. Your backend can map them back afterwards.
 
 **[SCREEN: hindi]**
 
@@ -87,7 +87,7 @@ So you set your own budget, far below the model's limit. The simplest strategy i
 
 **[SCREEN: budget-choose]**
 
-How do you choose the number? Work backwards. Start with what one request is allowed to cost, and how long a user will wait. Reserve room for the answer, including its reasoning. Subtract your fixed instructions. What's left is the space for history and documents. Write that number in configuration, not in the middle of a function, because you'll change it after you see real traffic.
+How do you choose the number? Work backwards. Start with what one request is allowed to cost, and how long a user will wait. Leave space for the answer, including its reasoning. Subtract your fixed instructions. What's left is the space for history and documents. Write that number in configuration, not in the middle of a function, because you'll change it after you see real traffic.
 
 **[SCREEN: budget-code]**
 
@@ -103,7 +103,7 @@ And notice what it does when the latest message is too big on its own. It throws
 
 **[SCREEN: run-budget]**
 
-Here's a real run. 41 messages, 2,225 tokens in total, and a budget of 1,000. The function kept the newest 18 messages, dropped 23, and landed on 961 tokens. It needed 7 counting calls to find that, not 41. And the last message, the actual question, is still there.
+Here's a real run. 41 messages, 2,225 tokens in total, and a budget of 1,000. The function kept the newest 18 messages, dropped 23, and landed on 961 tokens. It needed only 7 counting requests to find that, not 41. And the last message, the actual question, is still there.
 
 **[SCREEN: budget-tradeoff]**
 
@@ -123,7 +123,7 @@ And that solves the mystery from the start of the lesson. The limit you set on o
 
 **[SCREEN: run-limit]**
 
-Here are all three runs. A limit of 16: status incomplete, 16 reasoning tokens, zero characters of text. A limit of 64: the same story. A limit of 2,000: status completed, and the model only needed 103 tokens. A higher limit didn't make it use more. It just gave it room to finish.
+Here are all three runs. A limit of 16: status incomplete, 16 reasoning tokens, zero characters of text. A limit of 64: the same story. A limit of 2,000: status completed, and the model only needed 103 tokens. A higher limit didn't make it use more. It just gave the model enough space to finish.
 
 **[SCREEN: limit-rule]**
 
@@ -135,7 +135,7 @@ In code, that's one small guard. If the status is incomplete, read the reason. I
 
 **[SCREEN: retry-cost]**
 
-One warning about that retry. The first attempt was already billed. If you retry with the same limit, you'll probably pay for a second empty answer. So raise the limit, retry once, and then stop. A loop that keeps retrying is how a small bug becomes a large invoice.
+One warning about that retry. The first attempt already cost you money. If you retry with the same limit, you'll probably pay for a second empty answer. So raise the limit, retry once, and then stop. A loop that keeps retrying is how a small bug becomes a large invoice.
 
 **[SCREEN: effort]**
 
@@ -143,7 +143,7 @@ Reasoning is something you can control. This model accepts an effort setting, fr
 
 **[SCREEN: run-effort]**
 
-I ran one small refund calculation at four levels. The answer was 23 dollars and 20 cents every time, and it's correct. But the output went from 8 tokens with no reasoning, up to 93 on high. More than eleven times the output, for the same answer. On this task, the extra effort bought nothing.
+I ran a small refund calculation at four levels. The answer was 23 dollars and 20 cents every time, and it's correct. But the output went from 8 tokens with no reasoning, up to 93 on high. More than eleven times the output, for the same answer. On this task, the extra effort bought nothing.
 
 **[SCREEN: effort-caution]**
 
@@ -183,7 +183,7 @@ For a developer, that changes testing. You can't assert that a sentence equals a
 
 **[SCREEN: limits]**
 
-There are three more limits to remember. The model can be fluently wrong, because likely text isn't checked against reality. Its knowledge stops at a cutoff date, which for this model is documented as May 2026. And it knows nothing about your company, your customers or your orders, unless you put that in the context.
+There are three more limits to remember. The model can be fluent, and still be wrong, because likely text isn't checked against reality. Its knowledge stops at a cutoff date, which for this model is documented as May 2026. And it knows nothing about your company, your customers or your orders, unless you put that in the context.
 
 **[SCREEN: limits-answers]**
 
@@ -223,7 +223,7 @@ Question two: a request succeeds, but the text is empty. What do you check? The 
 
 **[SCREEN: interview-3]**
 
-Question four: a test for your AI feature passes on Monday and fails on Tuesday, and nobody changed the code. What do you check first? Check whether the test compares exact text. If it does, the test is wrong, not the model. Check the structure, the allowed values and the required facts instead, and run several examples, not just one.
+Question four: a test for your AI feature passes on Monday and fails on Tuesday, and nobody changed the code. What do you check first? Check whether the test compares exact text. If it does, then your test is wrong, and the model is fine. Check the structure, the allowed values and the required facts instead, and run several examples, not just one.
 
 **[SCREEN: challenge]**
 
@@ -235,11 +235,11 @@ The checkpoint is in the course repository: the pricing table, the context budge
 
 **[SCREEN: recap]**
 
-Let's recap. Tokens are what you send, what you wait for, and what you pay for, so count them. The context window is a shared limit, not a memory. Reasoning tokens are invisible, but they're billed, and they use up your output limit. Always check the status. And the same prompt can give a different answer, so test the rules and not the wording.
+Let's recap. Tokens are what you send, what you wait for, and what you pay for, so count them. The context window is a shared limit, not a memory. Reasoning tokens are invisible, but you pay for them, and they use up your output limit. Always check the status. And the same prompt can give a different answer, so test the rules and not the wording.
 
 **[SCREEN: next]**
 
-Next, lesson 3: the OpenAI and Claude APIs. We'll take a first integration apart line by line, on a secure backend, with both providers behind one contract.
+Next, in lesson 3, we use the Claude API, and the OpenAI API. We'll take a first integration apart line by line, on a secure backend, with both providers behind one contract.
 
 **[SCREEN: brand-ending]**
 

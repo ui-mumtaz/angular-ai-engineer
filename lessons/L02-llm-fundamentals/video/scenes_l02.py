@@ -318,7 +318,7 @@ bi, d = S("budget-choose")
 slide(bi, d, "budget-choose", "Choose the number backwards", [
     ("1", "What may one request cost? How long will a user wait?", "start from the product", AM), ("2", "Reserve room for the answer", "including its reasoning", R),
     ("3", "Subtract fixed instructions", "they are sent every time", V), ("4", "What's left: history and documents", "", C), ("5", "Keep it in configuration", "you will change it after real traffic", G)],
-    ["what one request is allowed", "Reserve room", "Subtract your fixed", "What's left", "Write that number"], colour=V)
+    ["what one request is allowed", "Leave space", "Subtract your fixed", "What's left", "Write that number"], colour=V)
 
 FIT = ["export async function fitToBudget(count, instructions, messages, maxInputTokens) {", "  const all = await from(0);", "  if (all.inputTokens <= maxInputTokens) return all;", "",
        "  let best = await from(messages.length - 1);", "  if (best.inputTokens > maxInputTokens) throw new ContextBudgetError(...);", "",
@@ -387,7 +387,7 @@ code(bi, d, "status-code", "Pattern sketch · not in the repo yet (Lesson 3 buil
     "}", "// never: render response.output_text without checking"], "In code", marks=[(0, "If the status is incomplete", HR), (1, "read the reason", HC), (3, "an honest message", HG), (6, "What you never do", HR)], fs=34)
 
 big("retry-cost", "Careful with that retry", "Same limit, same empty answer, second bill.",
-    [("attempt 1: already billed", R, "already billed"), ("raise the limit", C, "So raise the limit"), ("retry once", G, "retry once"), ("then stop", AM, "and then stop")],
+    [("attempt 1: already billed", R, "already cost you"), ("raise the limit", C, "So raise the limit"), ("retry once", G, "retry once"), ("then stop", AM, "and then stop")],
     gold=("second",), kc=R, first="with the same limit")
 
 bi, d = S("effort")

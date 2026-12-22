@@ -17,7 +17,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 |---|---|---|---|---|
 | 0 | Course intro | `lessons/L00-intro/` | `9322e51` | video done |
 | 1 | The complete application stack | `lessons/L01-application-stack/` | `a660ba5` | video done |
-| 2 | LLM fundamentals: tokens, context windows, inference, limits | `lessons/L02-llm-fundamentals/` | `5dafe97` | code done, video in production |
+| 2 | LLM fundamentals: tokens, context windows, inference, limits | `lessons/L02-llm-fundamentals/` | `5dafe97` | video done |
 | 3 | OpenAI and Claude APIs: secure backend architecture and first integration | `lessons/L03-provider-integration/` | `a471bfe` | code and script done, video in production |
 | 4 | System prompts, user prompts, context engineering and prompt versioning | `lessons/L04-prompts-and-context/` | `0435050` | code and script done, video in production |
 
