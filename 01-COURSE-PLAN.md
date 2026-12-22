@@ -61,7 +61,8 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 | 1 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | 18:19, −14.2 LUFS; exported 2026-12-22 as AAE01-Application-Stack.mp4 |
 | 2 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at 5dafe97; scenes built, narration running |
 | 3 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at a471bfe; scenes built, narration queued after Lesson 2 render |
-| 4–33 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | not started |
+| 4 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at 0435050; scenes in review, narration after Lesson 3 |
+| 5–33 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | not started |
 | 34–36 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | blocked: PulseDesk repo |
 
 ### Decisions log

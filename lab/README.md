@@ -8,6 +8,7 @@ This is the support-desk slice shown in the course intro. It grows one lesson at
 | 1 · Application stack | validated config, redacted `Secret`, request IDs, health endpoint, key-leak experiment | `a660ba5` |
 | 2 · LLM fundamentals | token counting, pricing, context budget, inference experiments | `5dafe97` |
 | 3 · Provider APIs | `generateText`, finish states, one error vocabulary, `POST /api/answer`, adapter tests against a fake network | `a471bfe` |
+| 4 · Prompts and context | versioned prompt registry, context builder, snapshot tests, version comparison, rollback by configuration | `0435050` |
 
 To see the code exactly as it was in a lesson: `git checkout <checkpoint>`.
 
@@ -21,6 +22,9 @@ lab/
     src/ai/select-provider.ts      provider selection from validated config; the only place a key is revealed
     src/ai/provider-error.ts       vendor errors -> one vocabulary -> safe HTTP answers      (Lesson 3)
     src/answer/answer.service.ts   one question, one answer, one bounded retry               (Lesson 3)
+    src/prompts/registry.ts        every prompt version, renderPrompt()                      (Lesson 4)
+    src/prompts/support-answer.ts  three versions and the context they receive               (Lesson 4)
+    src/prompts/snapshots/         exact text per published version; never overwritten       (Lesson 4)
     src/ai/pricing.ts              model limits and prices with a verified date, costUsd()   (Lesson 2)
     src/ai/context-budget.ts       fitToBudget(): newest messages that fit a token budget    (Lesson 2)
     src/config.ts                  Zod env schema, Secret, fail-fast loadConfig()            (Lesson 1)
@@ -30,9 +34,10 @@ lab/
     scripts/triage.ts              CLI triage run
     scripts/l02-tokens.ts          Lesson 2 experiments (npm run l02 -- <name>)
     scripts/l03-first-call.ts      Lesson 3 runs: answer, retry, timeout (npm run l03 -- <name>)
+    scripts/l04-prompts.ts         Lesson 4: show a prompt, compare versions (npm run l04 -- <name>)
   client/   Angular 22.3 app: triage panel + streaming chat (Signals + RxJS, fetch-based SSE, Stop = abort)
   experiments/  l01-key-leak: why a key in Angular is public (fake key)
-  runs/     real outputs used in the videos: run* (intro), l01-*, l02-*, l03-*
+  runs/     real outputs used in the videos: run* (intro), l01-*, l02-*, l03-*, l04-*
 ```
 
 ## Setup
@@ -50,12 +55,13 @@ Add-Content -Path "C:\AI\ANGULAR AI ENGINEER\lab\server\.env" -Value ("OPENAI_AP
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm start          # API on http://localhost:3100
 cd "C:\AI\ANGULAR AI ENGINEER\lab\client"; npx ng serve --port 4300   # proxies /api → 3100
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm run triage -- "I was charged twice…"
-cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm test         # 30 tests, no network, no keys
+cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm test         # 38 tests, no network, no keys
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm run l02 -- count   # also: inference, limit, effort, varies, budget (real calls, tiny cost)
 ```
 Switch provider: `AI_PROVIDER=claude` in `.env`. Without `ANTHROPIC_API_KEY` this gives the labelled mock.
 
 ## Verified (Node 22.23.4, Windows 11)
+- 2026-12-22: Lesson 4: `npm test` 38/38 pass, 90 live calls comparing three prompt versions, edited-prompt and rollback runs (`runs/l04-*`).
 - 2026-12-22: Lesson 3: `npm test` 30/30 pass, live answer, retry, timeout and rejected-key runs (`runs/l03-*`).
 - 2026-12-22: `tsc --noEmit` clean, `npm test` 18/18 pass (`runs/l02-run1-tests.txt`), six live token experiments (`runs/l02-run2..7`).
 - 2026-12-21: health, fail-fast, key-leak and browser-network runs (`runs/l01-*`).
