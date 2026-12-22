@@ -12,4 +12,20 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | `lessons/` | Per-lesson scripts, scene sources, thumbnails, packaging |
 | `capstone/` | PulseDesk AI inspection notes (repo not yet provided) |
 
+## Lessons
+| # | Lesson | Folder | Code checkpoint | Status |
+|---|---|---|---|---|
+| 0 | Course intro | `lessons/L00-intro/` | `9322e51` | video done |
+| 1 | The complete application stack | `lessons/L01-application-stack/` | `a660ba5` | video done |
+| 2 | LLM fundamentals: tokens, context windows, inference, limits | `lessons/L02-llm-fundamentals/` | `5dafe97` | code done, video in production |
+
+## Quick start
+```bash
+git clone https://github.com/ui-mumtaz/angular-ai-engineer.git
+cd angular-ai-engineer/lab/server
+cp .env.example .env     # then add your own OPENAI_API_KEY
+npm install && npm test  # 18 tests, no network, no keys
+npm start                # API on http://localhost:3100
+```
+
 Provider keys are never committed: each developer puts their own key in `lab/server/.env` (see `.env.example`).
