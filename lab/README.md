@@ -7,28 +7,32 @@ This is the support-desk slice shown in the course intro. It grows one lesson at
 | 0 · Intro | provider contract, triage, SSE chat, Claude mock | `9322e51` |
 | 1 · Application stack | validated config, redacted `Secret`, request IDs, health endpoint, key-leak experiment | `a660ba5` |
 | 2 · LLM fundamentals | token counting, pricing, context budget, inference experiments | `5dafe97` |
+| 3 · Provider APIs | `generateText`, finish states, one error vocabulary, `POST /api/answer`, adapter tests against a fake network | `a471bfe` |
 
 To see the code exactly as it was in a lesson: `git checkout <checkpoint>`.
 
 ```
 lab/
   server/   Node + TypeScript + Express 5 backend (owns every model call)
-    src/ai/contract.ts             application contract: generateStructured, streamText, normalized events
+    src/ai/contract.ts             application contract: generateText, generateStructured, streamText, finish states
     src/ai/openai.provider.ts      primary: OpenAI Responses API (openai 7.80.0)
     src/ai/claude.provider.ts      secondary: Anthropic Messages API (@anthropic-ai/sdk 1.23.0)
     src/ai/mock-claude.provider.ts used when AI_PROVIDER=claude and no ANTHROPIC_API_KEY (labelled mock)
     src/ai/select-provider.ts      provider selection from validated config; the only place a key is revealed
+    src/ai/provider-error.ts       vendor errors -> one vocabulary -> safe HTTP answers      (Lesson 3)
+    src/answer/answer.service.ts   one question, one answer, one bounded retry               (Lesson 3)
     src/ai/pricing.ts              model limits and prices with a verified date, costUsd()   (Lesson 2)
     src/ai/context-budget.ts       fitToBudget(): newest messages that fit a token budget    (Lesson 2)
     src/config.ts                  Zod env schema, Secret, fail-fast loadConfig()            (Lesson 1)
     src/http/request-log.ts        x-request-id + metadata-only log line                     (Lesson 1)
     src/triage/*                   ticket triage: Zod schema, instructions, service
-    src/http/app.ts                GET /api/health · POST /api/triage · POST /api/chat (SSE)
+    src/http/app.ts                GET /api/health · POST /api/triage · POST /api/answer · POST /api/chat (SSE)
     scripts/triage.ts              CLI triage run
     scripts/l02-tokens.ts          Lesson 2 experiments (npm run l02 -- <name>)
+    scripts/l03-first-call.ts      Lesson 3 runs: answer, retry, timeout (npm run l03 -- <name>)
   client/   Angular 22.3 app: triage panel + streaming chat (Signals + RxJS, fetch-based SSE, Stop = abort)
   experiments/  l01-key-leak: why a key in Angular is public (fake key)
-  runs/     real outputs used in the videos: run* (intro), l01-*, l02-*
+  runs/     real outputs used in the videos: run* (intro), l01-*, l02-*, l03-*
 ```
 
 ## Setup
@@ -46,17 +50,18 @@ Add-Content -Path "C:\AI\ANGULAR AI ENGINEER\lab\server\.env" -Value ("OPENAI_AP
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm start          # API on http://localhost:3100
 cd "C:\AI\ANGULAR AI ENGINEER\lab\client"; npx ng serve --port 4300   # proxies /api → 3100
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm run triage -- "I was charged twice…"
-cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm test         # 18 tests, no network, no keys
+cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm test         # 30 tests, no network, no keys
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm run l02 -- count   # also: inference, limit, effort, varies, budget (real calls, tiny cost)
 ```
 Switch provider: `AI_PROVIDER=claude` in `.env`. Without `ANTHROPIC_API_KEY` this gives the labelled mock.
 
 ## Verified (Node 22.23.4, Windows 11)
+- 2026-12-22: Lesson 3: `npm test` 30/30 pass, live answer, retry, timeout and rejected-key runs (`runs/l03-*`).
 - 2026-12-22: `tsc --noEmit` clean, `npm test` 18/18 pass (`runs/l02-run1-tests.txt`), six live token experiments (`runs/l02-run2..7`).
 - 2026-12-21: health, fail-fast, key-leak and browser-network runs (`runs/l01-*`).
 - 2026-12-20: the runs below.
 - Live OpenAI triage with `gpt-6-luna`: 207 in / 122 out tokens, 2310 ms (`runs/run1-triage-openai.txt`).
 - SSE stream through the Angular proxy. Stop aborts the upstream call; `server.log` shows `aborted=true`.
-- The live Claude adapter has **not** been run, because there is no Anthropic key. It compiles against the SDK types only (unverified at runtime).
+- The live Claude adapter has **not** been run, because there is no Anthropic key. Its request and response handling is tested through the real SDK with a fake network; Claude's live behaviour is unverified.
 
 Ports 3100 and 4300 are used because 3000 and 4200 were busy on the recording machine.

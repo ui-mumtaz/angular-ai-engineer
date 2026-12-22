@@ -60,7 +60,8 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 | 0 Intro | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | v2 2.5D motion graphics + kinetic captions, 11:36, −14 LUFS; exported 2026-12-21 as AAE00-Course-Intro.mp4 |
 | 1 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | 18:19, −14.2 LUFS; exported 2026-12-22 as AAE01-Application-Stack.mp4 |
 | 2 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 5dafe97; narration running |
-| 3–33 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | not started |
+| 3 | ☐ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at a471bfe; script in progress |
+| 4–33 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | not started |
 | 34–36 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | blocked: PulseDesk repo |
 
 ### Decisions log
