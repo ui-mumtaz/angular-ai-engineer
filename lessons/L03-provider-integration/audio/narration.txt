@@ -1,0 +1,113 @@
+I gave my backend a wrong A P I key on purpose, then asked it a question. The provider answered with a four oh one. And this is what the browser saw. A five oh two, a short message, and one more field: re-tryable, false. No key, no provider name, no stack trace. Nothing an attacker could use, and nothing that confuses a user.
+
+Meanwhile, the server log says exactly what happened. Kind: auth. Status: four oh one. And the provider's own request I D. The same failure, told in two different ways, to two different audiences. That's what a real integration looks like, and today we're building one.
+
+Welcome to lesson 3 of Angular A I Engineer. The Open A I and Clawed A P I's: a secure backend architecture, and your first integration, with both providers behind one contract.
+
+By the end, you'll be able to do four things. Make a first call to the Responses A P I and read everything that comes back. Hide two different providers behind one interface. Turn every failure into something your app can act on. And test all of it without a network, a key, or a bill.
+
+Here's the version most tutorials show you. Create a client, send a prompt, return the text. Five lines, and it works. The trouble is everything it leaves out. What if the answer was cut off? What if the provider is slow, or busy? What if your key expired last night? In production, those questions aren't rare. They're a normal Tuesday.
+
+So here's the shape we want. Angular talks to your backend, and only to your backend. A route checks the input. A service decides what to ask, and how often. An adapter speaks one provider's language. And the key lives at the very end of that chain, as far from the browser as possible.
+
+Each layer has one reason to change. New endpoint? The route. New product rule? The service. New S D K version? The adapter. If a provider renames a field tomorrow, you fix one file, and your Angular app never finds out.
+
+Let's start at the bottom, with the call itself. Open A I's main interface for this is the Responses A P I. We send a model, some instructions, the user's input, a limit on the output, and a setting called store. Five fields, and each of them is a decision.
+
+The model comes from configuration, never from the browser and never typed into the code. Models change often. Moving to a new one should be a config change and a test run, not a search through your source files.
+
+Instructions and input are separate on purpose. Instructions are yours: they say how the assistant should behave. Input is the customer's text. Keep them in separate fields, and never paste customer text into your instructions. It isn't a perfect wall, as we saw last time, but it's the first one.
+
+The output limit is the lesson from last time. It covers everything the model generates, including the reasoning you never see. We use a thousand tokens for a three-sentence answer. That's a safety net, not a target.
+
+And then there's store. If you leave it out, Open A I saves the response so you can fetch it again later. The S D K's own documentation says it's kept for at least 30 days. Our app never reads those copies back, and the text can contain customer details, so we set it to false.
+
+Be precise about what that means. It turns off storage for later retrieval. It does not promise that the provider keeps nothing at all. Retention for things like abuse monitoring is a separate policy, so read your provider's data page before you promise anything to a customer.
+
+Now, what comes back? Not just text. You get a status, which says whether the answer is finished. You get usage, which is what you'll pay for. You get the model that actually answered. And you get a request I D. If you only return the text, you throw away everything you need when something goes wrong.
+
+Here's the same call for Clawed, with Anthropic's Messages A P I. Same idea, different words. The instructions go in a field called system. The input goes into a list of messages. And the output limit is called max tokens, and here it's required. You can't forget it, because the code won't compile without it.
+
+Put them side by side. Open A I gives you output text, ready to use. Clawed gives you a list of content blocks, and you keep the ones that hold text. Open A I reports a status and a reason. Clawed reports a stop reason. Neither one is better. But if both leak into your app, every feature you build has to know about both.
+
+So we write down what our application needs, in our own words. A text request has instructions, an input, and a maximum number of output tokens. A text result has the text, the provider, the model, the usage, the request I D, and one field called finish. Nothing in here belongs to a vendor.
+
+That finish field has three values. Complete: the model said everything it wanted to say. Length: it ran out of room. And blocked: the provider refused or filtered the answer. Three words that your backend, your logs, and your Angular templates can all share.
+
+Each adapter translates. For Open A I, a status of incomplete becomes length, unless the reason is a content filter, and then it becomes blocked. For Clawed, a stop reason of max tokens becomes length, and a refusal becomes blocked. The translation is a few lines long, and it lives in exactly one place per provider.
+
+Keep that contract small. It's tempting to add every option that either provider offers, and then you've built a third S D K that nobody asked for. Add a field when your product needs it, and not before. And if you need something only one provider can do, make that visible, instead of pretending that both can.
+
+And which adapter runs? One function decides, from validated configuration. If the provider is Open A I, build that adapter. If it's Clawed and there's a key, build that one. It's also the only place in the whole codebase where a key is revealed, and that makes it very easy to review.
+
+You might ask: why not let the browser choose the model? It seems harmless. But the browser belongs to the user, and so does everything it sends. If the request can name a model, someone will name the most expensive one, on your bill.
+
+The S D K's agree with me. If you create either client inside a browser, it throws an error, unless you set an option called dangerously allow browser. When a library puts the word dangerously in an option name, that's not a feature to switch on. It's a sign that you're building in the wrong place.
+
+So the route accepts one field, a question, with a maximum length. The schema is strict, which means that any extra field is an error, not something to ignore quietly. I sent it a request with an extra model field. It answered four hundred, in 8 milliseconds, and the provider was never called.
+
+Time for the real thing. I asked how to download last month's invoice. The answer came back complete, on the first attempt, with 39 tokens in and one hundred and nineteen tokens out. A good, short, helpful answer.
+
+And look closer, because this is important. The answer describes a settings page, a billing page, and a download button. The model has never seen this product. It's guessing, politely, from what most products look like. The integration is correct, and the content is still not grounded. That's exactly why retrieval comes later in this course.
+
+This is what the browser gets over H T T P. The text, and whether it's complete. That's all. Our own request I D is in a header, so a user can quote it to support. The model name, the token counts, and the provider's I D stay in the server log.
+
+Now for the part that separates a demo from a product. Failure. A key can be revoked. You can hit a rate limit. The network can stall. The provider can have a bad day. Each S D K has a whole family of error classes for this, more than ten of them, and your routes shouldn't import any.
+
+So we do the same thing again, and write our own vocabulary. Auth. Rate limit. Timeout. Bad request. Unavailable. Aborted. And one more, for output we can't use. Every provider error becomes one of these kinds.
+
+The mapping is short, because both S D K's give their errors a numeric status, and the same names for timeouts and aborts. four oh one and four oh three mean auth. four twenty-nine means rate limit. Any other four hundred is a bad request. Everything else is unavailable. Notice the order: specific cases first, and a safe default at the end.
+
+There's one deliberate omission. We don't copy the provider's error message. A vendor's message can repeat part of your input, or even part of your key. The kind, the status and the request I D are enough to find the problem, and none of them is a secret.
+
+Then a second function decides what the browser hears. Busy, timed out, or unavailable: please try again. But a wrong key or a bad request is our fault. The user can't fix it by clicking a button again, so re-tryable is false, and the message says only that the assistant couldn't answer.
+
+Why a five oh two, and not the original four oh one? Because in your Angular app, a four oh one means that the user isn't signed in. An interceptor might see it and send them to the login page. The user's session is fine. It's your server's key that isn't. Never forward a provider's status code blindly.
+
+Next, re-tries. Both S D K's already re-try for you, twice by default, on connection problems, rate limits and server errors. They wait about half a second, then about a second, with a little randomness added, and they respect the provider's re-try header. So don't write your own re-try loop around that. You'd multiply the two.
+
+And is it always safe to re-try? Here, yes. Generating text changes nothing in your system, so the worst case is paying twice. That stops being true when the model can take actions, like issuing a refund. Then a re-try could do it two times, and you'll need protection against duplicates. We'll build that when we reach tools.
+
+But here's a trap. The default timeout in both S D K's is ten minutes. So most people lower it. We use 30 seconds. And they believe that a user will wait 30 seconds at most. That's wrong. The timeout applies to each attempt.
+
+Do the math. 30 seconds, then a re-try, then another re-try. Three waits, plus the pauses in between. More than 90 seconds, staring at a spinner. I tested it with a fake provider that never answers, and two re-tries. Three calls went out, exactly as the source code says.
+
+The fix is one deadline for the whole operation. We create an abort signal that fires after 45 seconds, and we pass the same signal to every call. It doesn't matter whether the time goes on a slow answer, an S D K re-try, or our own second attempt. When the deadline passes, everything stops, and the caller gets a timeout.
+
+Here's a real timeout, with the limit set to an impossible 50 milliseconds. The adapter reports the kind: timeout. And the browser would see a five oh four, with a clear message, and re-tryable set to true. Because this time, trying again actually makes sense.
+
+Now let's keep a promise from lesson 2: the guard against empty answers. If the finish is length, and the text is empty, we try once more with four times the room. Once. Not in a loop. If the text is only partly there, we return it, marked as incomplete, and we don't pay a second time without asking.
+
+I forced it, with a limit of just 24 tokens. The first attempt spent all of them and returned nothing. The second had 96, and it produced a real answer that stops in the middle of a sentence. So the final result says two attempts, and finish: length. The guard helped, and it still told the truth.
+
+This run also caught a bug in my own code. My first version reported 96 output tokens. But we paid for one hundred and twenty, because the empty attempt was billed too. If you re-try, add up the usage from every attempt. Otherwise your cost report is wrong in the most dangerous direction: it looks cheaper than it is.
+
+And that's why the log line matters. Provider, finish, tokens in, tokens out, attempts, and the provider's request I D. One line for each answer. It never contains the question or the answer, because those belong to your customer. But it does tell you what you paid, whether the answer was cut off, and which I D to send to support.
+
+So how do you test all this, without calling a provider? Many people mock their own adapter. But then the adapter itself, the part most likely to break, is never tested. We go one level lower. We keep the real S D K and replace only the network.
+
+Both S D K's accept a custom fetch function. Ours records the request, and returns a response in the provider's documented format. Everything in between is real code: building the request, parsing the answer, throwing the errors. No network, no key, no cost.
+
+And because both adapters follow one contract, they share the same tests. A finished answer has the same shape. A cut-off answer is a result, not an exception. A four oh one becomes auth, a four twenty-nine becomes rate limit, and the key never appears in the error. Write it once, and run it for every provider.
+
+30 tests, 30 passing. 12 of them are new today. And they'll be there on the day an S D K update changes something, which is when you'll really be glad you wrote them.
+
+Let me be clear about what that proves for Clawed, and what it doesn't. Our adapter sends the right request, and it reads a documented response correctly. But I haven't called the live Clawed A P I in this lab, because there's no Anthropic key here yet. Without a key, the app uses a mock, and the mock says so in its name.
+
+Here's the same command with the provider switched to Clawed. One environment variable changed. The provider says Clawed mock, the model says no Anthropic key, and there's no usage, because nothing was used. A mock should never be able to pass for the real thing.
+
+What changes in Angular? Very little, and that's the point. The done event now carries finish. If it's length, we tell the user that the answer was cut off. If it's blocked, we say so. The component has no idea which provider answered, and it doesn't need to know.
+
+Four mistakes to avoid. Returning the provider's raw error to the browser. Wrapping your own re-try loop around an S D K that already re-tries. Setting a timeout per attempt, and calling it a deadline. And treating every successful H T T P response as a finished answer.
+
+Three interview questions. One: how would you support two model providers? Define a contract in your application's own terms, write one adapter for each, select it from configuration, and run the same contract tests against both. The skill isn't in the interface. It's in mapping finish reasons and errors, so that they really mean the same thing.
+
+Two: your timeout is 30 seconds, but users report waiting much longer. Why? The timeout is per attempt, and the S D K re-tries. Add one deadline across all attempts. Three: the provider returns a four oh one. What does the browser get? A generic failure that isn't re-tryable, because it's our key and not the user's session. And an alert goes to us, not to them.
+
+Your challenge. When the provider is rate limited, it can say how long to wait. Pass that number through: add an optional re-try after value to our provider error, and send it to the browser as a header. You're done when a test shows it arriving, for both providers, with no vendor type in the route.
+
+The checkpoint is in the course repository, together with every run you saw. Try the answer, the re-try, and the timeout with your own key. Then put a wrong key in your environment for a minute, and watch what your browser is told.
+
+Let's recap. The key and the choice of model stay on the server. One contract, one adapter per provider. Finish tells you whether an answer is really an answer. Errors get one vocabulary, and the browser hears only the safe part. One deadline covers every attempt. And you test the real S D K, with a fake network.
+
+Next, lesson 4: system prompts, user prompts, and context engineering. We'll stop treating prompts as strings, and start treating them as code, with versions and tests. Subscribe to A I Learning Stack so you don't miss it, and I'll see you in the next one.
