@@ -1,5 +1,5 @@
 # Lesson 3 — The OpenAI and Claude APIs: secure backend architecture and first integration
-**Module:** M1 AI Engineering Foundations · **Target runtime:** 18–22 min · **Voice:** M (cloned, `voice/ref_main.wav`), `--para-pause 1.1`, narration only (no music).
+**Module:** M1 AI Engineering Foundations · **Target runtime:** 18–22 min · **Voice:** M (cloned, `voice/ref_main.wav`), `--para-pause 0.7`, narration only (no music).
 **Prerequisites:** Lessons 1 and 2; the lab with your own OpenAI key in `lab/server/.env`.
 **Evidence:** real gpt-6-luna runs on 2026-12-22 in `lab/runs/l03-*`; SDK behaviour read from the installed source (openai 7.80.0, @anthropic-ai/sdk 1.23.0). Claude's live API was not called: there is no Anthropic key. Code is quoted from commit `a471bfe`.
 
@@ -13,9 +13,13 @@ I gave my backend a wrong API key on purpose, then asked it a question. The prov
 
 Meanwhile, the server log says exactly what happened. Kind: auth. Status: 401. And the provider's own request ID. The same failure, told in two different ways, to two different audiences. That's what a real integration looks like, and today we're building one.
 
+**[SCREEN: brand-intro]**
+
+Welcome to AI Learning Stack, and to lesson 3 of Angular AI Engineer.
+
 **[SCREEN: title]**
 
-Welcome to lesson 3 of Angular AI Engineer. The OpenAI and Claude APIs: a secure backend architecture, and your first integration, with both providers behind one contract.
+The OpenAI and Claude APIs: a secure backend architecture, and your first integration, with both providers behind one contract.
 
 **[SCREEN: objectives]**
 
@@ -231,6 +235,10 @@ Let's recap. The key and the choice of model stay on the server. One contract, o
 
 **[SCREEN: next]**
 
-Next, lesson 4: system prompts, user prompts, and context engineering. We'll stop treating prompts as strings, and start treating them as code, with versions and tests. Subscribe to AI Learning Stack so you don't miss it, and I'll see you in the next one.
+Next, lesson 4: system prompts, user prompts, and context engineering. We'll stop treating prompts as strings, and start treating them as code, with versions and tests.
+
+**[SCREEN: brand-ending]**
+
+If this lesson helped you, give it a like, subscribe to AI Learning Stack, and ask your questions in the comments. I'll see you in lesson four.
 
 ---

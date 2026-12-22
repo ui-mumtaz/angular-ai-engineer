@@ -2,7 +2,9 @@ I gave my backend a wrong A P I key on purpose, then asked it a question. The pr
 
 Meanwhile, the server log says exactly what happened. Kind: auth. Status: four oh one. And the provider's own request I D. The same failure, told in two different ways, to two different audiences. That's what a real integration looks like, and today we're building one.
 
-Welcome to lesson 3 of Angular A I Engineer. The Open A I and Clawed A P I's: a secure backend architecture, and your first integration, with both providers behind one contract.
+Welcome to A I Learning Stack, and to lesson 3 of Angular A I Engineer.
+
+The Open A I and Clawed A P I's: a secure backend architecture, and your first integration, with both providers behind one contract.
 
 By the end, you'll be able to do four things. Make a first call to the Responses A P I and read everything that comes back. Hide two different providers behind one interface. Turn every failure into something your app can act on. And test all of it without a network, a key, or a bill.
 
@@ -110,4 +112,6 @@ The checkpoint is in the course repository, together with every run you saw. Try
 
 Let's recap. The key and the choice of model stay on the server. One contract, one adapter per provider. Finish tells you whether an answer is really an answer. Errors get one vocabulary, and the browser hears only the safe part. One deadline covers every attempt. And you test the real S D K, with a fake network.
 
-Next, lesson 4: system prompts, user prompts, and context engineering. We'll stop treating prompts as strings, and start treating them as code, with versions and tests. Subscribe to A I Learning Stack so you don't miss it, and I'll see you in the next one.
+Next, lesson 4: system prompts, user prompts, and context engineering. We'll stop treating prompts as strings, and start treating them as code, with versions and tests.
+
+If this lesson helped you, give it a like, subscribe to A I Learning Stack, and ask your questions in the comments. I'll see you in lesson four.

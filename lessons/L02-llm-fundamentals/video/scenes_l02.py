@@ -156,6 +156,15 @@ log(bi, d, "cold-empty", "Real run · lab/runs/l02-run4-limit.txt", [
 big("cold-why", "Not a bug in the model", "A language model is not a normal function call.",
     [("tokens", C, "tokens,"), ("context", V, "context,"), ("inference", G, "inference,"), ("limits", AM, "and limits")], gold=("not",), kc=R)
 
+# standard intro and ending: Tools/brand-kit
+import sys; sys.dont_write_bytecode = True; sys.path.insert(0, r"C:\AI\AI Video Editor\Tools\brand-kit")
+import brand_kit
+P = "angular-ai-engineer"
+bi, d = S("brand-intro")
+body, tw = brand_kit.intro_parts("brandin", {"preset": P, "seconds": d, "series": "MODULE 1 · LESSON 2", "title": "LLM Fundamentals",
+    "cues": {"channel": A(bi, "AI Learning Stack", 1), "host": 1.5, "title": A(bi, "to lesson 2", 2.6) - 0.15}})
+plain(bi, d, "brandin", body, tw, fade_in=False)
+
 bi, d = S("title")
 body = (f'<div style="text-align:center;align-self:center"><div class="kicker" id="ti-k" style="color:{V}">Lesson 2 · Module 1 · AI Engineering Foundations</div>'
         f'<div id="ti-h" class="h1" style="font-size:120px;margin-top:22px;background:linear-gradient(90deg,#ffffff,#c7d2fe 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent">LLM Fundamentals</div>'
@@ -527,6 +536,11 @@ slide(bi, d, "recap", "Recap", [("1", "Tokens: what you send, wait for and pay f
 bi, d = S("next")
 body = (f'<div style="text-align:center;align-self:center"><div class="kicker" id="ou-k" style="color:{V}">Next · Lesson 3</div>'
         f'<div class="h1" id="ou-h" style="font-size:78px;margin-top:18px">The OpenAI and Claude APIs:<br>a secure first integration</div><div class="body" id="ou-s" style="margin-top:22px;font-size:36px">two providers · one contract</div>'
-        f'<div id="ou-c" class="chip" style="margin-top:44px;font-size:36px;border-color:{AR};align-self:center">Subscribe · AI Learning Stack</div></div>')
-tw = rv("#ou-k", 0.3) + kin("ou-h", 0.6, 0.06) + rv("#ou-s", A(bi, "with both providers", 5)) + rv("#ou-c", A(bi, "Subscribe", 8))
+        '</div>')
+tw = rv("#ou-k", 0.3) + kin("ou-h", 0.6, 0.06) + rv("#ou-s", A(bi, "with both providers", 5))
 plain(bi, d, "next", body, tw)
+
+bi, d = S("brand-ending")
+body, tw = brand_kit.ending_parts("brandout", {"preset": P, "seconds": d, "question": "Ask a question", "next_title": "Lesson 3: OpenAI and Claude APIs", "signoff": "See you in Lesson 3",
+    "cues": {"like": A(bi, "a like", 2), "subscribe": A(bi, "subscribe to", 3), "comment": A(bi, "ask your questions", 4.5), "next": A(bi, "I'll see you", 6.5) - 0.15, "signoff": A(bi, "in lesson", 7.5) - 0.15}})
+plain(bi, d, "brandout", body, tw)

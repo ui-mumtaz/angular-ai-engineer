@@ -13,9 +13,13 @@ I asked a model for five common causes of duplicate card charges. It ran, it use
 
 That isn't a bug in the model. It's what happens when you treat a language model like a normal function call. To see why that answer was empty, and to make sure your users never see it, you need four ideas: tokens, context, inference, and limits.
 
+**[SCREEN: brand-intro]**
+
+Welcome to AI Learning Stack, and to lesson 2 of Angular AI Engineer.
+
 **[SCREEN: title]**
 
-Welcome to lesson 2 of Angular AI Engineer. LLM fundamentals: tokens, context windows, inference, limitations and trade-offs. Not theory for its own sake. Everything here ends up as code, a number, or a decision.
+LLM fundamentals: tokens, context windows, inference, limitations and trade-offs. Not theory for its own sake. Everything here ends up as code, a number, or a decision.
 
 **[SCREEN: objectives]**
 
@@ -219,6 +223,10 @@ Let's recap. Tokens are what you send, what you wait for, and what you pay for, 
 
 **[SCREEN: next]**
 
-Next, lesson 3: the OpenAI and Claude APIs. We'll take a first integration apart line by line, on a secure backend, with both providers behind one contract. Subscribe to AI Learning Stack so you don't miss it, and I'll see you in the next one.
+Next, lesson 3: the OpenAI and Claude APIs. We'll take a first integration apart line by line, on a secure backend, with both providers behind one contract.
+
+**[SCREEN: brand-ending]**
+
+If this lesson helped you, give it a like, subscribe to AI Learning Stack, and ask your questions in the comments. I'll see you in lesson three.
 
 ---

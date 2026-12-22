@@ -9,7 +9,7 @@ total = tj["scenes"][-1]["end"]
 
 CHAPTERS = [
     ("cold-empty", "I paid for an empty answer"),
-    ("title", "Lesson 2: LLM fundamentals"),
+    ("brand-intro", "Lesson 2: LLM fundamentals"),
     ("next-token", "What a language model actually does"),
     ("what-is-token", "Tokens, measured: English, code, JSON, UUIDs, Hindi"),
     ("context-window", "Context windows are not memory"),
