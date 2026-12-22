@@ -1,0 +1,5 @@
+$ npm run l02 -- budget
+messages=41 fullTokens=2225 budget=1000
+kept=18 dropped=23 inputTokens=961 countingCalls=7
+last kept: So, will I get my refund today?
+exit code: 0

@@ -1,0 +1,9 @@
+$ npm run l02 -- count
+model=gpt-6-luna  one-character message = 7 tokens (includes message framing)
+english     chars= 78  tokens~ 13  chars/token=6.0
+typescript  chars= 81  tokens~ 27  chars/token=3.0
+json        chars= 83  tokens~ 22  chars/token=3.8
+uuid        chars= 36  tokens~ 30  chars/token=1.2
+hindi       chars= 59  tokens~ 19  chars/token=3.1
+emoji       chars=  8  tokens~ 12  chars/token=0.7
+exit code: 0

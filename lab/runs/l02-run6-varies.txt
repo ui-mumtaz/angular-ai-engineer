@@ -1,0 +1,5 @@
+$ npm run l02 -- varies
+run 1: Good news—your refund has been approved and will be processed shortly.
+run 2: Your refund has been approved, and we’ll send it back to your original payment method shortly.
+run 3: Good news—your refund has been approved and will be processed shortly.
+exit code: 0

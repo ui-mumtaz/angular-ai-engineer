@@ -1,0 +1,5 @@
+$ npm run l02 -- limit
+max_output_tokens=16 status=incomplete reason=max_output_tokens in=19 cached=0 out=16 reasoning=16 cost=$0.000010 textChars=0
+max_output_tokens=64 status=incomplete reason=max_output_tokens in=19 cached=0 out=64 reasoning=64 cost=$0.000034 textChars=0
+max_output_tokens=2000 status=completed reason=- in=19 cached=0 out=103 reasoning=38 cost=$0.000053 textChars=324
+exit code: 0

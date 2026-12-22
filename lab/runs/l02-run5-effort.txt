@@ -1,0 +1,6 @@
+$ npm run l02 -- effort
+effort=none   ms= 3856 in=65 cached=0 out=8 reasoning=0 cost=$0.000010 answer="$23.20"
+effort=low    ms= 2131 in=65 cached=0 out=58 reasoning=48 cost=$0.000036 answer="$23.20"
+effort=medium ms= 2170 in=65 cached=0 out=73 reasoning=63 cost=$0.000043 answer="$23.20"
+effort=high   ms= 2069 in=65 cached=0 out=93 reasoning=83 cost=$0.000053 answer="$23.20"
+exit code: 0

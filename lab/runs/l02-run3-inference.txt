@@ -1,0 +1,5 @@
+$ npm run l02 -- inference
+counted before the call: 29 input tokens
+status=completed ms=4040 in=29 cached=0 out=61 reasoning=28 cost=$0.000033
+text: On the sign-in page, select **Forgot password?**, enter your email address, and follow the reset link sent to your inbox.
+exit code: 0

@@ -1,0 +1,29 @@
+✔ cost adds input and output at their own prices (3.1465ms)
+✔ cached input is billed at the cached price (0.8489ms)
+✔ crossing the long-context threshold reprices the whole request (0.4692ms)
+✔ an unknown model has no price, so it is an error and not zero (1.9199ms)
+✔ history that fits is left alone (1.051ms)
+✔ the oldest messages are dropped first and the result fits (2.6605ms)
+✔ a latest message that is too big fails clearly instead of being cut (3.2959ms)
+✔ a missing key fails fast at startup and names the variable (82.1499ms)
+✔ every config problem is reported at once, without echoing values (24.8075ms)
+✔ a Secret never prints its value: string, JSON or console (1.6028ms)
+✔ describeConfig reports presence, never values (0.9669ms)
+[chat] provider=claude-mock first_delta_ms=1 deltas=6 total_ms=3 aborted=false
+[http] id=0acd66c4 POST /api/chat status=200 ms=157
+✔ POST /api/chat streams normalized SSE events (509.2993ms)
+[http] id=843ee245 POST /api/triage status=400 ms=9
+✔ POST /api/triage rejects a malformed body with 400 (63.7402ms)
+✔ GET /api/health reports configuration without leaking the key, and tags the request (152.1357ms)
+✔ a valid structured result passes runtime validation (16.9541ms)
+✔ model output that breaks the schema is rejected, not trusted (4.8646ms)
+✔ empty and oversized tickets never reach the provider (2.6556ms)
+✔ provider selection is backend config; Claude without a key is a labelled mock (19.2881ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8263.8323

@@ -54,3 +54,11 @@ Run with `npm view <pkg> version` on 2026-12-21:
 - typescript latest is now **7.1.2**, but `@angular/compiler-cli@22.3.4` declares the peer range `typescript >=6.0 <6.1`. The lab stays on TypeScript 6.0.
 - Local Node used for the runs: v22.23.4 (inside Angular 22's supported `^22.22.3` range).
 - Node's `--env-file-if-exists` does not overwrite variables already set in the shell. That is how `l01-run2-failfast.txt` blanked the key for one run without editing `.env`.
+
+## Re-check before Lesson 2 (2026-12-22, developers.openai.com)
+- `gpt-6-luna`: context window 1,050,000; max input 922,000; max output 128,000. Reasoning effort none/low/medium (default)/high/xhigh/max.
+- Price per 1M tokens: input $0.10, cached input $0.01, cache write $0.125, output $0.50. Above 272K input tokens the whole request is billed at 2x input and cache rates and 1.5x output.
+- Token counting: `POST /v1/responses/input_tokens`, Node `client.responses.inputTokens.count({ model, input, ... })`. Whether it is billed: **not stated in the guide (unverified)**.
+- `max_output_tokens` covers reasoning, visible and formatting tokens. When hit: `status: "incomplete"`, `incomplete_details.reason: "max_output_tokens"`.
+- Prompt caching: on by default, minimum 1,024-token prefix (documented for GPT-5.6 and later), cached reads at 0.1x.
+- **Unverified:** the tokenizer encoding of gpt-6-luna, the `truncation` default, the context-overflow error code, temperature support. The lesson does not state these as facts.
