@@ -7,6 +7,9 @@ import { ProviderError, toProviderError } from './provider-error.js';
 const finishOf = (r: { status?: string | null; incomplete_details?: { reason?: string } | null }): Finish =>
   r.status !== 'incomplete' ? 'complete' : r.incomplete_details?.reason === 'content_filter' ? 'blocked' : 'length';
 
+/** Responses are stored by the provider unless we say no. We don't read them back, so customer text is not stored for retrieval. */
+const STORE = false;
+
 /** Primary provider: OpenAI Responses API. */
 export class OpenAiProvider implements AiProvider {
   readonly name = 'openai' as const;
@@ -19,7 +22,7 @@ export class OpenAiProvider implements AiProvider {
   async generateText(req: TextRequest, signal?: AbortSignal): Promise<TextResult> {
     try {
       const r = await this.client.responses.create(
-        { model: this.model, instructions: req.instructions, input: req.input, max_output_tokens: req.maxOutputTokens },
+        { model: this.model, instructions: req.instructions, input: req.input, max_output_tokens: req.maxOutputTokens, store: STORE },
         { signal },
       );
       if (r.status === 'failed') throw new ProviderError('unavailable', this.name, undefined, r._request_id ?? undefined);
@@ -36,6 +39,7 @@ export class OpenAiProvider implements AiProvider {
       model: this.model,
       instructions: req.instructions,
       input: req.input,
+      store: STORE,
       text: { format: zodTextFormat(req.schema, req.schemaName) },
     });
     if (response.output_parsed == null) throw new Error(`No parsed output (status: ${response.status})`);
@@ -50,7 +54,7 @@ export class OpenAiProvider implements AiProvider {
 
   async *streamText(instructions: string, messages: ChatMessage[], signal?: AbortSignal): AsyncIterable<StreamEvent> {
     const stream = await this.client.responses.create(
-      { model: this.model, instructions, input: messages, stream: true },
+      { model: this.model, instructions, input: messages, stream: true, store: STORE },
       { signal },
     );
     for await (const event of stream) {

@@ -10,7 +10,7 @@ const question = 'How do I download last month’s invoice?';
 const run = process.argv[2];
 if (run === 'answer' || run === 'retry') {
   // retry: a cap this small is spent on reasoning, so the first answer comes back empty.
-  const r = await answerQuestion(selectProvider(cfg), question, run === 'retry' ? 24 : undefined);
+  const r = await answerQuestion(selectProvider(cfg), question, run === 'retry' ? { maxOutputTokens: 24 } : {});
   console.log(`provider=${r.provider} model=${r.model} finish=${r.finish} attempts=${r.attempts}`);
   console.log(`usage=${JSON.stringify(r.usage)} providerRequestId=${r.providerRequestId ? 'present' : '-'}`);
   console.log(`text: ${r.text || '(empty)'}`);

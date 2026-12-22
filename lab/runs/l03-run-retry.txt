@@ -1,4 +1,4 @@
 $ npm run l03 -- retry
 provider=openai model=gpt-6-luna finish=length attempts=2
 usage={"inputTokens":78,"outputTokens":120} providerRequestId=present
-text: Go to **Settings → Billing → In
+text: Go to **Settings → Billing (or Plan & billing) → Invoices**. Find last month’s invoice and select **Download PDF**; if it isn’t listed

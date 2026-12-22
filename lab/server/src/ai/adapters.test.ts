@@ -56,8 +56,34 @@ test('each adapter sends its own vendor format', async () => {
   await vendors[0].make(o.f).generateText(REQ);
   await vendors[1].make(c.f).generateText(REQ);
   assert.deepEqual([o.seen[0].url, c.seen[0].url], ['https://api.openai.com/v1/responses', 'https://api.anthropic.com/v1/messages']);
-  assert.deepEqual([o.seen[0].body.instructions, o.seen[0].body.max_output_tokens], ['Be brief.', 100]);
+  assert.deepEqual([o.seen[0].body.instructions, o.seen[0].body.max_output_tokens, o.seen[0].body.store], ['Be brief.', 100, false]);
   assert.deepEqual([c.seen[0].body.system, c.seen[0].body.max_tokens], ['Be brief.', 100]);
+});
+
+// A provider that never answers: it only reacts when the SDK gives up.
+const hanging = () => {
+  let calls = 0;
+  const f = ((_u: any, init: any) => new Promise((_ok, fail) => {
+    calls++;
+    init.signal.addEventListener('abort', () => fail(init.signal.reason ?? new Error('aborted')));
+  })) as unknown as typeof fetch;
+  return { f, calls: () => calls };
+};
+test('a timeout is per attempt: two retries mean three waits', async () => {
+  const h = hanging();
+  const p = new OpenAiProvider('gpt-6-luna', FAKE, { fetch: h.f, timeoutMs: 20, maxRetries: 2 });
+  await assert.rejects(p.generateText(REQ), (e: ProviderError) => e.kind === 'timeout');
+  assert.equal(h.calls(), 3);
+});
+test('one deadline covers every attempt, for both providers', async () => {
+  for (const P of [OpenAiProvider, ClaudeProvider]) {
+    const h = hanging();
+    const started = performance.now();
+    await assert.rejects(answerQuestion(new P('m', FAKE, { fetch: h.f, timeoutMs: 10_000 }), 'Hi', { deadlineMs: 50 }),
+      (e: ProviderError) => e.kind === 'timeout');
+    assert.ok(performance.now() - started < 2_000);
+    assert.equal(h.calls(), 1);
+  }
 });
 
 const scripted = (...results: Partial<TextResult>[]) => {
@@ -69,13 +95,13 @@ test('an empty truncated answer is retried once with a higher cap, and only once
   const s = scripted(
     { text: '', finish: 'length', usage: { inputTokens: 10, outputTokens: 100 } },
     { text: '', finish: 'length', usage: { inputTokens: 10, outputTokens: 400 } });
-  const r = await answerQuestion(s.p, 'Hi', 100);
+  const r = await answerQuestion(s.p, 'Hi', { maxOutputTokens: 100 });
   assert.deepEqual([r.attempts, s.caps], [2, [100, 400]]);
   assert.deepEqual(r.usage, { inputTokens: 20, outputTokens: 500 }); // the empty attempt is on the bill too
 });
 test('a partial answer is returned as partial, without a second bill', async () => {
   const s = scripted({ text: 'Half an ans', finish: 'length' });
-  assert.equal((await answerQuestion(s.p, 'Hi', 100)).attempts, 1);
+  assert.equal((await answerQuestion(s.p, 'Hi', { maxOutputTokens: 100 })).attempts, 1);
 });
 test('the browser never learns that our key is wrong', () => {
   const h = toHttp(new ProviderError('auth', 'openai', 401));

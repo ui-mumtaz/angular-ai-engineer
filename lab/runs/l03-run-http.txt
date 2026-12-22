@@ -1,10 +1,11 @@
 $ curl -s -i -X POST localhost:3111/api/answer -d {"question":"How do I download last month's invoice?"}
 HTTP/1.1 200 OK
-x-request-id: 3adc8a7f
+x-request-id: 84bf32d6
 Content-Type: application/json; charset=utf-8
-Content-Length: 292
+Content-Length: 228
 
-{"text":"Open your account’s **Billing** or **Plan & billing** settings, then go to **Invoices** or **Billing history**. Find last month’s invoice and select **Download PDF**; if you don’t see it, check that you’re signed in as an account owner or billing admin.","finish":"complete"}
+{"text":"Go to **Settings → Billing → Invoices**, find last month’s invoice, and select **Download PDF**. If you don’t see the billing section, you may need an account owner or admin to download it.","finish":"complete"}
 
 $ curl … -d {"question":"Hi","model":"gpt-6.3-astra"}
 {"code":"invalid","message":"Body must be { question: string }","retryable":false} [400]
+
