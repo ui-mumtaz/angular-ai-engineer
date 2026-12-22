@@ -193,6 +193,10 @@ Each of those has an engineering answer. For wrong facts, ground the answer in d
 
 And there's a limit that comes straight from how the loop works. Your instructions and the customer's text end up in the same sequence of tokens. The model has no hard wall between them. So a ticket that says ignore your rules is not just data, it can influence the answer. That's prompt injection, and it's why permissions live in your backend code, never in the prompt.
 
+**[SCREEN: two-waits]**
+
+One more number is worth measuring, and that's time. There are two waits in every answer. The first is the wait until the first words appear. The second is the wait until the answer is complete. Streaming only shortens the first one. A shorter answer shortens the second. So log both, because a user who sees words after one second is far more patient than a user who is staring at a spinner.
+
 **[SCREEN: tradeoffs]**
 
 So every AI feature is a balance of three things: quality, speed and cost. A bigger model or more reasoning can raise quality, and it costs time and money. The professional answer to which one is best is always the same. Best for which task, measured on which examples?
@@ -217,6 +221,10 @@ Now, interview questions. Question one: what is a context window, and is it memo
 
 Question two: a request succeeds, but the text is empty. What do you check? The status and the incomplete reason first, then the reasoning tokens in the usage report. The output limit was probably spent before the answer began. And question three: how would you cut the cost of an AI feature? Measure first. Then shorten the output, trim the context, order the prompt for caching, and test a smaller model on real examples.
 
+**[SCREEN: interview-3]**
+
+Question four: a test for your AI feature passes on Monday and fails on Tuesday, and nobody changed the code. What do you check first? Check whether the test compares exact text. If it does, the test is wrong, not the model. Check the structure, the allowed values and the required facts instead, and run several examples, not just one.
+
 **[SCREEN: challenge]**
 
 Your challenge. Extend fitToBudget so that it can pin a message, for example the one with the order number, and never drop it. You're done when a test shows the pinned message surviving while newer ones are dropped, and the total still fits inside the budget.
@@ -235,6 +243,6 @@ Next, lesson 3: the OpenAI and Claude APIs. We'll take a first integration apart
 
 **[SCREEN: brand-ending]**
 
-If this lesson helped you, give it a like, subscribe to AI Learning Stack, and ask your questions in the comments. I'll see you in lesson three.
+If this lesson helped you, give it a like, subscribe to AI Learning Stack, and ask your questions in the comments. I'll see you in lesson 3.
 
 ---

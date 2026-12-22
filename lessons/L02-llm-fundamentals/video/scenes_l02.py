@@ -477,6 +477,16 @@ body = (kick("Instructions and customer text: one sequence", R) + '<div style="d
 tw = seq(bi, [("#ij-a", "Your instructions"), ("#ij-b", "the customer's text"), ("#ij-w", "no hard wall"), ("#ij-n", "why permissions live")], 3, 3) + glow("#ij-b", A(bi, "ignore your rules", 10), R)
 plain(bi, d, "injection", body, tw)
 
+bi, d = S("two-waits")
+body = (kick("One more number to measure: time", C) + '<div style="position:relative;width:1660px;margin-top:44px">'
+        f'<div style="display:flex;gap:14px"><div id="wt-a" class="panel" style="width:430px;padding:30px;border-color:{AM}"><div class="kicker" style="color:{AM}">wait 1</div><div class="h2" style="font-size:40px;margin-top:12px">until the first words</div></div>'
+        f'<div id="wt-b" class="panel" style="flex:1;padding:30px;border-color:{V}"><div class="kicker" style="color:{V}">wait 2</div><div class="h2" style="font-size:40px;margin-top:12px">until the answer is complete</div></div></div>'
+        f'<div style="display:flex;gap:14px;margin-top:26px"><div id="wt-c" class="panel" style="flex:1;padding:26px 30px;border-color:{C}"><div class="h2" style="font-size:36px">Streaming shortens wait 1</div></div>'
+        f'<div id="wt-d" class="panel" style="flex:1;padding:26px 30px;border-color:{G}"><div class="h2" style="font-size:36px">A shorter answer shortens wait 2</div></div></div>'
+        f'<div id="wt-e" class="h2" style="font-size:46px;margin-top:40px;color:{G};text-align:center">Log both.</div></div>')
+tw = seq(bi, [("#wt-a", "The first is"), ("#wt-b", "The second is"), ("#wt-c", "Streaming only"), ("#wt-d", "A shorter answer"), ("#wt-e", "So log both")], 3, 3)
+plain(bi, d, "two-waits", body, tw)
+
 bi, d = S("tradeoffs")
 body = kick("Every AI feature is a balance", V)
 for i, (n, c, x, y) in enumerate([("Quality", V, 760, 210), ("Speed", C, 330, 610), ("Cost", AM, 1190, 610)]):
@@ -521,6 +531,9 @@ qa(bi, d, "interview-1", [("What is a context window, and is it memory?", "The m
 bi, d = S("interview-2")
 qa(bi, d, "interview-2", [("The request succeeds but the text is empty. What do you check?", "Status and incomplete reason, then reasoning tokens in the usage report.", "Question two", "The status and"),
                           ("How would you cut the cost of an AI feature?", "Measure. Shorter output, trimmed context, cache-friendly prompt order, a smaller model tested on real examples.", "And question three", "Measure first")])
+
+bi, d = S("interview-3")
+qa(bi, d, "interview-3", [("An AI test passes on Monday and fails on Tuesday. No code changed. What do you check first?", "Whether it compares exact text. Test the structure, allowed values and required facts, over several examples.", "Question four", "Check whether")])
 
 bi, d = S("challenge")
 body = (kick("Your challenge", AM) + f'<div id="ch-a" class="panel" style="margin-top:24px;padding:28px 34px;border-color:{AM};width:1600px"><div class="h2" style="font-size:42px">Extend <span class="mono" style="color:{AM}">fitToBudget</span> with a pinned message that is never dropped</div><div class="body" style="font-size:32px;margin-top:12px">for example, the one with the order number</div></div>'
