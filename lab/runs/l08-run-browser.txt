@@ -1,0 +1,21 @@
+Lesson 8: the same steps in the browser, before (commit 1ca3abd) and after. 2026-12-23, gpt-6-luna, live answers.
+Counted with a MutationObserver on the live region and on the conversation. "Pieces" are the deltas in the server log.
+No screen reader was used: these are changes in the page, not a recording of what is spoken.
+
+BEFORE                                              pieces   live region changed
+How do I export my invoices?                          52        16
+How do I invite a teammate and choose their role?     47        13
+What should I do when a payment fails?                62        17
+Stop with the keyboard: focus before = Stop button, after = BODY
+Next request after Stop: the half answer is sent as a normal assistant message
+  assistant: "An organization admin can usually set this up under **Settings → Security"
+"Not complete" note after the next question: gone
+
+AFTER                                               pieces   conversation changed   status changed
+How do I export my invoices?                          64        16                       2
+How do I invite a teammate and choose their role?     64        17                       2
+What should I do when a payment fails?                63        16                       2
+Stop with the keyboard: focus before = Stop button, after = Stop button
+Next request after Stop: both questions, without the half answer
+"Not complete" note after the next question: still under its own answer
+Scrolled to the top while an answer was arriving: stayed at the top

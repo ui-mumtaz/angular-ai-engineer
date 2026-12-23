@@ -93,6 +93,17 @@
           "options": {
             "proxyConfig": "proxy.conf.json"
           }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "tsconfig.spec.json",
+            "buildTarget": "client:build:development",
+            "exclude": [
+              "**/sse.spec.ts"
+            ],
+            "watch": false
+          }
         }
       }
     }

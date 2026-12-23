@@ -23,6 +23,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 5 | Structured outputs, JSON Schema and runtime validation | `lessons/L05-structured-outputs/` | `ee9ccb4` | video done |
 | 6 | Provider abstraction: OpenAI first, Claude second | `lessons/L06-provider-abstraction/` | `4d5149b` | code and script done, video in production |
 | 7 | Streaming with SSE: model, backend, Angular | `lessons/L07-streaming-sse/` | `4144faf` | code and script done, video in production |
+| 8 | Angular AI chat interface with Signals and RxJS | `lab/client/src/app/chat/` | see lab README | code done, script next |
 
 ## Quick start
 ```bash

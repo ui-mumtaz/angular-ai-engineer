@@ -1,0 +1,22 @@
+❯ Building...
+✔ Building...
+Application bundle generation complete. [10.847 seconds] - 2026-12-23T09:50:34.000Z
+
+
+ RUN  v5.1.2 C:/AI/ANGULAR AI ENGINEER/lab/client
+
+ ✓ |client| src/app/chat/chat.spec.ts > message state (no Angular) > ends every answer in its own state, with a note when it is not complete 10ms
+ ✓ |client| src/app/chat/chat.spec.ts > message state (no Angular) > never sends a stopped or failed answer to the model 2ms
+ ✓ |client| src/app/chat/chat.spec.ts > message state (no Angular) > gives the screen reader one sentence while writing, and the result at the end 1ms
+ ✓ |client| src/app/chat/chat.spec.ts > chat on the screen > sends with Enter, but not with Shift+Enter or while a keyboard is composing 100ms
+ ✓ |client| src/app/chat/chat.spec.ts > chat on the screen > keeps the next draft while an answer is still coming 56ms
+ ✓ |client| src/app/chat/chat.spec.ts > chat on the screen > stops the request, keeps the focus and the note, and leaves the half answer out of the next request 108ms
+ ✓ |client| src/app/chat/chat.spec.ts > chat on the screen > changes the status text twice per answer, however many pieces arrive 740ms
+ ✓ |client| src/app/chat/chat.spec.ts > chat on the screen > shows model text as text, never as HTML 82ms
+ ✓ |client| src/app/chat/chat.spec.ts > chat on the screen > aborts the request when the user leaves the page 50ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  15:20:35
+   Duration  3.59s (environment 38%, tests 36%, setup 13%, transform 11%, import 1%)
+
