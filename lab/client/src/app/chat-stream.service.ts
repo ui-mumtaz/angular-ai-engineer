@@ -1,20 +1,26 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-
-/** Mirrors the backend's normalized events. No provider formats in Angular. */
-export type StreamEvent =
-  | { type: 'delta'; text: string }
-  | { type: 'done'; provider: string; model: string; finish: 'complete' | 'length' | 'blocked' | 'unknown'; usage?: { inputTokens: number; outputTokens: number } }
-  | { type: 'error'; message: string };
+import { StreamEvent, readEvents } from './sse';
 
 export interface ChatMessage { role: 'user' | 'assistant'; content: string }
 
+const LOST: StreamEvent = { type: 'error', code: 'lost', message: 'The connection was lost. This answer is not complete.', retryable: true };
+
+/** The server gives the model 30 s to start, then sends a heartbeat every 15 s. Longer silence: something in between died without telling us. */
+const SILENCE_MS = 40_000;
+
 @Injectable({ providedIn: 'root' })
 export class ChatStreamService {
-  /** POST + SSE over fetch. Unsubscribing aborts the request, and the server stops the model. */
+  /**
+   * POST + SSE over fetch. Always ends with one `done` or one `error`, also when the connection just breaks.
+   * Unsubscribing aborts the request, and the server closes the model call.
+   */
   stream(messages: ChatMessage[]): Observable<StreamEvent> {
     return new Observable<StreamEvent>((subscriber) => {
       const abort = new AbortController();
+      let timer: ReturnType<typeof setTimeout>;
+      const alive = () => { clearTimeout(timer); timer = setTimeout(() => abort.abort(), SILENCE_MS); };
+      alive();
       (async () => {
         const res = await fetch('/api/chat', {
           method: 'POST',
@@ -22,23 +28,14 @@ export class ChatStreamService {
           body: JSON.stringify({ messages }),
           signal: abort.signal,
         });
-        if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
-        const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
-        let buffer = '';
-        for (;;) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          buffer += value;
-          const frames = buffer.split('\n\n');
-          buffer = frames.pop() ?? '';
-          for (const frame of frames) {
-            const data = frame.split('\n').find((l) => l.startsWith('data: '));
-            if (data) subscriber.next(JSON.parse(data.slice(6)) as StreamEvent);
-          }
+        if (!res.ok || !res.body) { subscriber.next({ type: 'error', ...(await res.json()) }); return; } // failed before the first word
+        for await (const event of readEvents(res.body, alive)) {
+          subscriber.next(event);
+          if (event.type !== 'delta') return;
         }
-        subscriber.complete();
-      })().catch((err) => { if (!abort.signal.aborted) subscriber.error(err); });
-      return () => abort.abort();
+        subscriber.next(LOST); // the stream ended, but nobody said "done"
+      })().catch(() => subscriber.next(LOST)).finally(() => { clearTimeout(timer); subscriber.complete(); });
+      return () => { clearTimeout(timer); abort.abort(); };
     });
   }
 }

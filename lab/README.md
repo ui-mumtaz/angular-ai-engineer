@@ -41,9 +41,10 @@ lab/
     scripts/l04-prompts.ts         Lesson 4: show a prompt, compare versions (npm run l04 -- <name>)
     scripts/l05-structured.ts      Lesson 5: JSON by prompt vs schema, missing data, cut-off answers (npm run l05 -- <name>)
     scripts/l06-providers.ts       Lesson 6: stop reasons, vendor requests, fallback, deadline (npm run l06 -- <name>)
+    scripts/l07-stream.ts          Lesson 7: speed, stop, broken connections, cut bytes (npm run l07 -- <name>)
   client/   Angular 22.3 app: triage panel + streaming chat (Signals + RxJS, fetch-based SSE, Stop = abort)
   experiments/  l01-key-leak: why a key in Angular is public (fake key)
-  runs/     real outputs used in the videos: run* (intro), l01-*, l02-*, l03-*, l04-*, l05-*, l06-*
+  runs/     real outputs used in the videos: run* (intro), l01-*, l02-*, l03-*, l04-*, l05-*, l06-*, l07-*
 ```
 
 ## Setup

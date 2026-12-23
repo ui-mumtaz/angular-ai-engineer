@@ -1,0 +1,15 @@
+[chat] provider=openai first_text_ms=- deltas=0 total_ms=42 end=auth status=401 provider_request_id=-
+--- wrong key (fake 401)
+HTTP 502
+{"code":"failed","message":"The assistant could not answer.","retryable":false}
+[chat] provider=openai first_text_ms=5 deltas=2 total_ms=6 end=unavailable status=- provider_request_id=-
+--- the connection ends in the middle
+HTTP 200
+event: delta
+data: {"type":"delta","text":"Your refund"}
+
+event: delta
+data: {"type":"delta","text":" is not"}
+
+event: error
+data: {"type":"error","code":"unavailable","message":"The assistant is unavailable. Please try again.","retryable":true}

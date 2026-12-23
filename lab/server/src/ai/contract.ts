@@ -8,11 +8,13 @@ export interface ChatMessage {
   content: string;
 }
 
-/** Normalized stream events, sent to the browser as SSE. */
-export type StreamEvent =
+/**
+ * What a provider's stream yields: pieces of text, then exactly one `done`.
+ * A failure is always a thrown ProviderError, also when the connection just ends without a `done`.
+ */
+export type ModelEvent =
   | { type: 'delta'; text: string }
-  | { type: 'done'; provider: ProviderName; model: string; finish: Finish; usage?: Usage }
-  | { type: 'error'; message: string };
+  | { type: 'done'; provider: ProviderName; model: string; finish: Finish; usage?: Usage; providerRequestId?: string };
 
 /**
  * Why the model stopped: it finished, it ran out of output tokens, or the provider refused or filtered it.
@@ -25,6 +27,10 @@ export interface TextRequest {
   input: string;
   /** Safety cap for everything the model generates, including reasoning. */
   maxOutputTokens: number;
+}
+
+export interface StreamRequest extends Omit<TextRequest, 'input'> {
+  messages: ChatMessage[];
 }
 
 export interface TextResult {
@@ -64,5 +70,5 @@ export interface AiProvider {
   readonly model: string;
   generateText(req: TextRequest, signal?: AbortSignal): Promise<TextResult>;
   generateStructured<S extends z.ZodType>(req: StructuredRequest<S>, signal?: AbortSignal): Promise<StructuredResult<z.infer<S>>>;
-  streamText(instructions: string, messages: ChatMessage[], signal?: AbortSignal): AsyncIterable<StreamEvent>;
+  streamText(req: StreamRequest, signal?: AbortSignal): AsyncIterable<ModelEvent>;
 }

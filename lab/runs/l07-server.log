@@ -1,0 +1,8 @@
+[config] {"provider":"openai","fallback":"none","openai":{"key":"set","model":"gpt-6-luna"},"anthropic":{"key":"missing","model":"claude-haiku-5-5"},"prompt":"support-answer@3","port":3100}
+API on http://localhost:3100  provider=openai  model=gpt-6-luna
+[http] id=ee961530 GET /api/health status=200 ms=74
+[chat] provider=openai first_text_ms=1206 deltas=30 total_ms=1412 end=complete model=gpt-6-luna in=37 out=87 provider_request_id=req_275350da98164ba7a65dfa80c2e0f4c2
+[http] id=e0f2bde6 POST /api/chat status=200 ms=1536
+[chat] provider=openai first_text_ms=1204 deltas=40 total_ms=1470 end=stopped_by_browser status=- provider_request_id=req_e2e81aff6a0a44c6887a16610924f2fc
+[chat] provider=openai first_text_ms=658 deltas=41 total_ms=891 end=complete model=gpt-6-luna in=142 out=77 provider_request_id=req_a13ed18062e6498c8360968a55535381
+[http] id=1050365c POST /api/chat status=200 ms=896

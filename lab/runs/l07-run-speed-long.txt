@@ -1,0 +1,6 @@
+run 1  stream: first words   0.8 s, finished   4.5 s   |   without streaming:   4.9 s
+run 2  stream: first words   0.8 s, finished   4.2 s   |   without streaming:   4.7 s
+run 3  stream: first words   1.0 s, finished   5.0 s   |   without streaming:   5.4 s
+run 4  stream: first words   0.7 s, finished   4.1 s   |   without streaming:   5.1 s
+run 5  stream: first words   0.9 s, finished   4.4 s   |   without streaming:   5.1 s
+median  stream: first words 0.8 s, finished 4.4 s   |   without streaming: 5.1 s

@@ -1,0 +1,6 @@
+Summary of manual runs, 2026-12-23. A test server sends one piece of text, then destroys the connection.
+direct (port 3100)             curl: "transfer closed" after 0.5 s (exit 18)
+through ng serve proxy (4200)  curl: still waiting after 8 s (exit 28)
+Angular before the fix         still showing the cursor after more than 15 s
+Angular with SILENCE_MS=40 s   "The connection was lost. This answer is not complete."
+Angular, stop button           "Stopped. This answer is not complete."   server log: end=stopped_by_browser

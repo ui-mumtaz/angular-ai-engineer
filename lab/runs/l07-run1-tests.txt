@@ -1,0 +1,29 @@
+✔ stream · openai: text in order, then exactly one done with finish and usage (26.7878ms)
+✔ stream · openai: a connection that ends without a final event is an error, not an answer (4.2871ms)
+✔ stream · openai: a model that goes silent is stopped (63.5756ms)
+[chat] provider=openai first_text_ms=2 deltas=1 total_ms=18 end=stopped_by_browser status=- provider_request_id=-
+✔ stream · openai: when the browser leaves, the model call is closed (143.9771ms)
+✔ stream · claude: text in order, then exactly one done with finish and usage (14.0547ms)
+✔ stream · claude: a connection that ends without a final event is an error, not an answer (3.3388ms)
+✔ stream · claude: a model that goes silent is stopped (59.4888ms)
+[chat] provider=claude first_text_ms=2 deltas=1 total_ms=7 end=stopped_by_browser status=- provider_request_id=-
+✔ stream · claude: when the browser leaves, the model call is closed (16.1162ms)
+[chat] provider=openai first_text_ms=- deltas=0 total_ms=8 end=auth status=401 provider_request_id=-
+[chat] provider=openai first_text_ms=- deltas=0 total_ms=4 end=rate_limit status=429 provider_request_id=-
+[chat] provider=openai first_text_ms=- deltas=0 total_ms=2 end=unavailable status=500 provider_request_id=-
+✔ http: a failure before the first word is a real HTTP status, never 200 (53.1531ms)
+[chat] provider=openai first_text_ms=1 deltas=2 total_ms=2 end=unavailable status=- provider_request_id=-
+✔ http: a failure after the first word is an error event at the end (9.1927ms)
+[chat] provider=openai first_text_ms=1 deltas=1 total_ms=2 end=complete model=o in=10 out=5 provider_request_id=-
+✔ http: blank lines inside the text cannot break the stream (9.5147ms)
+✔ fallback: another provider can start the answer, but never continue it (7.6501ms)
+✔ http: heartbeats keep a quiet stream alive (79.7411ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2117.3305
+whole suite: 77 pass, 0 fail (run in two parts)

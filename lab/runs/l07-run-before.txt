@@ -1,0 +1,15 @@
+[chat] provider=openai first_delta_ms=- deltas=0 total_ms=21 aborted=false
+--- wrong key (fake 401)
+HTTP 200 text/event-stream
+event: error
+data: {"type":"error","message":"AI provider unavailable. Please retry."}
+
+[chat] provider=openai first_delta_ms=4 deltas=2 total_ms=4 aborted=false
+--- provider connection ends in the middle
+HTTP 200 text/event-stream
+event: delta
+data: {"type":"delta","text":"Your refund"}
+
+event: delta
+data: {"type":"delta","text":" is not"}
+

@@ -1,8 +1,8 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import type { z } from 'zod';
-import type { AiProvider, ChatMessage, ClientOptions, Finish, StreamEvent, StructuredRequest, StructuredResult, TextRequest, TextResult } from './contract.js';
-import { toProviderError } from './provider-error.js';
+import type { AiProvider, ClientOptions, Finish, ModelEvent, StreamRequest, StructuredRequest, StructuredResult, TextRequest, TextResult } from './contract.js';
+import { ProviderError, toProviderError } from './provider-error.js';
 import { readStructured } from './structured.js';
 
 /** Every reason is written down. If a new SDK version adds one, this stops compiling until we decide what it means. */
@@ -50,20 +50,24 @@ export class ClaudeProvider implements AiProvider {
     } catch (err) { throw toProviderError(err, this.name); }
   }
 
-  async *streamText(instructions: string, messages: ChatMessage[], signal?: AbortSignal): AsyncIterable<StreamEvent> {
-    const stream = this.client.messages.stream(
-      { model: this.model, max_tokens: 1024, system: instructions, messages },
-      { signal },
-    );
-    for await (const event of stream) {
-      if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
-        yield { type: 'delta', text: event.delta.text };
+  async *streamText(req: StreamRequest, signal?: AbortSignal): AsyncIterable<ModelEvent> {
+    try {
+      const { data: stream, request_id } = await this.client.messages.create(
+        { model: this.model, max_tokens: req.maxOutputTokens, system: req.instructions, messages: req.messages, stream: true },
+        { signal },
+      ).withResponse();
+      let model = this.model, inputTokens = 0, outputTokens = 0, stop: Anthropic.StopReason | null = null;
+      for await (const event of stream) {
+        if (event.type === 'message_start') { model = event.message.model; inputTokens = event.message.usage.input_tokens; }
+        else if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') yield { type: 'delta', text: event.delta.text };
+        else if (event.type === 'message_delta') { stop = event.delta.stop_reason; outputTokens = event.usage.output_tokens; }
+        else if (event.type === 'message_stop') {
+          yield { type: 'done', provider: this.name, model, finish: finishOf(stop), usage: { inputTokens, outputTokens }, providerRequestId: request_id ?? undefined };
+          return;
+        }
       }
-    }
-    const final = await stream.finalMessage();
-    yield {
-      type: 'done', provider: this.name, model: final.model, finish: finishOf(final.stop_reason),
-      usage: { inputTokens: final.usage.input_tokens, outputTokens: final.usage.output_tokens },
-    };
+      // No message_stop: the connection dropped, or we aborted. The SDK ends the loop quietly.
+      throw new ProviderError(signal?.aborted ? 'aborted' : 'unavailable', this.name, undefined, request_id ?? undefined);
+    } catch (err) { throw toProviderError(err, this.name); }
   }
 }

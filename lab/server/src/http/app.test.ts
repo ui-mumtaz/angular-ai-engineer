@@ -21,7 +21,7 @@ test('POST /api/chat streams normalized SSE events', async () => {
     assert.equal(res.headers.get('content-type'), 'text/event-stream');
     const body = await res.text();
     assert.match(body, /event: delta/);
-    assert.match(body, /event: done\ndata: \{"type":"done","provider":"claude-mock"/);
+    assert.match(body, /event: done\ndata: \{"type":"done","finish":"complete"\}\n\n$/); // no model name, no usage: those stay in our log
   });
 });
 

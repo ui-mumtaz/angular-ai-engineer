@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { AiProvider, ChatMessage, StreamEvent, StructuredRequest, StructuredResult, TextRequest, TextResult } from './contract.js';
+import type { AiProvider, ModelEvent, StreamRequest, StructuredRequest, StructuredResult, TextRequest, TextResult } from './contract.js';
 import { type ProviderError, canTryAnother, toProviderError } from './provider-error.js';
 
 /** Two providers that look like one. Nothing above this class knows that a second provider exists. */
@@ -20,9 +20,17 @@ export class FallbackProvider implements AiProvider {
     return this.run((p) => p.generateStructured(req, signal), signal);
   }
 
-  /** No fallback here yet: once text is on the screen, another model can't continue it. */
-  streamText(instructions: string, messages: ChatMessage[], signal?: AbortSignal): AsyncIterable<StreamEvent> {
-    return this.first.streamText(instructions, messages, signal);
+  /** The second provider can only step in before the first word. After that, another model can't continue the sentence. */
+  async *streamText(req: StreamRequest, signal?: AbortSignal): AsyncIterable<ModelEvent> {
+    let started = false;
+    try {
+      for await (const event of this.first.streamText(req, signal)) { started = true; yield event; }
+    } catch (err) {
+      const e = toProviderError(err, this.first.name);
+      if (started || !canTryAnother(e) || signal?.aborted) throw e;
+      this.onSwitch(e, this.second);
+      yield* this.second.streamText(req, signal);
+    }
   }
 
   private async run<T>(call: (p: AiProvider) => Promise<T>, signal?: AbortSignal): Promise<T> {

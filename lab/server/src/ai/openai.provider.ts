@@ -1,7 +1,7 @@
 import OpenAI from 'openai';
 import { zodTextFormat } from 'openai/helpers/zod';
 import type { z } from 'zod';
-import type { AiProvider, ChatMessage, ClientOptions, Finish, StreamEvent, StructuredRequest, StructuredResult, TextRequest, TextResult } from './contract.js';
+import type { AiProvider, ClientOptions, Finish, ModelEvent, StreamRequest, StructuredRequest, StructuredResult, TextRequest, TextResult } from './contract.js';
 import { ProviderError, toProviderError } from './provider-error.js';
 import { readStructured } from './structured.js';
 
@@ -48,22 +48,26 @@ export class OpenAiProvider implements AiProvider {
     } catch (err) { throw toProviderError(err, this.name); }
   }
 
-  async *streamText(instructions: string, messages: ChatMessage[], signal?: AbortSignal): AsyncIterable<StreamEvent> {
-    const stream = await this.client.responses.create(
-      { model: this.model, instructions, input: messages, stream: true, store: STORE },
-      { signal },
-    );
-    for await (const event of stream) {
-      if (event.type === 'response.output_text.delta') yield { type: 'delta', text: event.delta };
-      else if (event.type === 'response.completed' || event.type === 'response.incomplete') {
-        const u = event.response.usage;
-        yield {
-          type: 'done', provider: this.name, model: event.response.model, finish: finishOf(event.response),
-          usage: u && { inputTokens: u.input_tokens, outputTokens: u.output_tokens },
-        };
-      } else if (event.type === 'response.failed' || event.type === 'error') {
-        yield { type: 'error', message: 'The model provider failed to complete the response.' };
+  async *streamText(req: StreamRequest, signal?: AbortSignal): AsyncIterable<ModelEvent> {
+    try {
+      const { data: stream, request_id } = await this.client.responses.create(
+        { model: this.model, instructions: req.instructions, input: req.messages, max_output_tokens: req.maxOutputTokens, stream: true, store: STORE },
+        { signal },
+      ).withResponse();
+      for await (const event of stream) {
+        if (event.type === 'response.output_text.delta') yield { type: 'delta', text: event.delta };
+        else if (event.type === 'response.completed' || event.type === 'response.incomplete') {
+          const r = event.response;
+          yield {
+            type: 'done', provider: this.name, model: r.model, finish: finishOf(r),
+            usage: r.usage && { inputTokens: r.usage.input_tokens, outputTokens: r.usage.output_tokens },
+            providerRequestId: request_id ?? undefined,
+          };
+          return;
+        } else if (event.type === 'response.failed' || event.type === 'error') break;
       }
-    }
+      // No final event: the provider failed, the connection dropped, or we aborted. The SDK ends the loop quietly.
+      throw new ProviderError(signal?.aborted ? 'aborted' : 'unavailable', this.name, undefined, request_id ?? undefined);
+    } catch (err) { throw toProviderError(err, this.name); }
   }
 }

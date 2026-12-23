@@ -10,6 +10,7 @@
     "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
     "start": "node --env-file-if-exists=.env --import tsx src/main.ts",
     "triage": "node --env-file-if-exists=.env --import tsx scripts/triage.ts",
+    "l07": "node --env-file-if-exists=.env --import tsx scripts/l07-stream.ts",
     "l06": "node --env-file-if-exists=.env --import tsx scripts/l06-providers.ts",
     "l05": "node --env-file-if-exists=.env --import tsx scripts/l05-structured.ts",
     "l04": "node --env-file-if-exists=.env --import tsx scripts/l04-prompts.ts",

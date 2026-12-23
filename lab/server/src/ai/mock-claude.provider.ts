@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { AiProvider, ChatMessage, StreamEvent, StructuredRequest, StructuredResult, TextRequest, TextResult } from './contract.js';
+import type { AiProvider, ModelEvent, StreamRequest, StructuredRequest, StructuredResult, TextRequest, TextResult } from './contract.js';
 import { readStructured } from './structured.js';
 
 /**
@@ -20,7 +20,7 @@ export class MockClaudeProvider implements AiProvider {
     return readStructured(req.schema, { text: JSON.stringify(this.fixture), finish: 'complete', provider: this.name, model: this.model });
   }
 
-  async *streamText(_i: string, _m: ChatMessage[]): AsyncIterable<StreamEvent> {
+  async *streamText(_req: StreamRequest): AsyncIterable<ModelEvent> {
     for (const word of '[mock Claude] Same contract, different adapter.'.split(' ')) {
       yield { type: 'delta', text: word + ' ' };
     }

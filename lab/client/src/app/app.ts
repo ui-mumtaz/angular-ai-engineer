@@ -8,6 +8,11 @@ interface Triage {
   refundRequested: boolean; needsHumanApproval: boolean; orderId: string | null;
 }
 
+const END = {
+  complete: '', length: 'Cut off: the answer hit its length limit.',
+  blocked: 'The provider blocked this answer.', unknown: 'The answer may be incomplete.',
+};
+
 @Component({
   selector: 'app-root',
   template: `
@@ -94,22 +99,18 @@ export class App {
     if (!q || this.streaming()) return;
     const history = [...this.messages(), { role: 'user' as const, content: q }];
     this.messages.set(history); this.question.set(''); this.draft.set(''); this.meta.set(''); this.streaming.set(true);
-    this.sub = this.chat.stream(history).subscribe({
-      next: (e) => {
-        if (e.type === 'delta') this.draft.update((d) => d + e.text);
-        else if (e.type === 'done') this.meta.set((e.finish === 'length' ? 'Cut off: the answer hit its length limit. ' : e.finish === 'blocked' ? 'The provider blocked this answer. ' : e.finish === 'unknown' ? 'The answer may be incomplete. ' : '') + `${e.provider} · ${e.model} · ${e.usage?.inputTokens ?? '-'} in / ${e.usage?.outputTokens ?? '-'} out tokens`);
-        else this.meta.set(e.message);
-      },
-      error: () => this.finish('Connection lost. Please retry.'),
-      complete: () => this.finish(),
+    this.sub = this.chat.stream(history).subscribe((e) => {
+      if (e.type === 'delta') this.draft.update((d) => d + e.text);
+      else if (e.type === 'done') this.finish(END[e.finish]);
+      else this.finish(e.message);
     });
   }
 
-  stop() { this.sub?.unsubscribe(); this.finish('Stopped. The server aborted the model call.'); }
+  stop() { this.sub?.unsubscribe(); this.finish('Stopped. This answer is not complete.'); }
 
-  private finish(note?: string) {
+  /** The text stays on the screen. The note says why it ended, so half an answer never looks like a whole one. */
+  private finish(note: string) {
     if (this.draft()) this.messages.update((m) => [...m, { role: 'assistant', content: this.draft() }]);
-    this.draft.set(''); this.streaming.set(false);
-    if (note) this.meta.set(note);
+    this.draft.set(''); this.streaming.set(false); this.meta.set(note);
   }
 }
