@@ -1,6 +1,6 @@
 # Packaging — Lesson 4: Prompts and Context Engineering
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE04-Prompts-and-Context.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE04-Prompts-and-Context.mp4` (18:13)
 **Thumbnail:** `lessons/L04-prompts-and-context/thumbnail/AAE4_thumb.png` (1280×720, from `t_l04.html`)
 **Thumbnail text:** "SAME MODEL 0 → 29 / 30" (real runs: version 1 against version 3, 30 calls each)
 
@@ -35,7 +35,24 @@ What you'll see, from real gpt-6-luna runs on 22 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 0435050)
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 A polite answer, completely made up
+0:34 Lesson 4: prompts and context engineering
+1:08 The problem with a prompt string
+1:42 System prompt and user prompt
+3:06 What context engineering means
+3:46 Building context on the backend
+4:53 Order, caching and escaping
+5:57 A prompt registry in one file
+7:37 Measuring: 6 questions, 90 calls
+8:15 The results: 0, 28 and 29 out of 30
+9:44 When my own test was wrong
+10:24 7x the input, 11% more cost
+11:24 Snapshots: published prompts never change
+13:12 Release and roll back by configuration
+14:34 Git or a database?
+14:54 The Angular side, examples and mistakes
+16:03 Interview questions and your challenge
+17:32 Recap and next: structured outputs
 
 #PromptEngineering #ContextEngineering #TypeScript #Angular #AIEngineering
 
