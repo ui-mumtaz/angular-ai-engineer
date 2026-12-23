@@ -1,0 +1,3 @@
+$ npm run l06 -- deadline
+deadline 3 s, first provider may take 30 s: failed kind=aborted after 3.0 s
+deadline 3 s, first provider may take 1 s: answered by openai after 1.2 s

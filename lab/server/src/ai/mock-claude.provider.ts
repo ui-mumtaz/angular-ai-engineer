@@ -3,12 +3,12 @@ import type { AiProvider, ChatMessage, StreamEvent, StructuredRequest, Structure
 import { readStructured } from './structured.js';
 
 /**
- * Used when AI_PROVIDER=claude and no ANTHROPIC_API_KEY is set.
+ * Only when somebody asks for it by name: AI_PROVIDER=claude-mock.
  * Clearly labelled as a mock: it proves the contract, not Claude's behaviour.
  */
 export class MockClaudeProvider implements AiProvider {
   readonly name = 'claude-mock' as const;
-  readonly model = 'mock (no Anthropic key)';
+  readonly model = 'mock (no model call)';
 
   constructor(private readonly fixture: unknown) {}
 

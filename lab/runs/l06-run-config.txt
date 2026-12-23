@@ -1,0 +1,9 @@
+$ AI_PROVIDER=claude npm start    # no Anthropic key
+Invalid server configuration:
+  - ANTHROPIC_API_KEY: required when AI_PROVIDER=claude (put it in server/.env)
+exit 1
+
+$ AI_FALLBACK=claude npm start   # no Anthropic key
+Invalid server configuration:
+  - ANTHROPIC_API_KEY: required when AI_FALLBACK=claude (put it in server/.env)
+exit 1

@@ -7,8 +7,13 @@ import { readStructured } from './structured.js';
 
 type Ended = Pick<OpenAI.Responses.Response, 'status' | 'incomplete_details' | 'output'>;
 const refused = (r: Ended) => (r.output ?? []).some((o) => o.type === 'message' && o.content.some((c) => c.type === 'refusal'));
-const finishOf = (r: Ended): Finish =>
-  refused(r) || r.incomplete_details?.reason === 'content_filter' ? 'blocked' : r.status === 'incomplete' ? 'length' : 'complete';
+/** Only `completed` means complete. A status or reason we don't know is `unknown`, never a finished answer. */
+const finishOf = (r: Ended): Finish => {
+  if (refused(r)) return 'blocked';
+  if (r.status === 'completed') return 'complete';
+  const why = r.incomplete_details?.reason;
+  return why === 'max_output_tokens' ? 'length' : why === 'content_filter' ? 'blocked' : 'unknown';
+};
 
 /** Responses are stored by the provider unless we say no. We don't read them back, so customer text is not stored for retrieval. */
 const STORE = false;

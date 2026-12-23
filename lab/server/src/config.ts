@@ -19,7 +19,9 @@ export class Secret {
 const optionalSecret = z.string().trim().optional().transform((v) => (v ? new Secret(v) : undefined));
 
 const EnvSchema = z.object({
-  AI_PROVIDER: z.enum(['openai', 'claude']).default('openai'),
+  AI_PROVIDER: z.enum(['openai', 'claude', 'claude-mock']).default('openai'),
+  /** Optional second provider, used only when the first one is down, busy or slow. Never a mock. */
+  AI_FALLBACK: z.preprocess((v) => v || undefined, z.enum(['openai', 'claude']).optional()),
   OPENAI_API_KEY: optionalSecret,
   OPENAI_MODEL: z.string().min(1).default('gpt-6-luna'),
   ANTHROPIC_API_KEY: optionalSecret,
@@ -28,8 +30,12 @@ const EnvSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3100),
 }).superRefine((env, ctx) => {
   // Fail fast at startup, not on the first customer request.
-  if (env.AI_PROVIDER === 'openai' && !env.OPENAI_API_KEY) {
-    ctx.addIssue({ code: 'custom', path: ['OPENAI_API_KEY'], message: 'required when AI_PROVIDER=openai (put it in server/.env)' });
+  const used = (name: 'openai' | 'claude') => env.AI_PROVIDER === name ? `AI_PROVIDER=${name}` : env.AI_FALLBACK === name ? `AI_FALLBACK=${name}` : undefined;
+  for (const [name, key] of [['openai', 'OPENAI_API_KEY'], ['claude', 'ANTHROPIC_API_KEY']] as const) {
+    if (used(name) && !env[key]) ctx.addIssue({ code: 'custom', path: [key], message: `required when ${used(name)} (put it in server/.env)` });
+  }
+  if (env.AI_FALLBACK === env.AI_PROVIDER) {
+    ctx.addIssue({ code: 'custom', path: ['AI_FALLBACK'], message: 'must be a different provider than AI_PROVIDER' });
   }
   const known = prompts['support-answer'].map((p) => p.version);
   if (!known.includes(env.SUPPORT_ANSWER_PROMPT)) {
@@ -55,8 +61,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
 export function describeConfig(c: AppConfig) {
   return {
     provider: c.AI_PROVIDER,
+    fallback: c.AI_FALLBACK ?? 'none',
     openai: { key: c.OPENAI_API_KEY ? 'set' : 'missing', model: c.OPENAI_MODEL },
-    anthropic: { key: c.ANTHROPIC_API_KEY ? 'set' : 'missing (Claude runs as a labelled mock)', model: c.ANTHROPIC_MODEL },
+    anthropic: { key: c.ANTHROPIC_API_KEY ? 'set' : 'missing', model: c.ANTHROPIC_MODEL },
     prompt: `support-answer@${c.SUPPORT_ANSWER_PROMPT}`,
     port: c.PORT,
   };

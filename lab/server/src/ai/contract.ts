@@ -14,8 +14,11 @@ export type StreamEvent =
   | { type: 'done'; provider: ProviderName; model: string; finish: Finish; usage?: Usage }
   | { type: 'error'; message: string };
 
-/** Why the model stopped: it finished, it ran out of output tokens, or the provider refused or filtered it. */
-export type Finish = 'complete' | 'length' | 'blocked';
+/**
+ * Why the model stopped: it finished, it ran out of output tokens, or the provider refused or filtered it.
+ * `unknown`: the provider gave a reason we don't handle. Never treat it as a finished answer.
+ */
+export type Finish = 'complete' | 'length' | 'blocked' | 'unknown';
 
 export interface TextRequest {
   instructions: string;

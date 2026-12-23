@@ -1,0 +1,8 @@
+$ AI_PROVIDER=claude npm start    # code ee9ccb4, no Anthropic key
+
+ticket: The export button does nothing since this morning.
+{"category":"billing","priority":"high","summary":"[mock] Customer reports a duplicate charge.","customerSentiment":"frustrated","refundRequested":true,"needsHumanApproval":true,"orderId":null} [200]
+ticket: Please delete my account.
+{"category":"billing","priority":"high","summary":"[mock] Customer reports a duplicate charge.","customerSentiment":"frustrated","refundRequested":true,"needsHumanApproval":true,"orderId":null} [200]
+ticket: Do you have an API?
+{"category":"billing","priority":"high","summary":"[mock] Customer reports a duplicate charge.","customerSentiment":"frustrated","refundRequested":true,"needsHumanApproval":true,"orderId":null} [200]

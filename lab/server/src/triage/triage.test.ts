@@ -26,8 +26,8 @@ test('empty and oversized tickets never reach the provider', async () => {
   assert.equal(called, false);
 });
 
-test('provider selection is backend config; Claude without a key is a labelled mock', () => {
-  assert.equal(selectProvider(loadConfig({ AI_PROVIDER: 'claude' })).name, 'claude-mock');
+test('provider selection is backend config; the mock is asked for by name', () => {
+  assert.equal(selectProvider(loadConfig({ AI_PROVIDER: 'claude-mock' })).name, 'claude-mock');
   assert.equal(selectProvider(loadConfig({ AI_PROVIDER: 'openai', OPENAI_API_KEY: 'test' })).name, 'openai');
   assert.throws(() => loadConfig({ AI_PROVIDER: 'openai' }), /OPENAI_API_KEY: required when AI_PROVIDER=openai/);
   assert.throws(() => loadConfig({ AI_PROVIDER: 'gemini' }), /AI_PROVIDER/);

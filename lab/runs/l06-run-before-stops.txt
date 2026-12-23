@@ -1,0 +1,15 @@
+$ (code ee9ccb4, fake network) stop reasons -> our finish
+claude  end_turn                                   -> complete
+claude  stop_sequence                              -> complete
+claude  max_tokens                                 -> length
+claude  model_context_window_exceeded              -> length
+claude  refusal                                    -> blocked
+claude  pause_turn                                 -> complete
+claude  tool_use                                   -> complete
+claude  a_new_reason                               -> complete
+openai  completed                                  -> complete
+openai  incomplete/max_output_tokens               -> length
+openai  incomplete/content_filter                  -> blocked
+openai  incomplete/reasoning_deadline_exceeded     -> length
+openai  cancelled                                  -> complete
+openai  a_new_status                               -> complete

@@ -27,7 +27,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 git clone https://github.com/ui-mumtaz/angular-ai-engineer.git
 cd angular-ai-engineer/lab/server
 cp .env.example .env     # then add your own OPENAI_API_KEY
-npm install && npm test  # 48 tests, no network, no keys
+npm install && npm test  # 64 tests, no network, no keys
 npm start                # API on http://localhost:3100
 ```
 

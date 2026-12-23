@@ -97,7 +97,7 @@ export class App {
     this.sub = this.chat.stream(history).subscribe({
       next: (e) => {
         if (e.type === 'delta') this.draft.update((d) => d + e.text);
-        else if (e.type === 'done') this.meta.set((e.finish === 'length' ? 'Cut off: the answer hit its length limit. ' : e.finish === 'blocked' ? 'The provider blocked this answer. ' : '') + `${e.provider} · ${e.model} · ${e.usage?.inputTokens ?? '-'} in / ${e.usage?.outputTokens ?? '-'} out tokens`);
+        else if (e.type === 'done') this.meta.set((e.finish === 'length' ? 'Cut off: the answer hit its length limit. ' : e.finish === 'blocked' ? 'The provider blocked this answer. ' : e.finish === 'unknown' ? 'The answer may be incomplete. ' : '') + `${e.provider} · ${e.model} · ${e.usage?.inputTokens ?? '-'} in / ${e.usage?.outputTokens ?? '-'} out tokens`);
         else this.meta.set(e.message);
       },
       error: () => this.finish('Connection lost. Please retry.'),

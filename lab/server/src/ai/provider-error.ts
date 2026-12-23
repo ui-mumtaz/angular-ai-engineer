@@ -9,6 +9,9 @@ export class ProviderError extends Error {
   }
 }
 
+/** Another provider can only help when this one is down, busy or slow. Our own mistakes and refusals must stay visible. */
+export const canTryAnother = (e: ProviderError) => e.kind === 'rate_limit' || e.kind === 'timeout' || e.kind === 'unavailable';
+
 /** Both SDKs throw errors with the same class names and a numeric `status`, so one mapping covers both. */
 export function toProviderError(err: unknown, provider: string): ProviderError {
   if (err instanceof ProviderError) return err;

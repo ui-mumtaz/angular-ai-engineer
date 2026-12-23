@@ -9,6 +9,8 @@ This is the support-desk slice shown in the course intro. It grows one lesson at
 | 2 · LLM fundamentals | token counting, pricing, context budget, inference experiments | `5dafe97` |
 | 3 · Provider APIs | `generateText`, finish states, one error vocabulary, `POST /api/answer`, adapter tests against a fake network | `a471bfe` |
 | 4 · Prompts and context | versioned prompt registry, context builder, snapshot tests, version comparison, rollback by configuration | `0435050` |
+| 5 · Structured outputs | `readStructured()`: finish → JSON → schema, `applyRules()`, triage prompt v1, `nullable` order ID | `ee9ccb4` |
+| 6 · Provider abstraction | shared contract tests, `unknown` finish state, optional fallback provider, the mock only by name | see root README |
 
 To see the code exactly as it was in a lesson: `git checkout <checkpoint>`.
 
@@ -18,8 +20,10 @@ lab/
     src/ai/contract.ts             application contract: generateText, generateStructured, streamText, finish states
     src/ai/openai.provider.ts      primary: OpenAI Responses API (openai 7.80.0)
     src/ai/claude.provider.ts      secondary: Anthropic Messages API (@anthropic-ai/sdk 1.23.0)
-    src/ai/mock-claude.provider.ts used when AI_PROVIDER=claude and no ANTHROPIC_API_KEY (labelled mock)
+    src/ai/mock-claude.provider.ts only with AI_PROVIDER=claude-mock (fixed answers, labelled)
     src/ai/select-provider.ts      provider selection from validated config; the only place a key is revealed
+    src/ai/fallback.provider.ts    two providers behind one contract                        (Lesson 6)
+    src/ai/contract.test.ts        one list of promises, run against every provider         (Lesson 6)
     src/ai/provider-error.ts       vendor errors -> one vocabulary -> safe HTTP answers      (Lesson 3)
     src/answer/answer.service.ts   one question, one answer, one bounded retry               (Lesson 3)
     src/prompts/registry.ts        every prompt version, renderPrompt()                      (Lesson 4)
@@ -36,9 +40,10 @@ lab/
     scripts/l03-first-call.ts      Lesson 3 runs: answer, retry, timeout (npm run l03 -- <name>)
     scripts/l04-prompts.ts         Lesson 4: show a prompt, compare versions (npm run l04 -- <name>)
     scripts/l05-structured.ts      Lesson 5: JSON by prompt vs schema, missing data, cut-off answers (npm run l05 -- <name>)
+    scripts/l06-providers.ts       Lesson 6: stop reasons, vendor requests, fallback, deadline (npm run l06 -- <name>)
   client/   Angular 22.3 app: triage panel + streaming chat (Signals + RxJS, fetch-based SSE, Stop = abort)
   experiments/  l01-key-leak: why a key in Angular is public (fake key)
-  runs/     real outputs used in the videos: run* (intro), l01-*, l02-*, l03-*, l04-*, l05-*
+  runs/     real outputs used in the videos: run* (intro), l01-*, l02-*, l03-*, l04-*, l05-*, l06-*
 ```
 
 ## Setup
@@ -56,10 +61,10 @@ Add-Content -Path "C:\AI\ANGULAR AI ENGINEER\lab\server\.env" -Value ("OPENAI_AP
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm start          # API on http://localhost:3100
 cd "C:\AI\ANGULAR AI ENGINEER\lab\client"; npx ng serve --port 4300   # proxies /api → 3100
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm run triage -- "I was charged twice…"
-cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm test         # 48 tests, no network, no keys
+cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm test         # 64 tests, no network, no keys
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm run l02 -- count   # also: inference, limit, effort, varies, budget (real calls, tiny cost)
 ```
-Switch provider: `AI_PROVIDER=claude` in `.env`. Without `ANTHROPIC_API_KEY` this gives the labelled mock.
+Switch provider: `AI_PROVIDER=claude` in `.env`; the server refuses to start without `ANTHROPIC_API_KEY`. For fixed development answers, ask for them by name: `AI_PROVIDER=claude-mock`. Optional second provider: `AI_FALLBACK=claude`.
 
 ## Verified (Node 22.23.4, Windows 11)
 - 2026-12-22: Lesson 4: `npm test` 38/38 pass, 90 live calls comparing three prompt versions, edited-prompt and rollback runs (`runs/l04-*`).

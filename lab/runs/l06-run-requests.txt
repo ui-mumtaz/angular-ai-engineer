@@ -1,0 +1,23 @@
+$ npm run l06 -- requests
+POST https://api.openai.com/v1/responses
+{
+  "model": "gpt-6-luna",
+  "instructions": "Be brief.",
+  "input": "Hi",
+  "max_output_tokens": 100,
+  "store": false
+}
+
+POST https://api.anthropic.com/v1/messages
+{
+  "model": "claude-haiku-5-5",
+  "max_tokens": 100,
+  "system": "Be brief.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hi"
+    }
+  ]
+}
+

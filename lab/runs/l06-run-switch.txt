@@ -1,0 +1,3 @@
+$ npm run l06 -- switch
+openai  gpt-6-luna        category=billing needsHumanApproval=true
+claude  claude-haiku-5-5  category=billing needsHumanApproval=true

@@ -1,0 +1,8 @@
+[config] {"provider":"claude","openai":{"key":"set","model":"gpt-6-luna"},"anthropic":{"key":"missing (Claude runs as a labelled mock)","model":"claude-haiku-5-5"},"prompt":"support-answer@3","port":3126}
+API on http://localhost:3126  provider=claude-mock  model=mock (no Anthropic key)
+[triage] prompt=ticket-triage@1 provider=claude-mock in=- out=- provider_request_id=-
+[http] id=85c0a86e POST /api/triage status=200 ms=114
+[triage] prompt=ticket-triage@1 provider=claude-mock in=- out=- provider_request_id=-
+[http] id=e7d8ca2f POST /api/triage status=200 ms=8
+[triage] prompt=ticket-triage@1 provider=claude-mock in=- out=- provider_request_id=-
+[http] id=2ed24f3e POST /api/triage status=200 ms=6

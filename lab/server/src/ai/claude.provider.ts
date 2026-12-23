@@ -5,8 +5,18 @@ import type { AiProvider, ChatMessage, ClientOptions, Finish, StreamEvent, Struc
 import { toProviderError } from './provider-error.js';
 import { readStructured } from './structured.js';
 
-const finishOf = (stop: Anthropic.StopReason | null): Finish =>
-  stop === 'max_tokens' || stop === 'model_context_window_exceeded' ? 'length' : stop === 'refusal' ? 'blocked' : 'complete';
+/** Every reason is written down. If a new SDK version adds one, this stops compiling until we decide what it means. */
+const FINISH: Record<Anthropic.StopReason, Finish> = {
+  end_turn: 'complete',
+  stop_sequence: 'complete',
+  max_tokens: 'length',
+  model_context_window_exceeded: 'length',
+  refusal: 'blocked',
+  pause_turn: 'unknown', // server tools: we send none yet
+  tool_use: 'unknown', // a tool call, not an answer: handled when we add tools
+};
+/** The API can be newer than our types, so an unlisted reason is `unknown`, never `complete`. */
+const finishOf = (stop: Anthropic.StopReason | null): Finish => (stop && FINISH[stop]) ?? 'unknown';
 
 /** Secondary provider: Anthropic Messages API, behind the same contract. */
 export class ClaudeProvider implements AiProvider {

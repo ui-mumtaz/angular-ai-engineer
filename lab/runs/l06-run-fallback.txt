@@ -1,0 +1,6 @@
+$ npm run l06 -- fallback
+[fallback] from=claude kind=unavailable status=529 to=openai
+answered by openai (gpt-6-luna) in=247 out=102
+{"category":"billing","priority":"high","summary":"The customer says they were charged twice for order PD-1042 and requests a refund.","customerSentiment":"frustrated","refundRequested":true,"needsHumanApproval":true,"orderId":"PD-1042"}
+
+wrong key: kind=auth status=401, fallback not used

@@ -1,17 +1,24 @@
-import type { AiProvider } from './contract.js';
+import type { AiProvider, ClientOptions, ProviderName } from './contract.js';
 import type { AppConfig } from '../config.js';
-import { OpenAiProvider } from './openai.provider.js';
 import { ClaudeProvider } from './claude.provider.js';
+import { FallbackProvider } from './fallback.provider.js';
 import { MockClaudeProvider } from './mock-claude.provider.js';
+import { OpenAiProvider } from './openai.provider.js';
 import { MOCK_TRIAGE } from '../triage/triage.schema.js';
 
-/** Provider selection is backend configuration — never a browser decision. */
+/** The only place that knows which class belongs to which name. loadConfig() already guaranteed the keys. */
+const build: Record<ProviderName, (c: AppConfig, o?: ClientOptions) => AiProvider> = {
+  openai: (c, o) => new OpenAiProvider(c.OPENAI_MODEL, c.OPENAI_API_KEY!.reveal(), o),
+  claude: (c, o) => new ClaudeProvider(c.ANTHROPIC_MODEL, c.ANTHROPIC_API_KEY!.reveal(), o),
+  'claude-mock': () => new MockClaudeProvider(MOCK_TRIAGE),
+};
+
+/** The whole request has 45 s. Two attempts of 10 s leave time for the second provider; the default (3 × 30 s) would leave none. */
+export const FIRST: ClientOptions = { timeoutMs: 10_000, maxRetries: 1 };
+
+/** Provider selection is backend configuration, never a browser decision. */
 export function selectProvider(config: AppConfig): AiProvider {
-  if (config.AI_PROVIDER === 'openai') {
-    // loadConfig() already guaranteed the key exists; reveal() happens here, once.
-    return new OpenAiProvider(config.OPENAI_MODEL, config.OPENAI_API_KEY!.reveal());
-  }
-  return config.ANTHROPIC_API_KEY
-    ? new ClaudeProvider(config.ANTHROPIC_MODEL, config.ANTHROPIC_API_KEY.reveal())
-    : new MockClaudeProvider(MOCK_TRIAGE);
+  if (!config.AI_FALLBACK) return build[config.AI_PROVIDER](config);
+  return new FallbackProvider(build[config.AI_PROVIDER](config, FIRST), build[config.AI_FALLBACK](config, { maxRetries: 1 }),
+    (e, to) => console.warn(`[fallback] from=${e.provider} kind=${e.kind} status=${e.status ?? '-'} to=${to.name}`));
 }

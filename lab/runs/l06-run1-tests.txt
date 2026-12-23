@@ -1,0 +1,401 @@
+
+> angular-ai-engineer-lab-server@0.1.0 test
+> tsx --test "src/**/*.test.ts"
+
+TAP version 13
+# Subtest: openai: a finished answer has the same shape as every other provider
+ok 1 - openai: a finished answer has the same shape as every other provider
+  ---
+  duration_ms: 44.7793
+  type: 'test'
+  ...
+# Subtest: openai: running out of output tokens is finish=length, not an exception
+ok 2 - openai: running out of output tokens is finish=length, not an exception
+  ---
+  duration_ms: 4.914
+  type: 'test'
+  ...
+# Subtest: openai: 401 and 429 become auth and rate_limit, and never carry the key
+ok 3 - openai: 401 and 429 become auth and rate_limit, and never carry the key
+  ---
+  duration_ms: 38.687
+  type: 'test'
+  ...
+# Subtest: claude: a finished answer has the same shape as every other provider
+ok 4 - claude: a finished answer has the same shape as every other provider
+  ---
+  duration_ms: 36.9797
+  type: 'test'
+  ...
+# Subtest: claude: running out of output tokens is finish=length, not an exception
+ok 5 - claude: running out of output tokens is finish=length, not an exception
+  ---
+  duration_ms: 6.7801
+  type: 'test'
+  ...
+# Subtest: claude: 401 and 429 become auth and rate_limit, and never carry the key
+ok 6 - claude: 401 and 429 become auth and rate_limit, and never carry the key
+  ---
+  duration_ms: 26.123
+  type: 'test'
+  ...
+# Subtest: each adapter sends its own vendor format
+ok 7 - each adapter sends its own vendor format
+  ---
+  duration_ms: 11.5576
+  type: 'test'
+  ...
+# Subtest: a timeout is per attempt: two retries mean three waits
+ok 8 - a timeout is per attempt: two retries mean three waits
+  ---
+  duration_ms: 1393.6196
+  type: 'test'
+  ...
+# Subtest: one deadline covers every attempt, for both providers
+ok 9 - one deadline covers every attempt, for both providers
+  ---
+  duration_ms: 131.4681
+  type: 'test'
+  ...
+# Subtest: an empty truncated answer is retried once with a higher cap, and only once
+ok 10 - an empty truncated answer is retried once with a higher cap, and only once
+  ---
+  duration_ms: 1.6021
+  type: 'test'
+  ...
+# Subtest: a partial answer is returned as partial, without a second bill
+ok 11 - a partial answer is returned as partial, without a second bill
+  ---
+  duration_ms: 0.5192
+  type: 'test'
+  ...
+# Subtest: the browser never learns that our key is wrong
+ok 12 - the browser never learns that our key is wrong
+  ---
+  duration_ms: 0.3127
+  type: 'test'
+  ...
+# Subtest: contract · openai: text, finish and usage always look the same
+ok 13 - contract · openai: text, finish and usage always look the same
+  ---
+  duration_ms: 54.0742
+  type: 'test'
+  ...
+# Subtest: contract · openai: structured data is typed, or it is an error
+ok 14 - contract · openai: structured data is typed, or it is an error
+  ---
+  duration_ms: 49.4414
+  type: 'test'
+  ...
+# Subtest: contract · openai: failures use one vocabulary
+ok 15 - contract · openai: failures use one vocabulary
+  ---
+  duration_ms: 46.2817
+  type: 'test'
+  ...
+# Subtest: contract · claude: text, finish and usage always look the same
+ok 16 - contract · claude: text, finish and usage always look the same
+  ---
+  duration_ms: 42.6373
+  type: 'test'
+  ...
+# Subtest: contract · claude: structured data is typed, or it is an error
+ok 17 - contract · claude: structured data is typed, or it is an error
+  ---
+  duration_ms: 25.2885
+  type: 'test'
+  ...
+# Subtest: contract · claude: failures use one vocabulary
+ok 18 - contract · claude: failures use one vocabulary
+  ---
+  duration_ms: 17.2121
+  type: 'test'
+  ...
+# Subtest: contract · claude, then openai: text, finish and usage always look the same
+ok 19 - contract · claude, then openai: text, finish and usage always look the same
+  ---
+  duration_ms: 18.1868
+  type: 'test'
+  ...
+# Subtest: contract · claude, then openai: structured data is typed, or it is an error
+ok 20 - contract · claude, then openai: structured data is typed, or it is an error
+  ---
+  duration_ms: 27.3716
+  type: 'test'
+  ...
+# Subtest: contract · claude, then openai: failures use one vocabulary
+ok 21 - contract · claude, then openai: failures use one vocabulary
+  ---
+  duration_ms: 18.4217
+  type: 'test'
+  ...
+# Subtest: fallback: used when the first provider is busy or down, and the result says who answered
+ok 22 - fallback: used when the first provider is busy or down, and the result says who answered
+  ---
+  duration_ms: 19.7996
+  type: 'test'
+  ...
+# Subtest: fallback: never hides a wrong key, a bad request or a bad answer
+ok 23 - fallback: never hides a wrong key, a bad request or a bad answer
+  ---
+  duration_ms: 6.7426
+  type: 'test'
+  ...
+# Subtest: fallback: a refusal is an answer, not a failure
+ok 24 - fallback: a refusal is an answer, not a failure
+  ---
+  duration_ms: 1.1733
+  type: 'test'
+  ...
+# Subtest: fallback: no second call when the shared deadline is over
+ok 25 - fallback: no second call when the shared deadline is over
+  ---
+  duration_ms: 2.3022
+  type: 'test'
+  ...
+# Subtest: fallback: the first provider can never use up the whole deadline
+ok 26 - fallback: the first provider can never use up the whole deadline
+  ---
+  duration_ms: 0.3148
+  type: 'test'
+  ...
+# Subtest: config: claude needs a key, and the mock has to be asked for by name
+ok 27 - config: claude needs a key, and the mock has to be asked for by name
+  ---
+  duration_ms: 5.951
+  type: 'test'
+  ...
+# Subtest: config: a fallback needs its own key, a different provider, and is never a mock
+ok 28 - config: a fallback needs its own key, a different provider, and is never a mock
+  ---
+  duration_ms: 4.1656
+  type: 'test'
+  ...
+# Subtest: openai: a valid answer becomes typed data
+ok 29 - openai: a valid answer becomes typed data
+  ---
+  duration_ms: 72.3154
+  type: 'test'
+  ...
+# Subtest: openai: broken JSON, wrong values and extra-long text are all rejected
+ok 30 - openai: broken JSON, wrong values and extra-long text are all rejected
+  ---
+  duration_ms: 29.2019
+  type: 'test'
+  ...
+# Subtest: openai: a cut-off or refused answer is never parsed
+ok 31 - openai: a cut-off or refused answer is never parsed
+  ---
+  duration_ms: 19.2084
+  type: 'test'
+  ...
+# Subtest: claude: a valid answer becomes typed data
+ok 32 - claude: a valid answer becomes typed data
+  ---
+  duration_ms: 31.7442
+  type: 'test'
+  ...
+# Subtest: claude: broken JSON, wrong values and extra-long text are all rejected
+ok 33 - claude: broken JSON, wrong values and extra-long text are all rejected
+  ---
+  duration_ms: 25.7719
+  type: 'test'
+  ...
+# Subtest: claude: a cut-off or refused answer is never parsed
+ok 34 - claude: a cut-off or refused answer is never parsed
+  ---
+  duration_ms: 19.7037
+  type: 'test'
+  ...
+# Subtest: the error detail names the field and the rule, never the value
+ok 35 - the error detail names the field and the rule, never the value
+  ---
+  duration_ms: 7.1781
+  type: 'test'
+  ...
+# Subtest: one Zod schema, two vendor formats: only one of them is told the length limit as a rule
+ok 36 - one Zod schema, two vendor formats: only one of them is told the length limit as a rule
+  ---
+  duration_ms: 15.4475
+  type: 'test'
+  ...
+# Subtest: business rules win over the model
+ok 37 - business rules win over the model
+  ---
+  duration_ms: 1.6233
+  type: 'test'
+  ...
+# Subtest: cost adds input and output at their own prices
+ok 38 - cost adds input and output at their own prices
+  ---
+  duration_ms: 4.9673
+  type: 'test'
+  ...
+# Subtest: cached input is billed at the cached price
+ok 39 - cached input is billed at the cached price
+  ---
+  duration_ms: 0.926
+  type: 'test'
+  ...
+# Subtest: crossing the long-context threshold reprices the whole request
+ok 40 - crossing the long-context threshold reprices the whole request
+  ---
+  duration_ms: 0.8397
+  type: 'test'
+  ...
+# Subtest: an unknown model has no price, so it is an error and not zero
+ok 41 - an unknown model has no price, so it is an error and not zero
+  ---
+  duration_ms: 2.3881
+  type: 'test'
+  ...
+# Subtest: history that fits is left alone
+ok 42 - history that fits is left alone
+  ---
+  duration_ms: 2.586
+  type: 'test'
+  ...
+# Subtest: the oldest messages are dropped first and the result fits
+ok 43 - the oldest messages are dropped first and the result fits
+  ---
+  duration_ms: 4.7255
+  type: 'test'
+  ...
+# Subtest: a latest message that is too big fails clearly instead of being cut
+ok 44 - a latest message that is too big fails clearly instead of being cut
+  ---
+  duration_ms: 3.4326
+  type: 'test'
+  ...
+# Subtest: a missing key fails fast at startup and names the variable
+ok 45 - a missing key fails fast at startup and names the variable
+  ---
+  duration_ms: 24.3011
+  type: 'test'
+  ...
+# Subtest: every config problem is reported at once, without echoing values
+ok 46 - every config problem is reported at once, without echoing values
+  ---
+  duration_ms: 5.238
+  type: 'test'
+  ...
+# Subtest: a Secret never prints its value: string, JSON or console
+ok 47 - a Secret never prints its value: string, JSON or console
+  ---
+  duration_ms: 1.5187
+  type: 'test'
+  ...
+# Subtest: describeConfig reports presence, never values
+ok 48 - describeConfig reports presence, never values
+  ---
+  duration_ms: 5.7146
+  type: 'test'
+  ...
+# [chat] provider=claude-mock first_delta_ms=1 deltas=6 total_ms=3 aborted=false
+# [http] id=f46a99f2 POST /api/chat status=200 ms=77
+# Subtest: POST /api/chat streams normalized SSE events
+ok 49 - POST /api/chat streams normalized SSE events
+  ---
+  duration_ms: 358.9353
+  type: 'test'
+  ...
+# [http] id=7005800b POST /api/triage status=400 ms=10
+# Subtest: POST /api/triage rejects a malformed body with 400
+ok 50 - POST /api/triage rejects a malformed body with 400
+  ---
+  duration_ms: 39.4987
+  type: 'test'
+  ...
+# Subtest: GET /api/health reports configuration without leaking the key, and tags the request
+ok 51 - GET /api/health reports configuration without leaking the key, and tags the request
+  ---
+  duration_ms: 83.8586
+  type: 'test'
+  ...
+# Subtest: published prompt support-answer@1.txt has not changed
+ok 52 - published prompt support-answer@1.txt has not changed
+  ---
+  duration_ms: 11.9161
+  type: 'test'
+  ...
+# Subtest: published prompt support-answer@2.txt has not changed
+ok 53 - published prompt support-answer@2.txt has not changed
+  ---
+  duration_ms: 1.9625
+  type: 'test'
+  ...
+# Subtest: published prompt support-answer@3.txt has not changed
+ok 54 - published prompt support-answer@3.txt has not changed
+  ---
+  duration_ms: 1.2142
+  type: 'test'
+  ...
+# Subtest: published prompt ticket-triage@1.txt has not changed
+ok 55 - published prompt ticket-triage@1.txt has not changed
+  ---
+  duration_ms: 1.2346
+  type: 'test'
+  ...
+# Subtest: every snapshot still has its version: old versions are kept for rollback
+ok 56 - every snapshot still has its version: old versions are kept for rollback
+  ---
+  duration_ms: 11.5845
+  type: 'test'
+  ...
+# Subtest: customer text cannot close its own section
+ok 57 - customer text cannot close its own section
+  ---
+  duration_ms: 20.6417
+  type: 'test'
+  ...
+# Subtest: stable context comes first and the question comes last
+ok 58 - stable context comes first and the question comes last
+  ---
+  duration_ms: 1.7496
+  type: 'test'
+  ...
+# Subtest: an unknown version fails at startup, not on the first customer
+ok 59 - an unknown version fails at startup, not on the first customer
+  ---
+  duration_ms: 20.5076
+  type: 'test'
+  ...
+# Subtest: configuration picks the version, and the result says which one was used
+ok 60 - configuration picks the version, and the result says which one was used
+  ---
+  duration_ms: 4.4098
+  type: 'test'
+  ...
+# Subtest: a valid structured result passes runtime validation
+ok 61 - a valid structured result passes runtime validation
+  ---
+  duration_ms: 10.4924
+  type: 'test'
+  ...
+# Subtest: model output that breaks the schema is rejected, not trusted
+ok 62 - model output that breaks the schema is rejected, not trusted
+  ---
+  duration_ms: 3.7355
+  type: 'test'
+  ...
+# Subtest: empty and oversized tickets never reach the provider
+ok 63 - empty and oversized tickets never reach the provider
+  ---
+  duration_ms: 1.3046
+  type: 'test'
+  ...
+# Subtest: provider selection is backend config; the mock is asked for by name
+ok 64 - provider selection is backend config; the mock is asked for by name
+  ---
+  duration_ms: 19.3998
+  type: 'test'
+  ...
+1..64
+# tests 64
+# suites 0
+# pass 64
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7201.6866

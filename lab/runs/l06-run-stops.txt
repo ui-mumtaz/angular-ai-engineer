@@ -1,0 +1,14 @@
+$ npm run l06 -- stops
+claude  end_turn                                   -> complete
+claude  stop_sequence                              -> complete
+claude  max_tokens                                 -> length
+claude  model_context_window_exceeded              -> length
+claude  refusal                                    -> blocked
+claude  pause_turn                                 -> unknown
+claude  tool_use                                   -> unknown
+claude  schema_enforcement_failed                  -> unknown
+openai  completed                                  -> complete
+openai  incomplete/max_output_tokens               -> length
+openai  incomplete/content_filter                  -> blocked
+openai  incomplete/reasoning_deadline_exceeded     -> unknown
+openai  cancelled                                  -> unknown

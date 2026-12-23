@@ -33,6 +33,6 @@ test('a Secret never prints its value: string, JSON or console', () => {
 test('describeConfig reports presence, never values', () => {
   const d = describeConfig(loadConfig({ OPENAI_API_KEY: FAKE }));
   assert.equal(d.openai.key, 'set');
-  assert.match(d.anthropic.key, /mock/);
+  assert.deepEqual([d.anthropic.key, d.fallback], ['missing', 'none']);
   assert.ok(!JSON.stringify(d).includes(FAKE));
 });
