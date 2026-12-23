@@ -442,7 +442,7 @@ log(bi, d, "tests", "Real run · lab/runs/l06-run1-tests.txt (summarised)", [
     ["We have 16", "against OpenAI", "against Claude", "and against the pair", "That last one", "Even two providers", "and 64 in total"], title=GB)
 
 bi, d = S("honest-limits")
-trap2(bi, d, "honest-limits", "What we did not prove", AM, [("Live Claude", "real SDK, fake network"), ("A real outage", "a fake 529"), ("Which model is better", "not compared")], ["The live Claude", "The outage was", "And I didn't compare"])
+trap2(bi, d, "honest-limits", "What we did not prove", AM, [("Live Claude", "real SDK, fake network"), ("A real outage", "a fake 529"), ("Which model is better", "not compared")], ["Claude itself still", "The outage was", "And I didn't compare"])
 
 bi, d = S("mistakes")
 trap2(bi, d, "mistakes", "Common mistakes", AM, [("A mock that turns itself on", "A mock only by name"), ("New stop reason = finished", "New stop reason = unknown"), ("Fallback for every error", "Only busy, slow or down"), ("A backup without time", "A budget for the first provider")],

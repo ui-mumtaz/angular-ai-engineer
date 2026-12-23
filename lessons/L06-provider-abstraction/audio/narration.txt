@@ -98,7 +98,7 @@ What changes in Angular? One line. The chat now knows the word unknown, and show
 
 We have sixteen new tests, and sixty-four in total, and all of them pass. Nine of them are the same three promises, and each one runs three times: against Open A I, against Clawed, and against the pair with the fallback. That last one is my favorite. Even two providers together have to behave exactly like one.
 
-What did we not prove? The live Clawed A P I still hasn't been called, because there's no key in this lab. Its adapter runs with Anthropic's real S D K, and with a fake network. The outage was fake as well. And I didn't compare the quality of the two models. Before you use this for customers, you have to do that part yourself.
+What did we not prove? Clawed itself still hasn't been called, because there's no key in this lab. Its adapter runs with Anthropic's real S D K, and with a fake network. The outage was fake as well. And I didn't compare the quality of the two models. Before you use this for customers, you have to do that part yourself.
 
 These are the mistakes I'd look for in a review. A mock that turns itself on. A new stop reason that counts as finished. A fallback for every error, even for a wrong key. And a backup that never gets any time, because the first provider used it all.
 

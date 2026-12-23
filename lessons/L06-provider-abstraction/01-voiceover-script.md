@@ -206,7 +206,7 @@ We have 16 new tests, and 64 in total, and all of them pass. Nine of them are th
 
 **[SCREEN: honest-limits]**
 
-What did we not prove? The live Claude API still hasn't been called, because there's no key in this lab. Its adapter runs with Anthropic's real SDK, and with a fake network. The outage was fake as well. And I didn't compare the quality of the two models. Before you use this for customers, you have to do that part yourself.
+What did we not prove? Claude itself still hasn't been called, because there's no key in this lab. Its adapter runs with Anthropic's real SDK, and with a fake network. The outage was fake as well. And I didn't compare the quality of the two models. Before you use this for customers, you have to do that part yourself.
 
 **[SCREEN: mistakes]**
 
