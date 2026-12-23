@@ -14,7 +14,7 @@ You could search the text for the word refund. And then a customer writes: I don
 
 So the first idea is simple. We ask for Jason. At the end of the prompt, we add one line: reply in Jason with these fields. Category, priority, summary, sentiment, and so on. Many tutorials stop right here, so let's see how far it takes us.
 
-Here's a real answer to a bug report. It looks perfect. It parses without an error. And our app rejects it. Look at the category. The model wrote Bug, with a capital B. Our app only knows bug, in small letters. For a person, that's the same word. For a switch statement, a filter, or a database, it isn't.
+Here's a real answer to a bug report. It looks perfect. Our code can read it without an error. And our app rejects it. Look at the category. The model wrote Bug, with a capital B. Our app only knows bug, in small letters. For a person, that's the same word. For a switch statement, a filter, or a database, it isn't.
 
 Then I measured it. Six tickets, five runs each, so thirty calls. All thirty answers were valid Jason. And only one of the thirty had values that our app accepts. One. So please remember this sentence: valid Jason is not the same as valid data.
 
@@ -40,13 +40,13 @@ And the result, with the schema? Thirty out of thirty, and all the values were r
 
 Does it cost more? The schema counts as input. That's about two hundred and forty-seven input tokens for each ticket, against two hundred and thirteen for the careful prompt. The output was a little shorter, though. So thirty tickets cost almost the same: about a fifth of a cent. Both providers also say that the first call with a new schema can be slower.
 
-Now, something I didn't expect. I printed what each S D K really sends for the same summary field. Open A I gets the maximum length as a rule in the schema. The Clawed S D K removes that rule, and puts it into the description, as a hint. And Anthropic's documentation says the same: string lengths aren't enforced, so check them in your own code.
+Now, something I didn't expect. I printed what each S D K really sends for the same summary field. Open A I gets the maximum length as a rule in the schema. The Clawed S D K removes that rule, and puts it into the description, as a hint. The official documentation says the same: string lengths aren't enforced, so check them in your own code.
 
 So the same line in your code can be a guarantee with one provider, and a wish with the other. That's one more reason to check every answer yourself. The schema you send helps the model to get it right. The check you run protects your application. You want both of them, and they come from the same definition.
 
-This is the whole check, and every provider goes through it. It takes the text, and it gives back typed data, or it throws. Nothing gets past this function unchecked. If you find Jason dot parse on a model's answer anywhere else in your project, that's a bug waiting to happen.
+This is the whole check, and every provider goes through it. It takes the text. If everything is fine, it returns typed data. If not, it raises an error. Nothing gets past this function unchecked. If you find Jason dot parse on a model's answer anywhere else in your project, that's a bug waiting to happen.
 
-The order matters. Step one: did the model finish? If the answer was cut off or refused, we don't even try to read it. Step two: is it Jason? Step three: does it match our schema? Only then does the rest of the app get to see it. Three short questions, always in the same order. If you swap them, you'll chase strange parse errors, when the real reason was a limit that was too low.
+The order matters. Step one: did the model finish? If the answer was cut off or refused, we don't even try to read it. Step two: is it Jason? Step three: does it match our schema? Only then does the rest of the app get to see it. Three short questions, always in the same order. If you change that order, you'll get a strange Jason error, when the real reason was a limit that was too low.
 
 Let's force the first one. I set the output limit to forty tokens, which is far too small. A strict schema can't save you here, because a guarantee only counts when the model is allowed to finish. The result is an error with the kind bad output, and the detail: finish equals length. No half-finished object, and no strange crash three files later.
 
@@ -64,7 +64,7 @@ I expected it to invent an order number. It didn't, and that's good news. But lo
 
 So I changed the schema, and nothing else. The category got a fourth value: other. The order number and the amount may now be null. Same model, same ticket, same prompt. Ten runs, and ten honest answers: other, null, null. The model knew. It just had no way to tell us.
 
-That gives us a simple rule. Every list of values needs a way out, like other or unknown. And every fact that might be missing from the text must be allowed to be null. When you design a schema, ask this about each field: what should the model write when the answer isn't there? If you don't have a good answer to that question, the model won't have one either.
+That gives us a simple rule. Every list of values needs a way out, like other or unknown. And every fact that might be missing from the text must be allowed to be null. When you design a schema, ask one question about each field. What should the model write when the answer isn't there? If you don't have a good answer to that question, the model won't have one either.
 
 That was the first half: the shape. Now the second half: the meaning. Look at this object. Refund requested: true. Needs human approval: false. Every type is correct, and the schema is happy. But at our company, no refund goes out without a person. No Jason Schema in the world knows that.
 
@@ -88,17 +88,17 @@ And what if the check fails in real life? Don't show half a result, and don't gu
 
 One thing I'd avoid is a silent default. Zodd can replace a bad value with a good one, and it's tempting: if the priority is broken, just use low. Your errors disappear, and so does the angry customer with the urgent problem. If you want a default, count how often it's used, and put that number on a dashboard.
 
-What does Angular get? A plain, typed object from our own backend. The template shows the category, the priority, and the order number, or the words not given when it's null. The component never parses model text, and it has no idea what a schema is. All the hard work happened before the data reached the browser. If we change the provider tomorrow, not a single line of this component has to change.
+What does Angular get? A plain, typed object from our own backend. The template shows the category, the priority, and the order number, or the words not given when it's null. The component never reads the raw model text, and it has no idea what a schema is. All the hard work happened before the data reached the browser. If we change the provider tomorrow, not a single line of this component has to change.
 
 There are ten new tests, and forty-eight in total, and they all pass. Broken Jason, a wrong value, a summary that's too long, a cut-off answer, and a refusal. Each of them runs against both adapters, with the real S D K's and a fake network. You can't order a refusal from a live model, but you can always fake one. And because the fake never changes, a failing test points at your code, and not at the network.
 
-What did we not prove? Six tickets on one model is a small test. I haven't called the live Clawed A P I, because there's no key in this lab yet, so its adapter is only tested with a fake network. And I never saw a real refusal. The code is ready for one, but that's not the same as having seen it.
+What did we not prove? Six tickets on one model is a small test. I haven't called Clawed itself, because there's no key in this lab yet, so its adapter is only tested with a fake network. And I never saw a real refusal. The code is ready for one, but that's not the same as having seen it.
 
-You'll also read about something called Jason mode. It's the older option. It promises valid Jason, but not your fields and not your values. And my first test showed what valid Jason alone is worth: one usable answer out of thirty. Open A I recommends structured outputs instead, whenever the model supports them.
+You'll also read about something called Jason mode. It's the older option. It promises valid Jason, but not your fields and not your values. And my first test showed what valid Jason alone is worth: one usable answer out of thirty. The Open A I documentation says to use structured outputs instead, whenever the model supports them.
 
 And when shouldn't you use a schema? When a person is going to read the answer. A chat reply should stay text: it reads better, and it's easier to stream. Use a schema when code makes the next decision. If nobody's code reads a field, then that field shouldn't be there.
 
-These are the mistakes I'd look for in a review. Trusting an answer because it parses. Making every field required, with no way to say I don't know. Writing as, where a check belongs. And leaving a business rule in the prompt, where the model can ignore it.
+These are the mistakes I'd look for in a review. Trusting an answer because it is valid Jason. Making every field required, with no way to say I don't know. Writing as, where a check belongs. And leaving a business rule in the prompt, where the model can ignore it.
 
 Interview questions. Question one: if structured outputs guarantee the schema, why validate again? Because the guarantee covers finished answers only, not answers that were cut off or refused. Providers enforce different parts of the schema. And your check keeps working on the day you change the provider.
 
@@ -108,7 +108,7 @@ Your challenge. Add a field called product area: a list of allowed values, with 
 
 The checkpoint is in the course repository, with every run you saw today. Start with the schema command, which shows what each provider receives, and doesn't make a call. Then run missing with your own key, and watch what the model does when it has no way out.
 
-Let's recap. Valid Jason is not valid data. One Zodd schema gives you the type, the request format, and the check. Give the model a way to say I don't know. Read every answer in one place: finished, Jason, schema. And keep the rules about money in your own code.
+Let's recap. Valid Jason is not valid data. A single Zodd schema gives you the type, the request format, and the check. Give the model a way to say I don't know. Read every answer in one place: finished, Jason, schema. And keep the rules about money in your own code.
 
 Next, lesson six: one interface, two providers. We'll take the contract we've been building, look at where Open A I and Clawed really differ, and make sure that switching between them is a decision, and not a rewrite.
 

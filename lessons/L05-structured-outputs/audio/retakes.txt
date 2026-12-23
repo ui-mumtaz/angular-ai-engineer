@@ -1,0 +1,19 @@
+Our code can read it without an error.
+
+The official documentation says the same: string lengths aren't enforced, so check them in your own code.
+
+It takes the text. If everything is fine, it returns typed data. If not, it raises an error. Nothing gets past this function unchecked.
+
+If you swap them, you'll chase a strange Jason error, when the real reason was a limit that was too low.
+
+When you design a schema, ask one question about each field.
+
+The component never reads the raw model text, and it has no idea what a schema is.
+
+I haven't called the live Clawed service, because there's no key in this lab yet, so its adapter is only tested with a fake network.
+
+The Open A I documentation says to use structured outputs instead, whenever the model supports them.
+
+Trusting an answer because it is valid Jason.
+
+A single Zodd schema gives you the type, the request format, and the check.

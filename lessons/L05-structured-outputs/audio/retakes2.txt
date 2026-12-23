@@ -1,0 +1,3 @@
+If you change that order, you'll get a strange Jason error, when the real reason was a limit that was too low.
+
+I haven't called Clawed itself, because there's no key in this lab yet, so its adapter is only tested with a fake network.

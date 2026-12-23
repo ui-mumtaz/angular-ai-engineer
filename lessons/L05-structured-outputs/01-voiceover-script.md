@@ -38,7 +38,7 @@ So the first idea is simple. We ask for JSON. At the end of the prompt, we add o
 
 **[SCREEN: run-raw]**
 
-Here's a real answer to a bug report. It looks perfect. It parses without an error. And our app rejects it. Look at the category. The model wrote Bug, with a capital B. Our app only knows bug, in small letters. For a person, that's the same word. For a switch statement, a filter, or a database, it isn't.
+Here's a real answer to a bug report. It looks perfect. Our code can read it without an error. And our app rejects it. Look at the category. The model wrote Bug, with a capital B. Our app only knows bug, in small letters. For a person, that's the same word. For a switch statement, a filter, or a database, it isn't.
 
 **[SCREEN: run-a]**
 
@@ -90,7 +90,7 @@ Does it cost more? The schema counts as input. That's about 247 input tokens for
 
 **[SCREEN: two-vendors]**
 
-Now, something I didn't expect. I printed what each SDK really sends for the same summary field. OpenAI gets the maximum length as a rule in the schema. The Claude SDK removes that rule, and puts it into the description, as a hint. And Anthropic's documentation says the same: string lengths aren't enforced, so check them in your own code.
+Now, something I didn't expect. I printed what each SDK really sends for the same summary field. OpenAI gets the maximum length as a rule in the schema. The Claude SDK removes that rule, and puts it into the description, as a hint. The official documentation says the same: string lengths aren't enforced, so check them in your own code.
 
 **[SCREEN: so-validate]**
 
@@ -98,11 +98,11 @@ So the same line in your code can be a guarantee with one provider, and a wish w
 
 **[SCREEN: one-place]**
 
-This is the whole check, and every provider goes through it. It takes the text, and it gives back typed data, or it throws. Nothing gets past this function unchecked. If you find JSON.parse on a model's answer anywhere else in your project, that's a bug waiting to happen.
+This is the whole check, and every provider goes through it. It takes the text. If everything is fine, it returns typed data. If not, it raises an error. Nothing gets past this function unchecked. If you find JSON.parse on a model's answer anywhere else in your project, that's a bug waiting to happen.
 
 **[SCREEN: three-steps]**
 
-The order matters. Step one: did the model finish? If the answer was cut off or refused, we don't even try to read it. Step two: is it JSON? Step three: does it match our schema? Only then does the rest of the app get to see it. Three short questions, always in the same order. If you swap them, you'll chase strange parse errors, when the real reason was a limit that was too low.
+The order matters. Step one: did the model finish? If the answer was cut off or refused, we don't even try to read it. Step two: is it JSON? Step three: does it match our schema? Only then does the rest of the app get to see it. Three short questions, always in the same order. If you change that order, you'll get a strange JSON error, when the real reason was a limit that was too low.
 
 **[SCREEN: run-cutoff]**
 
@@ -138,7 +138,7 @@ So I changed the schema, and nothing else. The category got a fourth value: othe
 
 **[SCREEN: escape-hatch]**
 
-That gives us a simple rule. Every list of values needs a way out, like other or unknown. And every fact that might be missing from the text must be allowed to be null. When you design a schema, ask this about each field: what should the model write when the answer isn't there? If you don't have a good answer to that question, the model won't have one either.
+That gives us a simple rule. Every list of values needs a way out, like other or unknown. And every fact that might be missing from the text must be allowed to be null. When you design a schema, ask one question about each field. What should the model write when the answer isn't there? If you don't have a good answer to that question, the model won't have one either.
 
 **[SCREEN: meaning]**
 
@@ -186,7 +186,7 @@ One thing I'd avoid is a silent default. Zod can replace a bad value with a good
 
 **[SCREEN: angular]**
 
-What does Angular get? A plain, typed object from our own backend. The template shows the category, the priority, and the order number, or the words not given when it's null. The component never parses model text, and it has no idea what a schema is. All the hard work happened before the data reached the browser. If we change the provider tomorrow, not a single line of this component has to change.
+What does Angular get? A plain, typed object from our own backend. The template shows the category, the priority, and the order number, or the words not given when it's null. The component never reads the raw model text, and it has no idea what a schema is. All the hard work happened before the data reached the browser. If we change the provider tomorrow, not a single line of this component has to change.
 
 **[SCREEN: tests]**
 
@@ -194,11 +194,11 @@ There are 10 new tests, and 48 in total, and they all pass. Broken JSON, a wrong
 
 **[SCREEN: honest-limits]**
 
-What did we not prove? 6 tickets on one model is a small test. I haven't called the live Claude API, because there's no key in this lab yet, so its adapter is only tested with a fake network. And I never saw a real refusal. The code is ready for one, but that's not the same as having seen it.
+What did we not prove? 6 tickets on one model is a small test. I haven't called Claude itself, because there's no key in this lab yet, so its adapter is only tested with a fake network. And I never saw a real refusal. The code is ready for one, but that's not the same as having seen it.
 
 **[SCREEN: json-mode]**
 
-You'll also read about something called JSON mode. It's the older option. It promises valid JSON, but not your fields and not your values. And my first test showed what valid JSON alone is worth: one usable answer out of 30. OpenAI recommends structured outputs instead, whenever the model supports them.
+You'll also read about something called JSON mode. It's the older option. It promises valid JSON, but not your fields and not your values. And my first test showed what valid JSON alone is worth: one usable answer out of 30. The OpenAI documentation says to use structured outputs instead, whenever the model supports them.
 
 **[SCREEN: when-not]**
 
@@ -206,7 +206,7 @@ And when shouldn't you use a schema? When a person is going to read the answer. 
 
 **[SCREEN: mistakes]**
 
-These are the mistakes I'd look for in a review. Trusting an answer because it parses. Making every field required, with no way to say I don't know. Writing as, where a check belongs. And leaving a business rule in the prompt, where the model can ignore it.
+These are the mistakes I'd look for in a review. Trusting an answer because it is valid JSON. Making every field required, with no way to say I don't know. Writing as, where a check belongs. And leaving a business rule in the prompt, where the model can ignore it.
 
 **[SCREEN: interview-1]**
 
@@ -226,7 +226,7 @@ The checkpoint is in the course repository, with every run you saw today. Start 
 
 **[SCREEN: recap]**
 
-Let's recap. Valid JSON is not valid data. One Zod schema gives you the type, the request format, and the check. Give the model a way to say I don't know. Read every answer in one place: finished, JSON, schema. And keep the rules about money in your own code.
+Let's recap. Valid JSON is not valid data. A single Zod schema gives you the type, the request format, and the check. Give the model a way to say I don't know. Read every answer in one place: finished, JSON, schema. And keep the rules about money in your own code.
 
 **[SCREEN: next]**
 

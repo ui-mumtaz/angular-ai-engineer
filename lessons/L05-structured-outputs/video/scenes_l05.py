@@ -312,12 +312,12 @@ big("so-validate", "Same line of code", "A guarantee with one. A wish with the o
 bi, d = S("one-place")
 code(bi, d, "one-place", "lab/server/src/ai/structured.ts · real code, trimmed", "structured.ts", [
     "export function readStructured(schema, { text, finish, ...meta }) {", "  if (finish !== 'complete') throw reject(`finish=${finish}`);", "  let raw: unknown;", "  try { raw = JSON.parse(text); } catch { throw reject('not_json'); }", "  const checked = schema.safeParse(raw);", "  if (!checked.success) throw reject(/* field:rule */);", "  return { data: checked.data, ...meta };", "}"],
-    "This is the whole", marks=[(0, "It takes the text", HC), (6, "it gives back typed", HG), (3, "If you find JSON.parse", HR)], fs=35)
+    "This is the whole", marks=[(0, "It takes the text", HC), (6, "it returns typed data", HG), (3, "If you find JSON.parse", HR)], fs=35)
 
 bi, d = S("three-steps")
 body = (kick("Always in this order", G) + '<div style="margin-top:44px">' + flow("ts", [("Finished?", "cut off or refused → stop", R), ("JSON?", "can it be parsed?", AM), ("Schema?", "fields, values, limits", C), ("Your app", "typed data", G)], 0, 375, 56) + '</div>'
         f'<div id="ts-n" style="margin-top:44px">{note("ts-nn", "wrong order = strange parse errors that hide a low limit", AM, fs=34)}</div>')
-plain(bi, d, "three-steps", body, flow_on("ts", bi, ["Step one", "Step two", "Step three", "Only then does"], 2, 4) + rv("#ts-n", A(bi, "If you swap them", 16)))
+plain(bi, d, "three-steps", body, flow_on("ts", bi, ["Step one", "Step two", "Step three", "Only then does"], 2, 4) + rv("#ts-n", A(bi, "If you change that", 16)))
 
 bi, d = S("run-cutoff")
 log(bi, d, "run-cutoff", "Real run · lab/runs/l05-run-cutoff.txt · output limit 40 tokens", [
@@ -428,7 +428,7 @@ trap2(bi, d, "honest-limits", "What we did not prove", AM, [("Quality in general
 bi, d = S("json-mode")
 body = kick("Three ways to get JSON", C) + table("jm", ("", "valid JSON", "your schema"), [
     ("ask in the prompt", "not guaranteed", "not guaranteed"), ("JSON mode", "guaranteed*", "no"), ("structured outputs", "guaranteed*", "guaranteed*")], (460, 560, 560), cols=(C, G), fs=36) + f'<div id="jm-n" style="margin-top:28px">{note("jm-nn", "* when the answer is finished and not refused", AM, fs=32)}</div>'
-plain(bi, d, "json-mode", body, rv("#jm-h", 0.4) + seq(bi, [("#jm-1", "something called JSON mode"), ("#jm-0", "And my first test"), ("#jm-2", "OpenAI recommends structured"), ("#jm-n", "whenever the model supports")], 1, 4))
+plain(bi, d, "json-mode", body, rv("#jm-h", 0.4) + seq(bi, [("#jm-1", "something called JSON mode"), ("#jm-0", "And my first test"), ("#jm-2", "The OpenAI documentation says"), ("#jm-n", "whenever the model supports")], 1, 4))
 
 bi, d = S("when-not")
 trap2(bi, d, "when-not", "When to use a schema", V, [("A person reads the answer → plain text", "Code makes the next decision → schema"), ("A field that nobody's code reads", "Only the fields you use")], ["When a person is", "If nobody's code"])
@@ -457,7 +457,7 @@ log(bi, d, "checkpoint", "Git checkpoint · github.com/ui-mumtaz/angular-ai-engi
 bi, d = S("recap")
 slide(bi, d, "recap", "Recap", [("1", "Valid JSON is not valid data", "", R), ("2", "One Zod schema", "type, request format, check", C), ("3", "A way to say “I don't know”", "", AM),
       ("4", "One place reads every answer", "finished → JSON → schema", G), ("5", "Rules about money stay in your code", "", V)],
-      ["Valid JSON is not", "One Zod schema gives", "Give the model a way", "Read every answer", "And keep the rules"], colour=V)
+      ["Valid JSON is not", "A single Zod schema", "Give the model a way", "Read every answer", "And keep the rules"], colour=V)
 
 bi, d = S("next")
 body = (f'<div style="text-align:center;align-self:center"><div class="kicker" id="nx-k" style="color:{V}">Next · Lesson 6</div><div id="nx-h" class="h1" style="font-size:96px;margin-top:20px;line-height:1.1">One interface,<br>two providers</div>'

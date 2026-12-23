@@ -1,6 +1,6 @@
 # Packaging — Lesson 5: Structured outputs, JSON Schema and runtime validation
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE05-Structured-Outputs.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE05-Structured-Outputs.mp4` (18:16)
 **Thumbnail:** `lessons/L05-structured-outputs/thumbnail/AAE5_thumb.png` (1280×720, from `t_l05.html`)
 **Thumbnail text:** "VALID JSON. ALL WRONG" (real run: 10 of 10 answers passed the schema, all 10 had wrong values)
 
@@ -35,7 +35,25 @@ Real gpt-6-luna runs from 23 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint ee9ccb4). Start with: npm run l05 -- schema
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 10 valid answers, all of them wrong
+0:32 Lesson 5: structured outputs
+1:04 Why text isn't enough
+1:42 “Reply in JSON”: 1 usable answer in 30
+2:37 Careful prompt or schema?
+3:39 JSON Schema and Zod: one definition, three uses
+5:04 Strict mode: required, nullable, sending it
+6:02 What the schema costs
+6:24 Same schema, two different guarantees
+7:06 One function that checks every answer
+7:51 Cut-off answers, refusals and safe logs
+9:09 Why the model wrote $0
+10:40 Business rules belong in code
+12:38 The full request, end to end
+13:30 When the check fails
+14:10 The Angular side, tests and limits
+15:21 JSON mode, when not to use it, mistakes
+16:17 Interview questions and your challenge
+17:32 Recap and next: one interface, two providers
 
 #StructuredOutputs #TypeScript #OpenAI #Angular #AIEngineering
 
