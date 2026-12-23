@@ -437,8 +437,8 @@ plain(bi, d, "endings-table", body, rv("#et-h", 0.4) + seq(bi, [("#et-0", "we sa
 # ── when and when not ─────────────────────────────────────────────────────────
 bi, d = S("fallback-stream")
 code(bi, d, "fallback-stream", "lab/server/src/ai/fallback.provider.ts · real code, trimmed", "fallback.provider.ts", [
-    "let started = false;", "try {", "  for await (const e of first.streamText(req)) { started = true; yield e; }", "} catch (err) {", "  if (started || !canTryAnother(err)) throw err;", "  yield* second.streamText(req);", "}"],
-    "In lesson 6, I", marks=[(5, "Before the first word", HG), (4, "After the first word", HR)], fs=39)
+    "let started = false;", "try {", "  for await (const e of first.streamText(req)) {", "    started = true;", "    yield e;", "  }", "} catch (err) {", "  if (started || !canTryAnother(err)) throw err;", "  yield* second.streamText(req);", "}"],
+    "In lesson 6, I", marks=[(8, "Before the first word", HG), (7, "After the first word", HR)], fs=36)
 
 bi, d = S("fallback-test")
 log(bi, d, "fallback-test", "What the test checks · stream.test.ts · real SDKs, fake network", [
