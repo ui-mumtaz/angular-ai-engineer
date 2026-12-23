@@ -1,0 +1,11 @@
+It has three methods. The first one is generate text. Then generate structured, and stream text.
+
+In five out of fourteen cases, an answer that wasn't finished was treated as finished.
+
+If the answer was cut off, we call it length.
+
+We use the Responses A P I, and that isn't possible there at all.
+
+There are sixteen new tests, and sixty-four in total, and all of them pass.
+
+You'll find the checkpoint in the course repository, with every run from today.

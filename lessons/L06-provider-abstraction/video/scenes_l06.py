@@ -289,7 +289,7 @@ plain(bi, d, "stop-question", body, seq(bi, [("#sq-0", "Did it finish"), ("#sq-1
 bi, d = S("before-stops")
 log(bi, d, "before-stops", "Real run · lab/runs/l06-run-before-stops.txt (6 of 14 rows) · old code", [
     ("ok", "claude  end_turn        -> complete"), ("err", "claude  pause_turn      -> complete"), ("err", "claude  tool_use        -> complete"), ("err", "openai  cancelled       -> complete"), ("err", "claude  a_new_reason    -> complete"), ("err", "openai  a_new_status    -> complete")],
-    ["I tested every reason", "Claude pauses its", "Claude wants to", "OpenAI cancels the", "A reason that doesn't", None], title=GB, stamp_text="5 OF 14 WRONG", stamp_phrase="In five of", scol=R)
+    ["I tested every reason", "Claude pauses its", "Claude wants to", "OpenAI cancels the", "A reason that doesn't", None], title=GB, stamp_text="5 OF 14 WRONG", stamp_phrase="In 5 out of", scol=R)
 
 bi, d = S("why-default")
 code(bi, d, "why-default", "The old idea, simplified", "optimistic default", [
@@ -314,7 +314,7 @@ code(bi, d, "newer-api", "lab/server/src/ai/claude.provider.ts · real code, tri
 bi, d = S("after-stops")
 log(bi, d, "after-stops", "Real run · lab/runs/l06-run-stops.txt (7 of 13 rows)", [
     cmd("npm run l06 -- stops"), ("ok", "claude  end_turn                      -> complete"), ("gold", "claude  max_tokens                    -> length"), ("gold", "claude  refusal                       -> blocked"), ("sel", "claude  pause_turn                    -> unknown"), ("sel", "claude  schema_enforcement_failed     -> unknown"), ("sel", "openai  cancelled                     -> unknown")],
-    ["And here's the same", "Finished means", "Cut off means", "Refused means", "And the strange ones", None, "or a cancelled response"], title=GB, stamp_text="NOTHING UNKNOWN IS “COMPLETE”", stamp_phrase="are now unknown", scol=G)
+    ["And here's the same", "Finished means", "If the answer was cut", "Refused means", "And the strange ones", None, "or a cancelled response"], title=GB, stamp_text="NOTHING UNKNOWN IS “COMPLETE”", stamp_phrase="are now unknown", scol=G)
 
 bi, d = S("errors")
 body = kick("Tested in contract.test.ts", R) + table("er", ("from the provider", "our word"), [
@@ -383,7 +383,7 @@ log(bi, d, "wrong-key", "Real run · lab/runs/l06-run-fallback.txt · 401 faked"
 bi, d = S("deadline-bug")
 body = (kick("My first version · calculated from the settings, if every try is slow", R) + '<div style="margin-top:44px">' + bars("db", [("our deadline", 45, G, "45 s"), ("first provider", 90, R, "3 × 30 s = 90 s"), ("time for the backup", 0, AM, "0 s")], 90, w=1000, lab=330) + '</div>'
         f'<div id="db-n" style="margin-top:44px">{note("db-nn", "tested, and never asked", R, fs=42)}</div>')
-plain(bi, d, "deadline-bug", body, bars_on("db", bi, ["Every call in our", "But the first provider", "So when it was slow"]) + rv("#db-n", A(bi, "nobody would ever", 18)))
+plain(bi, d, "deadline-bug", body, bars_on("db", bi, ["Every call in our", "The first provider was", "So when it was slow"]) + rv("#db-n", A(bi, "nobody would ever", 18)))
 
 bi, d = S("deadline-run")
 log(bi, d, "deadline-run", "Real run · lab/runs/l06-run-deadline.txt · fake network, real clock", [
@@ -439,7 +439,7 @@ code(bi, d, "angular", "lab/client/src/app/app.ts · real code, trimmed", "app.t
 bi, d = S("tests")
 log(bi, d, "tests", "Real run · lab/runs/l06-run1-tests.txt (summarised)", [
     cmd("npm test"), ("ok", "✔ contract · openai                 3 promises"), ("ok", "✔ contract · claude                 3 promises"), ("ok", "✔ contract · claude, then openai    3 promises"), ("ok", "✔ fallback: 5 tests · config: 2 tests"), ("out", "… 48 more, all ✔"), ("gold", "ℹ tests 64 · pass 64 · fail 0")],
-    ["We have 16", "against OpenAI", "against Claude", "and against the pair", "That last one", "Even two providers", "and 64 in total"], title=GB)
+    ["There are 16", "against OpenAI", "against Claude", "and against the pair", "That last one", "Even two providers", "and 64 in total"], title=GB)
 
 bi, d = S("honest-limits")
 trap2(bi, d, "honest-limits", "What we did not prove", AM, [("Live Claude", "real SDK, fake network"), ("A real outage", "a fake 529"), ("Which model is better", "not compared")], ["Claude itself still", "The outage was", "And I didn't compare"])
@@ -463,7 +463,7 @@ plain(bi, d, "challenge", body, rv("#ch-a", A(bi, "Change the fallback", 6)) + r
 bi, d = S("checkpoint")
 log(bi, d, "checkpoint", "Git checkpoint · github.com/ui-mumtaz/angular-ai-engineer", [
     cmd("git checkout " + SMALL), ("gold", "Lesson 6 lab: contract tests, unknown finish state, fallback"), ("ok", "npm run l06 -- requests    # no key, no model call"), ("ok", "npm run l06 -- stops       # no key, no model call"), ("sel", "npm run l06 -- fallback    # your OpenAI key, one real call")],
-    ["The checkpoint is", "with every run", "Start with the requests", "and then stops", "For the fallback run"], title="lab/server", w=1720)
+    ["You'll find the checkpoint", "with every run", "Start with the requests", "and then stops", "For the fallback run"], title="lab/server", w=1720)
 
 bi, d = S("recap")
 slide(bi, d, "recap", "Recap", [("1", "The contract uses your own words", "", C), ("2", "Same name, different meaning", "read what each field means", AM), ("3", "Unknown reason? Not finished", "", R),

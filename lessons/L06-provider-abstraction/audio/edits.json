@@ -1,0 +1,50 @@
+[
+ {
+  "start": 175.92,
+  "end": 180.16,
+  "from": "retakes.wav",
+  "slice": 0
+ },
+ {
+  "start": 355.92,
+  "end": 360.6,
+  "from": "retakes.wav",
+  "slice": 1
+ },
+ {
+  "start": 447.24,
+  "end": 448.16,
+  "from": "retakes.wav",
+  "slice": 2
+ },
+ {
+  "start": 647.9,
+  "end": 648.68,
+  "from": "retakes2.wav",
+  "slice": 0
+ },
+ {
+  "start": 737.0,
+  "end": 744.76,
+  "from": "retakes2.wav",
+  "slice": 1
+ },
+ {
+  "start": 914.44,
+  "end": 918.4,
+  "from": "retakes.wav",
+  "slice": 3
+ },
+ {
+  "start": 980.4,
+  "end": 984.62,
+  "from": "retakes.wav",
+  "slice": 4
+ },
+ {
+  "start": 1093.68,
+  "end": 1097.62,
+  "from": "retakes.wav",
+  "slice": 5
+ }
+]

@@ -379,7 +379,7 @@ body = (kick("Real run · lab/runs/l08-run-browser.txt · first answer", G) + '<
 plain(bi, d, "batching-run", body, bars_on("br", bi, ["The first answer came", "The conversation on the"]) + rv("#br-n", A(bi, "It waits a moment", 14)))
 
 bi, d = S("batching-limit")
-trap2(bi, d, "batching-limit", "When is that still true?", AM, [("formatted text with coloured code: each update costs more", "plain text, short answers: no buffer needed"), ("a buffer, just in case", "measure your own app")], ["That's true for this", "Measure it again"])
+trap2(bi, d, "batching-limit", "When is that still true?", AM, [("formatted text with colored code: each update costs more", "plain text, short answers: no buffer needed"), ("a buffer, just in case", "measure your own app")], ["That's true for this", "Measure it again"])
 
 bi, d = S("plain-text")
 code(bi, d, "plain-text", "lab/client/src/app/chat/chat.spec.ts · real code, trimmed", "chat.spec.ts", [
@@ -390,7 +390,7 @@ bi, d = S("markdown")
 trap2(bi, d, "markdown", "Bold words and lists?", AM, [("bypassSecurityTrustHtml(answer)", "a Markdown library, cleaned by Angular")], ["use a Markdown library"])
 
 bi, d = S("colour")
-body = kick("Colour is never the only sign · redrawn", AM) + screen("co", [("bot", "Open Settings"), ("note", "Stopped. This answer is not complete.")]) + '<div style="display:flex;gap:18px;margin-top:40px;justify-content:center">' + chip("co-a", "yellow", AM, 40) + chip("co-b", "+ words", G, 40) + '</div>'
+body = kick("Color is never the only sign · redrawn", AM) + screen("co", [("bot", "Open Settings"), ("note", "Stopped. This answer is not complete.")]) + '<div style="display:flex;gap:18px;margin-top:40px;justify-content:center">' + chip("co-a", "yellow", AM, 40) + chip("co-b", "+ words", G, 40) + '</div>'
 plain(bi, d, "colour", body, rv("#co-0", 0.4) + seq(bi, [("#co-1", "My notes are yellow"), ("#co-a", "but the color is"), ("#co-b", "The words say it")], 3, 2))
 
 # ── keyboard ──────────────────────────────────────────────────────────────────
@@ -485,7 +485,7 @@ log(bi, d, "tests-run", "Real run · lab/runs/l08-run1-tests.txt (names shortene
     ["Three are for the", "Three are for the", None, "Six are for the", "Six are for the", "for the real component", "with real key events", "And they need only"], title="ng test", w=1720)
 
 bi, d = S("test-not")
-trap2(bi, d, "test-not", "What do I test?", C, [("colours, the exact place of a button", "what's sent, what's stopped"), ("the words of the model", "what's announced, where the focus is")], ["I test the promises", "what's announced"])
+trap2(bi, d, "test-not", "What do I test?", C, [("colors, the exact place of a button", "what's sent, what's stopped"), ("the words of the model", "what's announced, where the focus is")], ["I test the promises", "what's announced"])
 
 bi, d = S("honest-limits")
 trap2(bi, d, "honest-limits", "What we did not prove", AM, [("How it sounds", "I counted changes in the page"), ("Every screen reader", "none tested yet: you should"), ("Every browser, long answers", "one browser, short answers")], ["I counted changes in", "I haven't tested this", "And I tested in"])
@@ -512,7 +512,7 @@ plain(bi, d, "challenge", body, rv("#ch-a", A(bi, "Add a copy button", 2)) + rv(
 
 bi, d = S("checkpoint")
 log(bi, d, "checkpoint", "Git checkpoint · github.com/ui-mumtaz/angular-ai-engineer", [
-    cmd("git checkout " + SMALL), ("ok", "cd lab/client"), ("ok", "npm install"), ("ok", "npm test          # no key needed"), ("out", ""), ("sel", "cd lab/server && npm start    # your OpenAI key"), ("sel", "cd lab/client && npm start")],
+    cmd("git checkout " + SMALL), ("ok", "cd lab/client"), ("ok", "npm install"), ("ok", "npm test          # no key needed"), ("out", ""), ("sel", "cd ../server && npm install && npm start   # your OpenAI key"), ("sel", "cd ../client && npm start                  # second terminal")],
     ["You'll find the checkpoint", "Go to the client", "and run the tests", "They don't need a", None, "start the server with", "and then the client"], title="lab", w=1720)
 
 bi, d = S("recap")

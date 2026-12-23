@@ -1,6 +1,6 @@
 # Packaging — Lesson 6: Provider abstraction, OpenAI first and Claude second
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE06-Provider-Abstraction.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE06-Provider-Abstraction.mp4` (18:43)
 **Thumbnail:** `lessons/L06-provider-abstraction/thumbnail/AAE6_thumb.png` (1280×720, from `t_l06.html`)
 **Thumbnail text:** "STATUS 200. ALL FAKE" (real run: three different tickets, one built-in sample answer, HTTP 200)
 
@@ -36,7 +36,24 @@ What you'll see, from runs on 23 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 4d5149b). Start with: npm run l06 -- requests
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 One word changed, three fake refunds
+0:35 Lesson 6: one interface, two providers
+1:12 The mock that turned itself on
+2:13 Why two providers, and what the contract is
+3:28 Two APIs, side by side
+4:31 Same field name, different meaning
+5:13 Why did the model stop? 5 of 14 wrong
+6:08 The missing word: unknown
+7:58 Contract tests: one list for every provider
+9:37 Building the fallback
+10:17 When a fallback helps, and when it hides errors
+11:13 Claude down, OpenAI answers
+11:54 My backup never had time to answer
+12:52 Streaming, privacy and configuration
+13:53 Prompts, compatibility layers and gateways
+15:38 The Angular side, tests and limits
+16:34 Mistakes, interview questions, challenge
+18:02 Recap and next: streaming
 
 #OpenAI #Claude #TypeScript #Angular #AIEngineering
 

@@ -1,0 +1,3 @@
+When is a fallback no help at all?
+
+Every call in our app has a deadline of forty-five seconds. The problem was this. The first provider was allowed to wait for thirty seconds, and then to try again, twice.

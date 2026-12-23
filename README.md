@@ -21,7 +21,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 3 | OpenAI and Claude APIs: secure backend architecture and first integration | `lessons/L03-provider-integration/` | `a471bfe` | video done |
 | 4 | System prompts, user prompts, context engineering and prompt versioning | `lessons/L04-prompts-and-context/` | `0435050` | video done |
 | 5 | Structured outputs, JSON Schema and runtime validation | `lessons/L05-structured-outputs/` | `ee9ccb4` | video done |
-| 6 | Provider abstraction: OpenAI first, Claude second | `lessons/L06-provider-abstraction/` | `4d5149b` | code and script done, video in production |
+| 6 | Provider abstraction: OpenAI first, Claude second | `lessons/L06-provider-abstraction/` | `4d5149b` | video done |
 | 7 | Streaming with SSE: model, backend, Angular | `lessons/L07-streaming-sse/` | `4144faf` | code and script done, video in production |
 | 8 | Angular AI chat interface with Signals and RxJS | `lessons/L08-angular-chat/` | `aa1eef3` | code and script done, video in production |
 

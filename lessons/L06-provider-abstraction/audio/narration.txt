@@ -18,7 +18,7 @@ So why do we want two providers at all? There are three good reasons. One of the
 
 Without a plan, this is what happens. The import of one S D K is in twelve files. Its error classes are in your routes. Its field names are in your database, and even in your Angular templates. Then switching isn't a decision any more. It's a project, and nobody wants to start it.
 
-Our answer is one interface, called A I provider. It has three methods: generate text, generate structured, and stream text. That's it. Everything above this line speaks our own language. Everything below it speaks the language of one vendor. We've been building it since lesson three, and today we find out how good it really is.
+Our answer is one interface, called A I provider. It has three methods. The first one is generate text. Then generate structured, and stream text. That's it. Everything above this line speaks our own language. Everything below it speaks the language of one vendor. We've been building it since lesson three, and today we find out how good it really is.
 
 One detail decides whether this works. The words in the contract are ours. We say finish, and not stop reason. We say max output tokens, and we explain what it means. If you simply copy the names and the ideas of your first provider, you don't have an abstraction. You have the first provider, with an extra file.
 
@@ -34,7 +34,7 @@ Remember that one, because it's the most dangerous kind of difference. When two 
 
 Now the biggest difference: why did the model stop? Did it finish, or was it cut off? Did the provider refuse? In lesson five, this was the very first check before we read an answer. So the translation has to be right. And mine wasn't.
 
-I tested every reason that I could find, against my old code. Look at the red lines. Clawed pauses its turn: complete. Clawed wants to use a tool: complete. Open A I cancels the response: complete. A reason that doesn't even exist yet: complete. In five of fourteen cases, an answer that wasn't finished was treated as finished.
+I tested every reason that I could find, against my old code. Look at the red lines. Clawed pauses its turn: complete. Clawed wants to use a tool: complete. Open A I cancels the response: complete. A reason that doesn't even exist yet: complete. In five out of fourteen cases, an answer that wasn't finished was treated as finished.
 
 Why? Because of one small habit. My code checked for the bad reasons that I knew, and called everything else complete. That's an optimistic default. It works on the day you write it. Then the provider adds a new reason, and your code says: never heard of it, so it must be fine.
 
@@ -44,7 +44,7 @@ In Type Script, we can get some help with that. This table lists every stop reas
 
 But types aren't enough, and I can show you why. Anthropic's documentation describes a reason called schema enforcement failed, for newer models. The S D K version in our lab doesn't have it in its types yet. So the A P I can be ahead of your types. That's why we need both: the table for what we know, and unknown for everything else.
 
-And here's the same test with the new code. Finished means complete. Cut off means length. Refused means blocked. And the strange ones, like a pause or a cancelled response, are now unknown. If a structured answer isn't complete, it becomes an error, exactly as in lesson five. And in the chat, the user sees one extra sentence: the answer may be incomplete.
+And here's the same test with the new code. Finished means complete. If the answer was cut off, we call it length. Refused means blocked. And the strange ones, like a pause or a cancelled response, are now unknown. If a structured answer isn't complete, it becomes an error, exactly as in lesson five. And in the chat, the user sees one extra sentence: the answer may be incomplete.
 
 Errors need the same treatment. When Clawed has too much traffic, it can answer with status five twenty-nine. That number isn't in most lists of H T T P codes, so a simple check could miss it. Our app never sees it. Both adapters translate their errors into one short list of our own words, like auth, timeout, bad request, and unavailable. And the routes only know those words.
 
@@ -64,7 +64,7 @@ This is the heart of it. We call the first provider. If it fails, we translate t
 
 So when can another provider help? In three cases only. The first one is busy. It's too slow. Or it's not available at all. In these cases, our request was fine, and somebody else can answer it.
 
-And when not? If our key is wrong, that's our mistake, and we have to hear about it. If our request is bad, the second provider would only get the same bad request. If the answer didn't match our schema, we want to know that, too. A fallback that hides these errors makes your system look healthy, while the bill for the second provider grows.
+When is a fallback no help at all? If our key is wrong, that's our mistake, and we have to hear about it. If our request is bad, the second provider would only get the same bad request. If the answer didn't match our schema, we want to know that, too. A fallback that hides these errors makes your system look healthy, while the bill for the second provider grows.
 
 A refusal is a special case. The model declined to answer, for safety reasons. Anthropic's documentation says that you can try such a request again on a different Clawed model. That's a choice, and you should make it on purpose. For our support desk, I decided against it. A refusal is an answer, and we don't go from provider to provider until somebody says yes.
 
@@ -72,7 +72,7 @@ Let's see it work. In this run, Clawed is down. I faked that, with a real five t
 
 Then the same test, but this time the key is wrong. The result: kind auth, status four oh one, and the fallback isn't used. That's what we want. A wrong key isn't an outage. If the second provider had covered for it, we could have run like that for weeks, and nobody would have noticed.
 
-I also have to tell you about a mistake in my first version. Every call in our app has a deadline of forty-five seconds. But the first provider was allowed to wait for thirty seconds, and then to try again, twice. So when it was slow, it used up all the time. The backup was there, it was tested, and in a real slowdown, nobody would ever have asked it.
+I also have to tell you about a mistake in my first version. Every call in our app has a deadline of forty-five seconds. The problem was this. The first provider was allowed to wait for thirty seconds, and then to try again, twice. So when it was slow, it used up all the time. The backup was there, it was tested, and in a real slowdown, nobody would ever have asked it.
 
 Here's a small version of that. The deadline is three seconds. In the first run, the slow provider may take thirty, so the request fails after three seconds, and the second one never gets a chance. In the second run, the slow one has to give up after one second. And we have an answer after one point two.
 
@@ -88,7 +88,7 @@ What about the prompts? The request format is hidden now, but the behaviour of t
 
 And please don't hide everything. If one provider has something special that you really need, then use it. Add it to the contract as an option, in your own words, and say what happens when a provider doesn't have it. A contract that only allows what everybody can do will slowly make your product worse.
 
-Some of you are thinking: why all this work? Anthropic has a compatibility layer, so you can use Open A I's S D K with Clawed. That's true, and it's great for a first test. But Anthropic's own documentation says that it's not a long-term solution for most use cases. For example, the strict setting for function calls is ignored. We use the Responses A P I, and that isn't supported there at all.
+Some of you are thinking: why all this work? Anthropic has a compatibility layer, so you can use Open A I's S D K with Clawed. That's true, and it's great for a first test. But Anthropic's own documentation says that it's not a long-term solution for most use cases. For example, the strict setting for function calls is ignored. We use the Responses A P I, and that isn't possible there at all.
 
 There are also libraries and gateways that do this job for you, with many providers. They can be a good choice. But then ask them today's questions. What do you do with a stop reason that you don't know? When exactly do you use the fallback? Does it hide a wrong key? If you can't find the answer, write a contract test, and find out.
 
@@ -96,7 +96,7 @@ And do you need a second provider on day one? Probably not. What you need on day
 
 What changes in Angular? One line. The chat now knows the word unknown, and shows the same small warning as for a cut off answer. The component doesn't know which provider answered, and it doesn't care. That was the plan from the very first lesson, and now you've seen why it matters.
 
-We have sixteen new tests, and sixty-four in total, and all of them pass. Nine of them are the same three promises, and each one runs three times: against Open A I, against Clawed, and against the pair with the fallback. That last one is my favorite. Even two providers together have to behave exactly like one.
+There are sixteen new tests, and sixty-four in total, and all of them pass. Nine of them are the same three promises, and each one runs three times: against Open A I, against Clawed, and against the pair with the fallback. That last one is my favorite. Even two providers together have to behave exactly like one.
 
 What did we not prove? Clawed itself still hasn't been called, because there's no key in this lab. Its adapter runs with Anthropic's real S D K, and with a fake network. The outage was fake as well. And I didn't compare the quality of the two models. Before you use this for customers, you have to do that part yourself.
 
@@ -108,7 +108,7 @@ Question two: when should a fallback not be used? For a wrong key, a bad request
 
 Your challenge. If the first provider is down for ten minutes, we still wait for it on every single request. Change the fallback, so that after three failures in a row, it goes straight to the second provider for thirty seconds. Then it tries the first one again. You're done when the contract tests are still green, and a new test proves both steps.
 
-The checkpoint is in the course repository, with every run from today. Start with the requests command, and then stops. They don't call a model, so you don't need a key. For the fallback run, you need your own Open A I key, and it makes one real call.
+You'll find the checkpoint in the course repository, with every run from today. Start with the requests command, and then stops. They don't call a model, so you don't need a key. For the fallback run, you need your own Open A I key, and it makes one real call.
 
 Let's recap. Write the contract in your own words. Look for fields with the same name and a different meaning. If you don't know a stop reason, it's not finished. Run one list of tests against every provider. And use a backup only for busy, slow, or down, with enough time left to answer.
 

@@ -46,7 +46,7 @@ Without a plan, this is what happens. The import of one SDK is in 12 files. Its 
 
 **[SCREEN: contract]**
 
-Our answer is one interface, called AI provider. It has three methods: generate text, generate structured, and stream text. That's it. Everything above this line speaks our own language. Everything below it speaks the language of one vendor. We've been building it since lesson 3, and today we find out how good it really is.
+Our answer is one interface, called AI provider. It has three methods. The first one is generate text. Then generate structured, and stream text. That's it. Everything above this line speaks our own language. Everything below it speaks the language of one vendor. We've been building it since lesson 3, and today we find out how good it really is.
 
 **[SCREEN: whose-words]**
 
@@ -78,7 +78,7 @@ Now the biggest difference: why did the model stop? Did it finish, or was it cut
 
 **[SCREEN: before-stops]**
 
-I tested every reason that I could find, against my old code. Look at the red lines. Claude pauses its turn: complete. Claude wants to use a tool: complete. OpenAI cancels the response: complete. A reason that doesn't even exist yet: complete. In five of 14 cases, an answer that wasn't finished was treated as finished.
+I tested every reason that I could find, against my old code. Look at the red lines. Claude pauses its turn: complete. Claude wants to use a tool: complete. OpenAI cancels the response: complete. A reason that doesn't even exist yet: complete. In 5 out of 14 cases, an answer that wasn't finished was treated as finished.
 
 **[SCREEN: why-default]**
 
@@ -98,7 +98,7 @@ But types aren't enough, and I can show you why. Anthropic's documentation descr
 
 **[SCREEN: after-stops]**
 
-And here's the same test with the new code. Finished means complete. Cut off means length. Refused means blocked. And the strange ones, like a pause or a cancelled response, are now unknown. If a structured answer isn't complete, it becomes an error, exactly as in lesson 5. And in the chat, the user sees one extra sentence: the answer may be incomplete.
+And here's the same test with the new code. Finished means complete. If the answer was cut off, we call it length. Refused means blocked. And the strange ones, like a pause or a cancelled response, are now unknown. If a structured answer isn't complete, it becomes an error, exactly as in lesson 5. And in the chat, the user sees one extra sentence: the answer may be incomplete.
 
 **[SCREEN: errors]**
 
@@ -138,7 +138,7 @@ So when can another provider help? In three cases only. The first one is busy. I
 
 **[SCREEN: when-no]**
 
-And when not? If our key is wrong, that's our mistake, and we have to hear about it. If our request is bad, the second provider would only get the same bad request. If the answer didn't match our schema, we want to know that, too. A fallback that hides these errors makes your system look healthy, while the bill for the second provider grows.
+When is a fallback no help at all? If our key is wrong, that's our mistake, and we have to hear about it. If our request is bad, the second provider would only get the same bad request. If the answer didn't match our schema, we want to know that, too. A fallback that hides these errors makes your system look healthy, while the bill for the second provider grows.
 
 **[SCREEN: refusal-shopping]**
 
@@ -154,7 +154,7 @@ Then the same test, but this time the key is wrong. The result: kind auth, statu
 
 **[SCREEN: deadline-bug]**
 
-I also have to tell you about a mistake in my first version. Every call in our app has a deadline of 45 seconds. But the first provider was allowed to wait for 30 seconds, and then to try again, twice. So when it was slow, it used up all the time. The backup was there, it was tested, and in a real slowdown, nobody would ever have asked it.
+I also have to tell you about a mistake in my first version. Every call in our app has a deadline of 45 seconds. The problem was this. The first provider was allowed to wait for 30 seconds, and then to try again, twice. So when it was slow, it used up all the time. The backup was there, it was tested, and in a real slowdown, nobody would ever have asked it.
 
 **[SCREEN: deadline-run]**
 
@@ -186,7 +186,7 @@ And please don't hide everything. If one provider has something special that you
 
 **[SCREEN: compat]**
 
-Some of you are thinking: why all this work? Anthropic has a compatibility layer, so you can use OpenAI's SDK with Claude. That's true, and it's great for a first test. But Anthropic's own documentation says that it's not a long-term solution for most use cases. For example, the strict setting for function calls is ignored. We use the Responses API, and that isn't supported there at all.
+Some of you are thinking: why all this work? Anthropic has a compatibility layer, so you can use OpenAI's SDK with Claude. That's true, and it's great for a first test. But Anthropic's own documentation says that it's not a long-term solution for most use cases. For example, the strict setting for function calls is ignored. We use the Responses API, and that isn't possible there at all.
 
 **[SCREEN: gateway]**
 
@@ -202,7 +202,7 @@ What changes in Angular? One line. The chat now knows the word unknown, and show
 
 **[SCREEN: tests]**
 
-We have 16 new tests, and 64 in total, and all of them pass. Nine of them are the same three promises, and each one runs three times: against OpenAI, against Claude, and against the pair with the fallback. That last one is my favorite. Even two providers together have to behave exactly like one.
+There are 16 new tests, and 64 in total, and all of them pass. Nine of them are the same three promises, and each one runs three times: against OpenAI, against Claude, and against the pair with the fallback. That last one is my favorite. Even two providers together have to behave exactly like one.
 
 **[SCREEN: honest-limits]**
 
@@ -226,7 +226,7 @@ Your challenge. If the first provider is down for ten minutes, we still wait for
 
 **[SCREEN: checkpoint]**
 
-The checkpoint is in the course repository, with every run from today. Start with the requests command, and then stops. They don't call a model, so you don't need a key. For the fallback run, you need your own OpenAI key, and it makes one real call.
+You'll find the checkpoint in the course repository, with every run from today. Start with the requests command, and then stops. They don't call a model, so you don't need a key. For the fallback run, you need your own OpenAI key, and it makes one real call.
 
 **[SCREEN: recap]**
 
