@@ -1,7 +1,7 @@
 import OpenAI from 'openai';
-import { zodTextFormat } from 'openai/helpers/zod';
+import { zodResponsesFunction, zodTextFormat } from 'openai/helpers/zod';
 import type { z } from 'zod';
-import type { AiProvider, ClientOptions, Finish, ModelEvent, StreamRequest, StructuredRequest, StructuredResult, TextRequest, TextResult } from './contract.js';
+import type { AiProvider, ClientOptions, Finish, ModelEvent, StreamRequest, StructuredRequest, StructuredResult, TextRequest, TextResult, ToolProvider, ToolTurn, ToolTurnRequest } from './contract.js';
 import { ProviderError, toProviderError } from './provider-error.js';
 import { readStructured } from './structured.js';
 
@@ -19,7 +19,7 @@ const finishOf = (r: Ended): Finish => {
 const STORE = false;
 
 /** Primary provider: OpenAI Responses API. */
-export class OpenAiProvider implements AiProvider {
+export class OpenAiProvider implements AiProvider, ToolProvider {
   readonly name = 'openai' as const;
   private readonly client: OpenAI;
 
@@ -42,6 +42,32 @@ export class OpenAiProvider implements AiProvider {
       if (r.status === 'failed') throw new ProviderError('unavailable', this.name, undefined, r._request_id ?? undefined);
       return {
         text: r.output_text, finish: finishOf(r), provider: this.name, model: r.model,
+        usage: r.usage && { inputTokens: r.usage.input_tokens, outputTokens: r.usage.output_tokens },
+        providerRequestId: r._request_id ?? undefined,
+      };
+    } catch (err) { throw toProviderError(err, this.name); }
+  }
+
+  /** One model call that may end with text, or with a wish to call tools. */
+  async toolTurn(req: ToolTurnRequest, signal?: AbortSignal): Promise<ToolTurn> {
+    try {
+      const r = await this.client.responses.create({
+        model: this.model, instructions: req.instructions, max_output_tokens: req.maxOutputTokens, store: STORE,
+        tools: req.tools.map((t) => zodResponsesFunction({ name: t.name, description: t.description, parameters: t.input })),
+        tool_choice: req.mayCall ? 'auto' : 'none',
+        input: [
+          ...req.messages,
+          ...req.steps.flatMap((s) => [
+            ...(s.items as OpenAI.Responses.ResponseInputItem[]),
+            ...s.results.map((x) => ({ type: 'function_call_output' as const, call_id: x.id, output: x.output })),
+          ]),
+        ],
+        include: ['reasoning.encrypted_content'], // nothing is stored there, so the model's reasoning has to travel with us
+      }, { signal });
+      if (r.status === 'failed') throw new ProviderError('unavailable', this.name, undefined, r._request_id ?? undefined);
+      return {
+        text: r.output_text, finish: finishOf(r), provider: this.name, model: r.model, items: r.output,
+        calls: r.output.flatMap((o) => (o.type === 'function_call' ? [{ id: o.call_id, name: o.name, arguments: o.arguments }] : [])),
         usage: r.usage && { inputTokens: r.usage.input_tokens, outputTokens: r.usage.output_tokens },
         providerRequestId: r._request_id ?? undefined,
       };

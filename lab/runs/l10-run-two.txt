@@ -1,0 +1,17 @@
+# 2026-12-24, gpt-6-luna, lab/server, live OpenAI calls
+$ npm run l10 -- two
+question  Which one was more expensive, ORD-1042 or ORD-1038?
+tools     get_order → ok, get_order → ok
+answer    ORD-1038 was more expensive: $480.00, compared with $60.00 for ORD-1042.
+cost      2 model calls, 617 input tokens, 85 output tokens
+
+question  What did I buy last?
+tools     list_orders → ok
+answer    Your most recent order was **5 extra seats** (order ORD-1042), placed on December 22, 2026. It’s processing and totaled **$60.00 USD**.
+cost      2 model calls, 553 input tokens, 62 output tokens
+
+question  How are you today?
+tools     none
+answer    I’m doing well, thanks for asking! How can I help you today?
+cost      1 model call, 224 input tokens, 20 output tokens
+

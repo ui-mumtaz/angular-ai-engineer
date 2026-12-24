@@ -1,0 +1,4 @@
+# 2026-12-24, gpt-6-luna, lab/server, live OpenAI calls (first model call only, call_id shortened)
+$ npm run l10 -- raw
+{"type":"function_call","call_id":"call_278a63b…","name":"get_order","arguments":"{\"order_id\":\"ORD-1042\"}"}
+text: ""

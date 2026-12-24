@@ -1,0 +1,29 @@
+# 2026-12-24
+$ npm test
+# Subtest: tools · the model gets strict schemas, and every tool field is required
+ok 78 - tools · the model gets strict schemas, and every tool field is required
+# Subtest: tools · our result goes back with the same call id, after everything that the model sent
+ok 79 - tools · our result goes back with the same call id, after everything that the model sent
+# Subtest: tools · two calls in one round get two results, in one new request
+ok 80 - tools · two calls in one round get two results, in one new request
+# Subtest: tools · an unknown tool, bad arguments and broken JSON become results, and nothing runs
+ok 81 - tools · an unknown tool, bad arguments and broken JSON become results, and nothing runs
+# Subtest: tools · another customer's order looks exactly like one that does not exist
+ok 82 - tools · another customer's order looks exactly like one that does not exist
+# Subtest: tools · no result contains the customer id
+ok 83 - tools · no result contains the customer id
+# Subtest: tools · a tool that breaks tells the model "failed", and no internal message
+ok 84 - tools · a tool that breaks tells the model "failed", and no internal message
+# Subtest: tools · a tool that hangs is given up, and the model hears about it
+ok 85 - tools · a tool that hangs is given up, and the model hears about it
+# Subtest: tools · a model that never stops asking is stopped after 5 calls, and has to answer
+ok 86 - tools · a model that never stops asking is stopped after 5 calls, and has to answer
+# Subtest: tools · one round with 7 calls: 5 run, 2 are refused, all 7 get a result
+ok 87 - tools · one round with 7 calls: 5 run, 2 are refused, all 7 get a result
+# Subtest: tools · an answer that was cut off never runs its calls
+ok 88 - tools · an answer that was cut off never runs its calls
+# Subtest: tools · the whole answer has one deadline
+ok 89 - tools · the whole answer has one deadline
+# tests 93
+# pass 93
+# fail 0

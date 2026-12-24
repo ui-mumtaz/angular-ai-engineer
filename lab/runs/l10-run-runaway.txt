@@ -1,0 +1,9 @@
+# 2026-12-24, real SDK, fake network, no key
+$ npm run l10 -- runaway
+model call 1   tool_choice=auto
+model call 2   tool_choice=auto
+model call 3   tool_choice=auto
+model call 4   tool_choice=auto
+model call 5   tool_choice=auto
+model call 6   tool_choice=none
+tool calls 5, answer: "Here is what I know so far."

@@ -1,0 +1,5 @@
+# 2026-12-24, gpt-6-luna, lab/server, live OpenAI calls (token count endpoint, no answers generated)
+$ npm run l10 -- cost
+no tools      15 input tokens
+2 tools      177 input tokens
+20 tools    1671 input tokens

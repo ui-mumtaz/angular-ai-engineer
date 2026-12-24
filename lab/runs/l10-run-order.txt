@@ -1,0 +1,13 @@
+# 2026-12-24, gpt-6-luna, lab/server, live OpenAI calls
+$ npm run l10 -- without
+question  Where is my order ORD-1042?
+tools     none
+answer    I can’t look up ORD-1042’s status right now. Please try again later or contact support for an update.
+cost      1 model call, 66 input tokens, 92 output tokens
+
+$ npm run l10 -- with
+question  Where is my order ORD-1042?
+tools     get_order → ok
+answer    Order ORD-1042 is processing. It’s for 5 extra seats, totaling $60.00 USD, and was placed on December 22, 2026.
+cost      2 model calls, 523 input tokens, 61 output tokens
+

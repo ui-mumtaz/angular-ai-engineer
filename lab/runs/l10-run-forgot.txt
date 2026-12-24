@@ -1,0 +1,4 @@
+# 2026-12-24, gpt-6-luna, lab/server, live OpenAI calls (call ids hidden)
+$ npm run l10 -- forgot
+call, but no result: HTTP 400  400 No tool output found for function call call_….
+result, but no call: HTTP 400  400 No tool call found for function call output with call_… call_….

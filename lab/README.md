@@ -13,6 +13,8 @@ This is the support-desk slice shown in the course intro. It grows one lesson at
 | 6 · Provider abstraction | shared contract tests, `unknown` finish state, optional fallback provider, the mock only by name | `4d5149b` |
 | 7 · Streaming | one `done` or `error` per stream, silence limits, stop that reaches the model | `4144faf` |
 | 8 · Angular chat | `client/src/app/chat/`: state per message, `ChatStore` (Signals + RxJS), one status line for screen readers, keyboard, component tests | see root README |
+| 9 · History and retries | newest part of the conversation, saved chat, bounded "try again", slow and unreachable states | `907ab50` |
+| 10 · Function calling | `server/src/tools/`: tool contract, order tools, safe runner, bounded loop on the Responses API | see root README |
 
 To see the code exactly as it was in a lesson: `git checkout <checkpoint>`.
 
@@ -46,7 +48,7 @@ lab/
     scripts/l07-stream.ts          Lesson 7: speed, stop, broken connections, cut bytes (npm run l07 -- <name>)
   client/   Angular 22.3 app: triage panel + streaming chat (Signals + RxJS, fetch-based SSE, Stop = abort)
   experiments/  l01-key-leak: why a key in Angular is public (fake key)
-  runs/     real outputs used in the videos: run* (intro), l01-*, l02-*, l03-*, l04-*, l05-*, l06-*, l07-*, l08-*, l09-*
+  runs/     real outputs used in the videos: run* (intro), l01-*, l02-*, l03-*, l04-*, l05-*, l06-*, l07-*, l08-*, l09-*, l10-*
 ```
 
 ## Setup
@@ -64,14 +66,15 @@ Add-Content -Path "C:\AI\ANGULAR AI ENGINEER\lab\server\.env" -Value ("OPENAI_AP
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm start          # API on http://localhost:3100
 cd "C:\AI\ANGULAR AI ENGINEER\lab\client"; npx ng serve --port 4300   # proxies /api → 3100
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm run triage -- "I was charged twice…"
-cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm test         # 81 tests, no network, no keys
-cd "C:\AI\ANGULAR AI ENGINEER\lab\client"; npm test         # 9 chat tests; npm run test:sse for the stream reader
+cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm test         # 93 tests, no network, no keys
+cd "C:\AI\ANGULAR AI ENGINEER\lab\client"; npm test         # 19 chat tests; npm run test:sse for the stream reader
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm run l02 -- count   # also: inference, limit, effort, varies, budget (real calls, tiny cost)
 ```
 Switch provider: `AI_PROVIDER=claude` in `.env`; the server refuses to start without `ANTHROPIC_API_KEY`. For fixed development answers, ask for them by name: `AI_PROVIDER=claude-mock`. Optional second provider: `AI_FALLBACK=claude`.
 
 ## Verified (Node 22.23.4, Windows 11)
 - 2026-12-23: Lesson 8: `ng test` 9/9 pass, before/after browser run with live answers (`runs/l08-*`). Not tested with a real screen reader.
+- 2026-12-24: Lesson 10: `tsc --noEmit` clean, server 93/93, live function calling runs with `gpt-6-luna` (`runs/l10-*`).
 - 2026-12-24: Lesson 9: server 81/81 and `ng test` 19/19 pass, live browser run with reload, retry and a stopped API (`runs/l09-*`).
 - 2026-12-22: Lesson 4: `npm test` 38/38 pass, 90 live calls comparing three prompt versions, edited-prompt and rollback runs (`runs/l04-*`).
 - 2026-12-23: Lesson 5: `npm test` 48/48 pass, live runs comparing three ways to get JSON (90 calls), missing-data runs (20 calls), one HTTP run (`runs/l05-*`).

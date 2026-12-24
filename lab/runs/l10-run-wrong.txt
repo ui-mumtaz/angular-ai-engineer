@@ -1,0 +1,12 @@
+# 2026-12-24, gpt-6-luna, lab/server, live OpenAI calls
+$ npm run l10 -- wrong
+question  Where is order ORD-1040?
+tools     get_order → ok
+answer    I couldn’t find order ORD-1040, so I can’t determine its status or location.
+cost      2 model calls, 494 input tokens, 46 output tokens
+
+question  Where is order 1042?
+tools     get_order → ok
+answer    Order ORD-1042 is processing.
+cost      2 model calls, 519 input tokens, 34 output tokens
+

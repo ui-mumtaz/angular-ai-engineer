@@ -72,3 +72,48 @@ export interface AiProvider {
   generateStructured<S extends z.ZodType>(req: StructuredRequest<S>, signal?: AbortSignal): Promise<StructuredResult<z.infer<S>>>;
   streamText(req: StreamRequest, signal?: AbortSignal): AsyncIterable<ModelEvent>;
 }
+
+/** What the model is told about one tool. The description is part of the prompt: it decides when the tool is used. */
+export interface ToolSpec {
+  name: string;
+  description: string;
+  input: z.ZodType;
+}
+
+/** The model asks for a call. `arguments` is still text from a model: nothing may use it before it was checked. */
+export interface ToolCall {
+  id: string;
+  name: string;
+  arguments: string;
+}
+
+export interface ToolResult {
+  /** The id of the call that this result answers. */
+  id: string;
+  output: string;
+}
+
+/** One round: what the model sent (kept in the provider's own format, and sent back unchanged) and our results. */
+export interface ToolStep {
+  items: unknown[];
+  results: ToolResult[];
+}
+
+export interface ToolTurnRequest extends StreamRequest {
+  tools: readonly ToolSpec[];
+  steps: ToolStep[];
+  /** False: the model has to answer with what it has. */
+  mayCall: boolean;
+}
+
+export interface ToolTurn extends TextResult {
+  calls: ToolCall[];
+  items: unknown[];
+}
+
+/** A provider that can ask for tools. It never runs one: that is our code. */
+export interface ToolProvider {
+  readonly name: ProviderName;
+  readonly model: string;
+  toolTurn(req: ToolTurnRequest, signal?: AbortSignal): Promise<ToolTurn>;
+}

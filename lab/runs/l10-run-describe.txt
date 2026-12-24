@@ -1,0 +1,13 @@
+# 2026-12-24, gpt-6-luna, lab/server, live OpenAI calls, three runs, 8 questions x 3 each
+$ npm run l10 -- describe
+lazy   right tool: 21 of 24   order number in the right format: 6 of 9
+         3× Is my seat order done? → none
+clear  right tool: 24 of 24   order number in the right format: 9 of 9
+$ npm run l10 -- describe
+lazy   right tool: 22 of 24   order number in the right format: 6 of 9
+         2× Is my seat order done? → none
+clear  right tool: 24 of 24   order number in the right format: 9 of 9
+$ npm run l10 -- describe
+lazy   right tool: 22 of 24   order number in the right format: 6 of 9
+         2× Is my seat order done? → none
+clear  right tool: 24 of 24   order number in the right format: 9 of 9
