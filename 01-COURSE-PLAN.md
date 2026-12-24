@@ -59,10 +59,15 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 |---|---|---|---|---|---|---|---|---|---|
 | 0 Intro | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | v2 2.5D motion graphics + kinetic captions, 11:36, −14 LUFS; exported 2026-12-21 as AAE00-Course-Intro.mp4 |
 | 1 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | 18:19, −14.2 LUFS; exported 2026-12-22 as AAE01-Application-Stack.mp4 |
-| 2 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at 5dafe97; scenes built, narration running |
-| 3 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at a471bfe; scenes built, narration queued after Lesson 2 render |
-| 4 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at 0435050; scenes in review, narration after Lesson 3 |
-| 5–33 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | not started |
+| 2 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE02-*.mp4 |
+| 3 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE03-*.mp4 |
+| 4 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE04-*.mp4 |
+| 5 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE05-*.mp4 |
+| 6 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE06-*.mp4 |
+| 7 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE07-*.mp4 |
+| 8 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☐ | ☐ | lab at aa1eef3; voice done, video in production |
+| 9 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at 907ab50; scenes built; voice recorded by the author from `audio/RECORD-lesson-09.txt` |
+| 10–33 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | not started |
 | 34–36 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | blocked: PulseDesk repo |
 
 ### Decisions log

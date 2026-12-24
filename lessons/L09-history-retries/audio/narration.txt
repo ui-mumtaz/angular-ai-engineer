@@ -68,7 +68,7 @@ Second: who does it? The S D K already tries again by itself. By default, that's
 
 Now imagine that the browser does it too, automatically, three times. I counted that, with a provider that's always busy. One request from the browser becomes three calls to the model. Three requests from the browser become nine. The numbers don't add up, they multiply.
 
-And when does that happen? Exactly when the provider already has too much to do. Now every one of your users sends nine times as many calls. You make the problem bigger, and you wait longer for the error. That's called a retry storm. So the rule is: automatic tries in one layer only.
+And when does that happen? Exactly when the provider already has too much to do. Now every one of your users sends nine times as many calls. You make the problem bigger, and you wait longer for the error. That's called a re-try storm. So the rule is: automatic tries in one layer only.
 
 In our app, that layer is the S D K, on the server. In the browser, nothing starts by itself. The user gets a button. A person who clicks it has read the message, and still wants the answer. And while they read, a few seconds pass. That's a pretty good waiting time, and it's free.
 
@@ -118,11 +118,11 @@ These are the mistakes I'd look for in a review. A limit that ends the conversat
 
 Interview questions. Question one: a chat gets longer and longer. What do you do? Send the newest part that fits, and start it with a question. Keep important facts outside of the history. Tell the user when something is left out. And if old details matter, add a summary.
 
-Question two: where do you put retries? In one layer only, before the first word, with a limit and a wait. Two layers multiply. Question three: what happens to a running answer when the page reloads? The request is closed, and the saved answer must be marked as not complete.
+Question two: where do you put re-tries? In one layer only, before the first word, with a limit and a wait. Two layers multiply. Question three: what happens to a running answer when the page reloads? The request is closed, and the saved answer must be marked as not complete.
 
 Your challenge. The user reloads, and the text that had already arrived is lost, because we only save at the start and at the end. Save the half answer too, but not more than once per second. You're done when a test shows the half text after a reload, together with the note.
 
-You'll find the checkpoint in the course repository. Start with the command long, and then retries. They don't need a key. The command memory makes two real calls, so for that one, you need your own Open A I key.
+You'll find the checkpoint in the course repository. Start with the command long, and then re-tries. They don't need a key. The command memory makes two real calls, so for that one, you need your own Open A I key.
 
 Let's recap. A long conversation is normal, so trim it, and say so. Saved data can be wrong, so check it. An open answer after a reload is a failed one. Automatic tries belong in one layer, and the user gets a button that can also give up. And every error says what to do next.
 
