@@ -94,7 +94,7 @@ CSS = """
 .chip { align-self: flex-start; display: inline-block; padding: 12px 26px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.16);
         box-shadow: inset 0 1px 0 rgba(255,255,255,.08); font-size: 30px; font-weight: 700; margin: 0 12px 12px 0; }
 .gold { color: #a78bfa; } .red { color: #ff5c7a; } .green { color: #4ade80; } .muted { color: #9d99c2; }
-.mono { font-family: 'JetBrains Mono', monospace; }
+.mono { font-family: 'JetBrains Mono', monospace; font-variant-ligatures: none; }
 """
 
 MOTION = "mg"   # "mg" = motion-graphics move in / move out (from Lesson 1.3); a scenes file may set MOTION = "classic"
