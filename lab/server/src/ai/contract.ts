@@ -91,6 +91,8 @@ export interface ToolResult {
   /** The id of the call that this result answers. */
   id: string;
   output: string;
+  /** The call did not work. Not every provider has a field for it, so `output` has to say it too. */
+  failed?: boolean;
 }
 
 /** One round: what the model sent (kept in the provider's own format, and sent back unchanged) and our results. */

@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import type { z } from 'zod';
-import type { AiProvider, ClientOptions, Finish, ModelEvent, StreamRequest, StructuredRequest, StructuredResult, TextRequest, TextResult } from './contract.js';
+import type { AiProvider, ClientOptions, Finish, ModelEvent, StreamRequest, StructuredRequest, StructuredResult, TextRequest, TextResult, ToolProvider, ToolSpec, ToolTurn, ToolTurnRequest } from './contract.js';
 import { ProviderError, toProviderError } from './provider-error.js';
 import { readStructured } from './structured.js';
 
@@ -13,13 +13,21 @@ const FINISH: Record<Anthropic.StopReason, Finish> = {
   model_context_window_exceeded: 'length',
   refusal: 'blocked',
   pause_turn: 'unknown', // server tools: we send none yet
-  tool_use: 'unknown', // a tool call, not an answer: handled when we add tools
+  tool_use: 'unknown', // a wish to call tools: only `toolTurn` sends tools, and it handles this itself
 };
 /** The API can be newer than our types, so an unlisted reason is `unknown`, never `complete`. */
 const finishOf = (stop: Anthropic.StopReason | null): Finish => (stop && FINISH[stop]) ?? 'unknown';
 
+/**
+ * Strict mode knows only a part of JSON Schema: `minimum` and `maximum` are refused with HTTP 400.
+ * The SDK helper moves such rules into the description, so the model still reads them. Our own Zod check enforces them.
+ */
+export const claudeTool = (t: ToolSpec): Anthropic.Tool => ({
+  name: t.name, description: t.description, strict: true, input_schema: zodOutputFormat(t.input).schema as Anthropic.Tool.InputSchema,
+});
+
 /** Secondary provider: Anthropic Messages API, behind the same contract. */
-export class ClaudeProvider implements AiProvider {
+export class ClaudeProvider implements AiProvider, ToolProvider {
   readonly name = 'claude' as const;
   private readonly client: Anthropic;
 
@@ -44,6 +52,33 @@ export class ClaudeProvider implements AiProvider {
         // Claude answers with a list of content blocks; keep the text ones.
         text: m.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join(''),
         finish: finishOf(m.stop_reason), provider: this.name, model: m.model,
+        usage: { inputTokens: m.usage.input_tokens, outputTokens: m.usage.output_tokens },
+        providerRequestId: m._request_id ?? undefined,
+      };
+    } catch (err) { throw toProviderError(err, this.name); }
+  }
+
+  /** One model call that may end with text, or with a wish to call tools. */
+  async toolTurn(req: ToolTurnRequest, signal?: AbortSignal): Promise<ToolTurn> {
+    try {
+      const m = await this.client.messages.create({
+        model: this.model, system: req.instructions, max_tokens: req.maxOutputTokens,
+        tools: req.tools.map(claudeTool),
+        tool_choice: { type: req.mayCall && req.tools.length ? 'auto' : 'none' },
+        messages: [
+          ...req.messages,
+          ...req.steps.flatMap((s): Anthropic.MessageParam[] => [
+            { role: 'assistant', content: s.items as Anthropic.ContentBlockParam[] }, // unchanged, thinking blocks included
+            { role: 'user', content: s.results.map((x) => ({ type: 'tool_result', tool_use_id: x.id, content: x.output, ...(x.failed && { is_error: true }) })) }, // all results in one message
+          ]),
+        ],
+      }, { signal });
+      // Only this reason makes the calls safe to run. After any other one, a call can be half written.
+      const wantsTools = m.stop_reason === 'tool_use';
+      return {
+        text: m.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join(''),
+        finish: wantsTools ? 'complete' : finishOf(m.stop_reason), provider: this.name, model: m.model, items: m.content,
+        calls: wantsTools ? m.content.flatMap((b) => (b.type === 'tool_use' ? [{ id: b.id, name: b.name, arguments: JSON.stringify(b.input) }] : [])) : [],
         usage: { inputTokens: m.usage.input_tokens, outputTokens: m.usage.output_tokens },
         providerRequestId: m._request_id ?? undefined,
       };

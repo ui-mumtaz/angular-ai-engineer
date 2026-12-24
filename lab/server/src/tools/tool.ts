@@ -23,7 +23,7 @@ export type ToolOutcome = 'ok' | 'unknown_tool' | 'invalid_arguments' | 'timeout
  * and a call without a result would make the next request invalid.
  */
 export async function runTool(tools: readonly Tool[], call: ToolCall, ctx: ToolContext, toolMs = 10_000): Promise<{ outcome: ToolOutcome; result: ToolResult }> {
-  const answer = (outcome: ToolOutcome, output: unknown) => ({ outcome, result: { id: call.id, output: JSON.stringify(output) } });
+  const answer = (outcome: ToolOutcome, output: unknown) => ({ outcome, result: { id: call.id, output: JSON.stringify(output), ...(outcome !== 'ok' && { failed: true }) } });
   const tool = tools.find((t) => t.name === call.name);
   if (!tool) return answer('unknown_tool', { error: 'unknown_tool' });
   let raw: unknown;

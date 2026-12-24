@@ -1,0 +1,6 @@
+schema straight from Zod    HTTP 400: strict tool list_orders: "minimum" is not supported
+one result is missing       HTTP 400: every tool_use needs its tool_result right after it
+one message per result      no error, worse answers: all results belong in one message, or Claude learns to call one tool at a time
+text before the results     HTTP 400: tool_result blocks come first, text after them
+thinking block thrown away  no error, worse answers: the model's message was changed, so it loses the reasoning behind its calls
+our adapter                 ok

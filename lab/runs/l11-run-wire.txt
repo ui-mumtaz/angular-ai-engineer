@@ -1,0 +1,8 @@
+user
+  text        "Where is my order ORD-1042?"
+assistant
+  thinking    signature=sig_1
+  tool_use    toolu_1 get_order {"order_id":"ORD-1042"}
+user
+  tool_result toolu_1 "{\"id\":\"ORD-1042\",\"item\":\"5 extra seats\",\"sta…"
+tool_choice {"type":"auto"}

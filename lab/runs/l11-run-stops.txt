@@ -1,0 +1,6 @@
+tool_use                    tools run: 1   finish=complete
+max_tokens                  tools run: 0   finish=length
+refusal                     tools run: 0   finish=blocked
+schema_enforcement_failed   tools run: 0   finish=unknown
+pause_turn                  tools run: 0   finish=unknown
+a_reason_from_2027          tools run: 0   finish=unknown

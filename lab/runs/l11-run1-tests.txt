@@ -1,0 +1,106 @@
+ok 1 - openai: a finished answer has the same shape as every other provider
+ok 2 - openai: running out of output tokens is finish=length, not an exception
+ok 3 - openai: 401 and 429 become auth and rate_limit, and never carry the key
+ok 4 - claude: a finished answer has the same shape as every other provider
+ok 5 - claude: running out of output tokens is finish=length, not an exception
+ok 6 - claude: 401 and 429 become auth and rate_limit, and never carry the key
+ok 7 - each adapter sends its own vendor format
+ok 8 - a timeout is per attempt: two retries mean three waits
+ok 9 - one deadline covers every attempt, for both providers
+ok 10 - an empty truncated answer is retried once with a higher cap, and only once
+ok 11 - a partial answer is returned as partial, without a second bill
+ok 12 - the browser never learns that our key is wrong
+ok 13 - contract · openai: text, finish and usage always look the same
+ok 14 - contract · openai: structured data is typed, or it is an error
+ok 15 - contract · openai: failures use one vocabulary
+ok 16 - contract · claude: text, finish and usage always look the same
+ok 17 - contract · claude: structured data is typed, or it is an error
+ok 18 - contract · claude: failures use one vocabulary
+ok 19 - contract · claude, then openai: text, finish and usage always look the same
+ok 20 - contract · claude, then openai: structured data is typed, or it is an error
+ok 21 - contract · claude, then openai: failures use one vocabulary
+ok 22 - fallback: used when the first provider is busy or down, and the result says who answered
+ok 23 - fallback: never hides a wrong key, a bad request or a bad answer
+ok 24 - fallback: a refusal is an answer, not a failure
+ok 25 - fallback: no second call when the shared deadline is over
+ok 26 - fallback: the first provider can never use up the whole deadline
+ok 27 - config: claude needs a key, and the mock has to be asked for by name
+ok 28 - config: a fallback needs its own key, a different provider, and is never a mock
+ok 29 - openai: a valid answer becomes typed data
+ok 30 - openai: broken JSON, wrong values and extra-long text are all rejected
+ok 31 - openai: a cut-off or refused answer is never parsed
+ok 32 - claude: a valid answer becomes typed data
+ok 33 - claude: broken JSON, wrong values and extra-long text are all rejected
+ok 34 - claude: a cut-off or refused answer is never parsed
+ok 35 - the error detail names the field and the rule, never the value
+ok 36 - one Zod schema, two vendor formats: only one of them is told the length limit as a rule
+ok 37 - business rules win over the model
+ok 38 - cost adds input and output at their own prices
+ok 39 - cached input is billed at the cached price
+ok 40 - crossing the long-context threshold reprices the whole request
+ok 41 - an unknown model has no price, so it is an error and not zero
+ok 42 - history that fits is left alone
+ok 43 - the oldest messages are dropped first and the result fits
+ok 44 - a latest message that is too big fails clearly instead of being cut
+ok 45 - recent: keeps everything that fits, and says when it does not
+ok 46 - recent: the last question stays, even when it is too long alone
+ok 47 - http: a long conversation goes on, and the browser learns that it was trimmed
+ok 48 - http: a question over 4000 characters, or no question at the end, is still refused
+ok 49 - stream · openai: text in order, then exactly one done with finish and usage
+ok 50 - stream · openai: a connection that ends without a final event is an error, not an answer
+ok 51 - stream · openai: a model that goes silent is stopped
+ok 52 - stream · openai: when the browser leaves, the model call is closed
+ok 53 - stream · claude: text in order, then exactly one done with finish and usage
+ok 54 - stream · claude: a connection that ends without a final event is an error, not an answer
+ok 55 - stream · claude: a model that goes silent is stopped
+ok 56 - stream · claude: when the browser leaves, the model call is closed
+ok 57 - http: a failure before the first word is a real HTTP status, never 200
+ok 58 - http: a failure after the first word is an error event at the end
+ok 59 - http: blank lines inside the text cannot break the stream
+ok 60 - fallback: another provider can start the answer, but never continue it
+ok 61 - http: heartbeats keep a quiet stream alive
+ok 62 - a missing key fails fast at startup and names the variable
+ok 63 - every config problem is reported at once, without echoing values
+ok 64 - a Secret never prints its value: string, JSON or console
+ok 65 - describeConfig reports presence, never values
+ok 66 - POST /api/chat streams normalized SSE events
+ok 67 - POST /api/triage rejects a malformed body with 400
+ok 68 - GET /api/health reports configuration without leaking the key, and tags the request
+ok 69 - published prompt support-answer@1.txt has not changed
+ok 70 - published prompt support-answer@2.txt has not changed
+ok 71 - published prompt support-answer@3.txt has not changed
+ok 72 - published prompt ticket-triage@1.txt has not changed
+ok 73 - every snapshot still has its version: old versions are kept for rollback
+ok 74 - customer text cannot close its own section
+ok 75 - stable context comes first and the question comes last
+ok 76 - an unknown version fails at startup, not on the first customer
+ok 77 - configuration picks the version, and the result says which one was used
+ok 78 - claude tools · the same loop and the same tools answer a question
+ok 79 - claude tools · the model's message goes back unchanged, thinking block included, then our result
+ok 80 - claude tools · two calls get two results in one message
+ok 81 - claude tools · a call that failed is marked as an error, "not found" is a normal answer
+ok 82 - claude tools · number limits leave the schema and move into the description
+ok 83 - claude tools · so our own check still catches a limit of 500
+ok 84 - claude tools · calls run only after "tool_use", never after another reason
+ok 85 - claude tools · after 5 calls it has to answer: tool_choice none, and the tools are still listed
+ok 86 - claude tools · a request that breaks a rule is our bug: bad_request, and no retry
+ok 87 - claude tools · the quiet mistakes: no error, so only our own check finds them
+ok 88 - tools · the model gets strict schemas, and every tool field is required
+ok 89 - tools · our result goes back with the same call id, after everything that the model sent
+ok 90 - tools · two calls in one round get two results, in one new request
+ok 91 - tools · an unknown tool, bad arguments and broken JSON become results, and nothing runs
+ok 92 - tools · another customer's order looks exactly like one that does not exist
+ok 93 - tools · no result contains the customer id
+ok 94 - tools · a tool that breaks tells the model "failed", and no internal message
+ok 95 - tools · a tool that hangs is given up, and the model hears about it
+ok 96 - tools · a model that never stops asking is stopped after 5 calls, and has to answer
+ok 97 - tools · one round with 7 calls: 5 run, 2 are refused, all 7 get a result
+ok 98 - tools · an answer that was cut off never runs its calls
+ok 99 - tools · the whole answer has one deadline
+ok 100 - a valid structured result passes runtime validation
+ok 101 - model output that breaks the schema is rejected, not trusted
+ok 102 - empty and oversized tickets never reach the provider
+ok 103 - provider selection is backend config; the mock is asked for by name
+# tests 103
+# pass 103
+# fail 0

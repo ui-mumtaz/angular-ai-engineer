@@ -1,0 +1,10 @@
+OpenAI (live)
+  tools   get_order → ok
+  answer  Your order ORD-1042 for 5 extra seats is processing. It was placed on December 22, 2026, for $60.00 USD.
+  calls   2 model calls, finish=complete
+
+Claude (simulated answers)
+  tools   get_order → ok
+  answer  Your order for 5 extra seats is being processed.
+  calls   2 model calls, finish=complete
+

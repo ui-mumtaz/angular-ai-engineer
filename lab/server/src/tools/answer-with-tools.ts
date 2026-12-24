@@ -28,7 +28,7 @@ export async function answerWithTools(
       const room = maxCalls - trace.length;
       const done = await Promise.all(turn.calls.map(async (call, i) => {
         const started = performance.now();
-        const r = i < room ? await runTool(tools, call, { customerId, signal }, toolMs) : { outcome: 'over_limit' as const, result: { id: call.id, output: '{"error":"over_limit"}' } };
+        const r = i < room ? await runTool(tools, call, { customerId, signal }, toolMs) : { outcome: 'over_limit' as const, result: { id: call.id, output: '{"error":"over_limit"}', failed: true } };
         return { ...r, trace: { name: call.name, outcome: r.outcome, ms: Math.round(performance.now() - started) } };
       }));
       trace.push(...done.map((d) => d.trace));

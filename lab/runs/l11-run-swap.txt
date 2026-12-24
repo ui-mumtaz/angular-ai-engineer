@@ -1,0 +1,2 @@
+a round from Claude, sent to OpenAI (live): bad_request, HTTP 400
+the same question from the start (live): get_order
