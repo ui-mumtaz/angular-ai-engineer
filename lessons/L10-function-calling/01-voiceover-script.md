@@ -1,6 +1,6 @@
 # Lesson 10 voiceover script — OpenAI function calling and tool contracts
 
-Runs: `lab/runs/l10-*` (2026-12-24, gpt-6-luna, Responses API). Code: commit `33b5407`. The runaway model and the broken tools are fakes; everything else is live.
+Runs: `lab/runs/l10-*` (2026-12-24, gpt-6-luna, Responses API). Code: commit `0cf9f99`. The runaway model and the broken tools are fakes; everything else is live.
 
 ## Narration script
 
