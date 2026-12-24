@@ -1,0 +1,12 @@
+11 chunks, longest 575 characters
+ 149  (intro)  
+ 575  Where your data is stored > Data centers  
+ 287  Where your data is stored > Encryption  
+ 469  Where your data is stored > Backups  
+ 273  Access to your account > Passwords  
+ 257  Access to your account > Sessions  
+ 301  Access to your account > Access by our staff  
+ 322  Activity log  
+ 347  If something goes wrong > Report a problem  
+ 247  If something goes wrong > How we inform you  
+ 322  Deleting data  

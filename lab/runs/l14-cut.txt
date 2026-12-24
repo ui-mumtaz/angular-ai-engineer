@@ -1,0 +1,4 @@
+whole document            1 pieces   first 12/12   first three 12/12   cut through 0   sent 3849 characters
+every 1000 characters     4 pieces   first 10/12   first three 12/12   cut through 0   sent 2849 characters
+every 200 characters     20 pieces   first 10/12   first three 10/12   cut through 2   sent 600 characters
+headings and sentences   11 pieces   first 11/12   first three 12/12   cut through 0   sent 1060 characters

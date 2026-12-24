@@ -1,0 +1,7 @@
+How can my coworker join us?
+  0.59  Invite a colleague
+  0.88  How can my colleague join us?
+  0.68  How can my coworker leave us?
+  0.12  Download a receipt
+  0.10  The weather is nice today.
+  0.59  Wie kann mein Kollege mitmachen?

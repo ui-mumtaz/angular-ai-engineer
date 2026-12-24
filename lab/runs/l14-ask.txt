@@ -1,0 +1,17 @@
+question  How can my coworker join us?
+found     members.md#invite-a-colleague (0.50), sign-in.md#two-step-sign-in (0.32), members.md#remove-someone (0.28)
+outcome   answered
+answer    Go to Settings > Members > Invite and send your coworker an invitation. It’s valid for 7 days and uses one seat.
+source    Members and roles: Invite a colleague  "Open Settings, then Members, then Invite. The invitation is valid for 7 days. Each invitation uses one seat."
+
+question  Is anybody there on Sunday?
+found     support-hours.md#opening-hours (0.26), plans.md#extra-seats (0.19), support-hours.md#how-fast-we-answer (0.19)
+outcome   answered
+answer    No. Support answers Monday to Friday, from 9:00 to 17:00 Central European Time.
+source    Contact support: Opening hours  "Our support team answers Monday to Friday, from 9:00 to 17:00 Central European Time."
+
+question  What will the weather be like tomorrow?
+found     notifications.md#quiet-hours (0.18), support-hours.md#opening-hours (0.12), export.md#file-formats (0.12)
+outcome   not_found
+answer    I couldn't find that in our help pages. Would you like to ask a person?
+

@@ -1,0 +1,7 @@
+words                           ours    first 12/12   first three 12/12
+words                           theirs  first  1/12   first three  3/12
+meaning                         ours    first 12/12   first three 12/12
+meaning                         theirs  first  8/12   first three 11/12
+    missed: You said yes, but nothing is on my account yet. Why?
+meaning, text without headings  ours    first 12/12   first three 12/12
+meaning, text without headings  theirs  first  9/12   first three 11/12

@@ -10,6 +10,7 @@
     "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
     "start": "node --env-file-if-exists=.env --import tsx src/main.ts",
     "triage": "node --env-file-if-exists=.env --import tsx scripts/triage.ts",
+    "l14": "node --env-file-if-exists=.env --import tsx scripts/l14-meaning.ts",
     "l13": "node --env-file-if-exists=.env --import tsx scripts/l13-rag.ts",
     "l12": "node --env-file-if-exists=.env --import tsx scripts/l12-secure-tools.ts",
     "l11": "node --env-file-if-exists=.env --import tsx scripts/l11-claude-tools.ts",

@@ -1,0 +1,3 @@
+first run     25 passages, 827 tokens
+second run    nothing changed, 0 tokens
+one sentence  1 passage changed, 30 tokens

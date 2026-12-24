@@ -1,0 +1,5 @@
+0.50  members.md#invite-a-colleague      How can my coworker join us?
+0.26  support-hours.md#opening-hours     Is anybody there on Sunday?
+0.35  api.md#limits                      My script gets blocked when it is too fast.
+0.18  notifications.md#quiet-hours       What will the weather be like tomorrow?
+0.44  refunds.md#time-limit              Which refund limit does your competitor have?
