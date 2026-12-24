@@ -26,6 +26,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 8 | Angular AI chat interface with Signals and RxJS | `lessons/L08-angular-chat/` | `aa1eef3` | code and script done, video in production |
 | 9 | History, cancellation, retries, loading and error states | `lessons/L09-history-retries/` | `907ab50` | code and script done, video in production |
 | 10 | OpenAI function calling and tool contracts | `lessons/L10-function-calling/` | `0cf9f99` | code and script done, video in production |
+| 11 | Claude tool use and provider-specific behavior | `lessons/L11-claude-tools/` | `3ce6d8f` | code and script done, video in production |
 
 ## Quick start
 ```bash
