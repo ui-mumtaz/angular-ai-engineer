@@ -1,6 +1,6 @@
 # Packaging — Lesson 10: OpenAI function calling and tool contracts
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE10-Function-Calling.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE10-Function-Calling.mp4` (18:02)
 **Thumbnail:** `lessons/L10-function-calling/thumbnail/AAE10_thumb.png` (1280×720, from `t_l10.html`)
 **Thumbnail text:** "AI CAN'T RUN YOUR CODE" (the model only writes a request; our server runs the function)
 
@@ -37,7 +37,24 @@ What you'll see, from runs on 24 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 0cf9f99). Start with: npm run l10 -- runaway
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 "Please try again later"
+0:38 Lesson 10: function calling
+1:10 The model never runs your function
+2:01 What the model really sends
+2:31 The tool contract
+2:58 Strict mode, and its limits
+3:32 Descriptions: 72 of 72 against 65
+5:58 Running a call safely
+6:58 Every call needs a result
+7:31 What goes back to the model
+8:18 The loop
+9:39 A model that never stops
+11:20 Who's asking? Never ask the model
+12:56 What tools cost
+14:19 When you don't need a tool
+14:52 Tests and honest limits
+15:58 Mistakes, interview questions, challenge
+17:21 Recap and next: Claude tool use
 
 #OpenAI #FunctionCalling #TypeScript #Angular #AIEngineering
 
