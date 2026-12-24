@@ -1,0 +1,9 @@
+Before Lesson 9 (server code of commit 446ea57). Real SDK, fake network.
+--- short answers
+question  1   1 messages  HTTP 200
+question 11  21 messages  HTTP 400  {"code":"invalid","message":"Body must be { messages: [...] }","retryable":false}
+question 13  23 messages  HTTP 400  {"code":"invalid","message":"Body must be { messages: [...] }","retryable":false}
+--- one answer has 4,100 characters
+question  1   1 messages  HTTP 200
+question  2   3 messages  HTTP 400  {"code":"invalid","message":"Body must be { messages: [...] }","retryable":false}
+question  3   4 messages  HTTP 400  {"code":"invalid","message":"Body must be { messages: [...] }","retryable":false}

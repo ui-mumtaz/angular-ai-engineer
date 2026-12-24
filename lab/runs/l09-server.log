@@ -1,0 +1,5 @@
+[config] {"provider":"openai","fallback":"none","openai":{"key":"set","model":"gpt-6-luna"},"anthropic":{"key":"missing","model":"claude-haiku-5-5"},"prompt":"support-answer@3","port":3100}
+API on http://localhost:3100  provider=openai  model=gpt-6-luna
+[chat] provider=openai messages=2/2 first_text_ms=2214 deltas=1 total_ms=2335 end=stopped_by_browser status=- provider_request_id=req_362b81c38321448db693a94a597ed5d1
+[chat] provider=openai messages=2/2 first_text_ms=914 deltas=67 total_ms=1274 end=complete model=gpt-6-luna in=59 out=136 provider_request_id=req_01173ab49534455a85df5e28fdcc8b3f
+[http] id=0a70389f POST /api/chat status=200 ms=1277

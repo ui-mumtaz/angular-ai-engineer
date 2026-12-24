@@ -1,0 +1,29 @@
+ok 45 - recent: keeps everything that fits, and says when it does not
+ok 46 - recent: the last question stays, even when it is too long alone
+ok 47 - http: a long conversation goes on, and the browser learns that it was trimmed
+ok 48 - http: a question over 4000 characters, or no question at the end, is still refused
+# tests 81
+# pass 81
+# fail 0
+
+ ✓  client  src/app/chat-stream.service.spec.ts > what the browser says when the network fails > tells "never reached" from "lost in the middle" 19ms
+ ✓  client  src/app/chat-stream.service.spec.ts > what the browser says when the network fails > sends the newest 40 messages, and says that older ones are missing 4ms
+ ✓  client  src/app/chat/chat.spec.ts > message state (no Angular) > ends every answer in its own state, with a note when it is not complete 9ms
+ ✓  client  src/app/chat/chat.spec.ts > message state (no Angular) > never sends a stopped or failed answer to the model 2ms
+ ✓  client  src/app/chat/chat.spec.ts > message state (no Angular) > gives the screen reader one sentence while writing, and the result at the end 2ms
+ ✓  client  src/app/chat/chat.spec.ts > history and retries (no Angular) > offers another try only when it can help, and at most three in total 2ms
+ ✓  client  src/app/chat/chat.spec.ts > history and retries (no Angular) > says that it is slow, but only while nothing has arrived 1ms
+ ✓  client  src/app/chat/chat.spec.ts > history and retries (no Angular) > starts empty when the saved data is not what we expect 5ms
+ ✓  client  src/app/chat/chat.spec.ts > chat on the screen > sends with Enter, but not with Shift+Enter or while a keyboard is composing 257ms
+ ✓  client  src/app/chat/chat.spec.ts > chat on the screen > keeps the next draft while an answer is still coming 61ms
+ ✓  client  src/app/chat/chat.spec.ts > chat on the screen > stops the request, keeps the focus and the note, and leaves the half answer out of the next request 205ms
+ ✓  client  src/app/chat/chat.spec.ts > chat on the screen > changes the status text twice per answer, however many pieces arrive 519ms
+ ✓  client  src/app/chat/chat.spec.ts > chat on the screen > shows model text as text, never as HTML 52ms
+ ✓  client  src/app/chat/chat.spec.ts > chat on the screen > aborts the request when the user leaves the page 32ms
+ ✓  client  src/app/chat/chat.spec.ts > chat on the screen > remembers the conversation after a reload, and never shows a cut answer as running 91ms
+ ✓  client  src/app/chat/chat.spec.ts > chat on the screen > tries again with the same question, without the broken answer, and keeps the focus 104ms
+ ✓  client  src/app/chat/chat.spec.ts > chat on the screen > stops offering after three tries, and never offers when it cannot help 91ms
+ ✓  client  src/app/chat/chat.spec.ts > chat on the screen > New chat closes the running request and forgets everything 28ms
+ ✓  client  src/app/chat/chat.spec.ts > chat on the screen > keeps a question that is too long in the box, and says why 24ms
+ Test Files  2 passed (2)
+      Tests  19 passed (19)

@@ -1,0 +1,7 @@
+After Lesson 9. Real SDK, fake network. The browser's limit of 40 messages is applied by the Angular service, not by this script.
+--- short answers
+question  1   1 messages  HTTP 200
+question 20  39 messages  HTTP 200
+--- one answer has 4,100 characters
+question  1   1 messages  HTTP 200
+question  3   5 messages  HTTP 200

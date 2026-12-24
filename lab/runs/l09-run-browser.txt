@@ -1,0 +1,17 @@
+Lesson 9: the real page in one browser. 2026-12-24, gpt-6-luna, live answers. Checked by script, no screen reader.
+
+BEFORE (commit 446ea57, read from the code): the conversation lives only in memory, so a reload starts with an empty chat.
+
+AFTER
+1. API not running, first question
+   note: "The assistant can't be reached. Check your connection and try again."   button: Try again
+2. Second question, page reloaded while the answer was being written
+   server log: end=stopped_by_browser, deltas=1
+   after the reload: 4 messages, last note "The page was reloaded before this answer was complete.", Stop is off, button: Try again
+3. Try again
+   focus: question box    sent: 2 questions, no broken answer    result: complete, 67 pieces, still 4 messages on the page
+4. API stopped, one question, two clicks on Try again
+   try 1 and 2: button "Try again"
+   try 3: "... That was try 3. Please contact support."   no button
+5. New chat
+   0 messages, nothing left in sessionStorage, focus: question box

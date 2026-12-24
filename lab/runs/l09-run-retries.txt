@@ -1,0 +1,3 @@
+only the SDK retries             1 request  to our server  →  3 calls to the model
+the SDK and the browser retry    3 requests to our server  →  9 calls to the model
+nobody retries                   1 request  to our server  →  1 calls to the model

@@ -1,0 +1,4 @@
+complete  5 of 5 messages, 92 input tokens
+          "Your workspace is called **Bluebird**."
+trimmed   3 of 5 messages, 56 input tokens
+          "I can’t see your workspace name. You can find it in your workspace menu or under Settings."

@@ -3,14 +3,17 @@ import { z } from 'zod';
 import type { AiProvider } from '../ai/contract.js';
 import { triageTicket } from '../triage/triage.service.js';
 import { streamChat } from '../chat/chat.service.js';
+import { recent } from '../chat/recent.js';
 import { answerQuestion } from '../answer/answer.service.js';
 import { toHttp, toProviderError } from '../ai/provider-error.js';
 import type { describeConfig } from '../config.js';
 import { requestLog } from './request-log.js';
 import { sendStream } from './sse.js';
 
+/** Limits against abuse, not against long conversations: the browser sends its last 40 messages, and `recent` decides what the model sees. */
 const ChatBody = z.object({
-  messages: z.array(z.object({ role: z.enum(['user', 'assistant']), content: z.string().min(1).max(4000) })).min(1).max(20),
+  messages: z.array(z.object({ role: z.enum(['user', 'assistant']), content: z.string().min(1).max(20_000) })).min(1).max(40)
+    .refine((all) => all.at(-1)!.role === 'user' && all.at(-1)!.content.length <= 4000, 'the last message must be a question of up to 4000 characters'),
 });
 
 const startedAt = Date.now();
@@ -19,6 +22,7 @@ export function createApp(provider: AiProvider, config?: ReturnType<typeof descr
   const app = express();
   app.disable('x-powered-by');
   app.use(requestLog(log));
+  app.use('/api/chat', express.json({ limit: '1mb' })); // a conversation is bigger than one ticket
   app.use(express.json({ limit: '32kb' }));
 
   app.get('/api/health', (_req, res) => {
@@ -61,6 +65,7 @@ export function createApp(provider: AiProvider, config?: ReturnType<typeof descr
   app.post('/api/chat', async (req, res) => {
     const body = ChatBody.safeParse(req.body);
     if (!body.success) return res.status(400).json({ code: 'invalid', message: 'Body must be { messages: [...] }', retryable: false });
+    const { messages, trimmed } = recent(body.data.messages);
     const left = new AbortController();
     res.on('close', () => left.abort()); // the browser is gone: stop the model call too
 
@@ -68,20 +73,20 @@ export function createApp(provider: AiProvider, config?: ReturnType<typeof descr
     const ms = () => Math.round(performance.now() - started);
     let firstMs: number | undefined, deltas = 0, end = 'end=unknown';
     async function* counted() {
-      for await (const e of streamChat(provider, body.data!.messages, left.signal)) {
+      for await (const e of streamChat(provider, messages, left.signal)) {
         if (e.type === 'delta' && deltas++ === 0) firstMs = ms();
         if (e.type === 'done') end = `end=${e.finish} model=${e.model} in=${e.usage?.inputTokens ?? '-'} out=${e.usage?.outputTokens ?? '-'} provider_request_id=${e.providerRequestId ?? '-'}`;
         yield e;
       }
     }
     try {
-      await sendStream(res, counted(), left.signal);
+      await sendStream(res, counted(), left.signal, { trimmed });
     } catch (err) {
       const e = toProviderError(err, provider.name);
       end = `end=${left.signal.aborted ? 'stopped_by_browser' : e.kind} status=${e.status ?? '-'} provider_request_id=${e.providerRequestId ?? '-'}`;
     }
     // Metadata only: never log message content or keys.
-    console.log(`[chat] provider=${provider.name} first_text_ms=${firstMs ?? '-'} deltas=${deltas} total_ms=${ms()} ${end}`);
+    console.log(`[chat] provider=${provider.name} messages=${messages.length}/${body.data.messages.length} first_text_ms=${firstMs ?? '-'} deltas=${deltas} total_ms=${ms()} ${end}`);
   });
 
   return app;

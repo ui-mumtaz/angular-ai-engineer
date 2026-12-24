@@ -112,7 +112,7 @@ test('fallback: another provider can start the answer, but never continue it', a
 test('http: heartbeats keep a quiet stream alive', async () => {
   const { sendStream } = await import('../http/sse.js'); const { default: express } = await import('express');
   const slow = async function* (): AsyncGenerator<ModelEvent> { yield { type: 'delta', text: 'Hi' }; await new Promise((r) => setTimeout(r, 60)); yield { type: 'done', provider: 'openai', model: 'o', finish: 'complete' }; };
-  const server = express().get('/', (_q, res) => sendStream(res, slow(), never, 20)).listen(0);
+  const server = express().get('/', (_q, res) => sendStream(res, slow(), never, { heartbeatMs: 20 })).listen(0);
   await new Promise((r) => server.once('listening', r));
   try { assert.match(await (await fetch(`http://localhost:${(server.address() as AddressInfo).port}/`)).text(), /Hi.*\n\n(: still here\n\n)+event: done/); }
   finally { server.closeAllConnections(); server.close(); }
