@@ -30,6 +30,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 12 | Secure tools: permissions, safe repeats, audit log | `lessons/L12-secure-tools/` | `5820d6a` | code and script done, video in production |
 | 13 | RAG architecture: search, answer, checked citations | `lessons/L13-rag-architecture/` | `966afbf` | code and script done, video in production |
 | 14 | Chunks, metadata and embeddings: search by meaning | `lessons/L14-chunks-embeddings/` | `a6194be` | code and script done, video in production |
+| 15 | PostgreSQL and pgvector: a real home for the search | `lessons/L15-pgvector/` | `3e5ab02` | code and script done, video in production |
 
 ## Quick start
 ```bash
