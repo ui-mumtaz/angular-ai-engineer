@@ -67,7 +67,13 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 | 7 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE07-*.mp4 |
 | 8 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☐ | ☐ | lab at aa1eef3; voice done, video in production |
 | 9 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at 907ab50; scenes built; voice recorded by the author from `audio/RECORD-lesson-09.txt` |
-| 10–33 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | not started |
+| 10 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at 0cf9f99; scenes built; voice recorded by the author, word check running |
+| 11 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at 3ce6d8f; scenes built; voice recorded by the author, word check running |
+| 12 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at 5820d6a; scenes built; voice recorded by the author, word check running |
+| 13 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 966afbf; reading text ready |
+| 14 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at a6194be; reading text ready |
+| 15 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 3e5ab02; reading text ready |
+| 16–33 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | not started |
 | 34–36 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | blocked: PulseDesk repo |
 
 ### Decisions log
