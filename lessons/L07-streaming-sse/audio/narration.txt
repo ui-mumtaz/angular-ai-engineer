@@ -22,9 +22,9 @@ Why not a Web Socket? A Web Socket is a connection in both directions, and that'
 
 The browser has a built in reader for this, called Event Source. We don't use it here, for two reasons. It can only send a GET request, and our question belongs in the body of a POST. And when the connection breaks, it connects again by itself. For news, that's nice. For a model call, it could mean that you pay for the same question twice.
 
-So here's the path. The model sends pieces to our backend. The backend translates them, and passes them on to Angular. Angular puts them on the screen. That's three programs and two connections, and each of those connections can break by itself. Keep this picture in mind, because the rest of the lesson is about it.
+So here's the full picture. The model sends pieces to our backend. The backend translates them, and passes them on to Angular. Angular puts them on the screen. That's three programs and two connections, and each of those connections can break by itself. Keep this picture in mind, because the rest of the lesson is about it.
 
-First, the model side. Open A I and Clawed both stream, but with different events. Open A I sends a text delta, and at the end, response completed. Clawed starts a message, sends block deltas, then the reason why it stopped, and then message stop. Same idea, different words. You know this from lesson six.
+First, the model side. Open A I and Clawed both stream, but with different events. Open A I sends a text delta, and at the end, response completed. Clawed starts a message, sends the text in small pieces, then the reason why it stopped, and then message stop. Same idea, different words. You know this from lesson six.
 
 So our contract has only two events. Delta means: here's a piece of text. Done means: this was everything, and here's why the model stopped. And one rule makes it strong: every stream has exactly one done, at the end. If something goes wrong, the adapter throws an error. There's no third way.
 
@@ -34,7 +34,7 @@ The fix is one line after the loop. When the final event arrives, we return. So 
 
 Now our own backend. Here's another thing I found in my old code. With a wrong key, the browser got status two hundred, and an error message inside the stream. Every dashboard would have counted that as a success. Why did it happen? Because the server opened the stream first, and called the model after that.
 
-An H T T P status is sent once, at the very beginning. After that, you can't change it. So the trick is to wait. We don't send anything until the first event from the model has arrived. If the model fails before that, we can still answer with a real error status.
+An H T T P status is sent once, at the very beginning. After that, you can't change it. So the trick is to wait. We don't send anything until the first event from the model has arrived. If there's an error before that, we can still answer with a real error status.
 
 In the code, it looks like this. We go through the events. When the first one arrives, and the headers aren't sent yet, we send status two hundred and the headers. Then we write the event. If something fails, we ask the same question: are the headers out? If not, a normal error. If they are, one error event at the end of the stream.
 
@@ -70,7 +70,7 @@ Now the browser side. Here's the mistake I see most often. You read a piece from
 
 It can even be cut inside a character. An emoji is four bytes long. If the cut is in the middle, and you decode each part alone, you get these little question marks. The text decoder has a stream option for this. It keeps the first half, and waits for the rest.
 
-So the reader does three things. It decodes with the stream option. It adds the text to a buffer, and splits it at every empty line. And it puts the last part back, because it may not be complete. Then every full message is parsed. It's about twenty lines, and you write them once.
+So the reader does three things. It decodes with the stream option. It adds the text to a buffer, and cuts it at every empty line. And it puts the last part back, because it may not be complete. Then it reads every full message. It's about twenty lines, and you write them once.
 
 How do you test that? Cut the same stream into chunks of one byte. Then two bytes, then three, up to the whole thing in one piece. The same events must come out every time. This test needs no network, no browser, and no model. And it includes an emoji, and a few words in Hindi.
 
@@ -120,6 +120,6 @@ The checkpoint is in the course repository, with every run from today. Start wit
 
 Let's recap. Streaming makes the waiting shorter, not the model faster. Wait for the first event before you send a status. A stop has to reach the model. Limit the silence, on the server and in the browser. And every stream ends with a reason that the user can see.
 
-Next, lesson eight: the Angular chat interface. We'll take this stream and build a real chat around it, with signals, a clean state for every message, and a screen that also works well with a keyboard and a screen reader.
+Next, lesson eight: the Angular chat interface. We'll use this stream to build a real chat, with signals, a clean state for every message, and a screen that also works well with a keyboard and a screen reader.
 
 If this lesson helped you, give it a like, subscribe to A I Learning Stack, and ask your questions in the comments. I'll see you in lesson eight.

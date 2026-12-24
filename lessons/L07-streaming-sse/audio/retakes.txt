@@ -1,0 +1,11 @@
+So here's the full picture.
+
+Clawed starts a message, sends the text in small pieces, then the reason why it stopped, and then message stop.
+
+If there's an error before that, we can still answer with a real error status.
+
+It adds the text to a buffer, and cuts it at every empty line.
+
+Then it reads every full message.
+
+We'll use this stream to build a real chat, with signals, a clean state for every message, and a screen that also works well with a keyboard and a screen reader.

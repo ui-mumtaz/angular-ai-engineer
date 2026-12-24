@@ -302,7 +302,7 @@ log(bi, d, "before-key", "Real run · lab/runs/l07-run-before.txt · 401 faked",
 
 bi, d = S("status-once")
 body = (kick("The status is sent once, at the beginning", AM) + '<div style="margin-top:50px">' + flow("so", [("request", "from the browser", C), ("wait", "for the first event", AM), ("status", "200, or a real error", G), ("pieces", "and one ending", V)], 0, 385, 50) + '</div>')
-plain(bi, d, "status-once", body, flow_on("so", bi, ["An HTTP status is", "So the trick is", "We don't send anything", "If the model fails"], 0.5, 4))
+plain(bi, d, "status-once", body, flow_on("so", bi, ["An HTTP status is", "So the trick is", "We don't send anything", "If there's an error"], 0.5, 4))
 
 bi, d = S("send-code")
 code(bi, d, "send-code", "lab/server/src/http/sse.ts · real code, trimmed", "sse.ts", [
@@ -388,7 +388,7 @@ log(bi, d, "emoji", "Real run · lab/runs/l07-run-chunks.txt (shortened)", [
 bi, d = S("parser-code")
 code(bi, d, "parser-code", "lab/client/src/app/sse.ts · real code, trimmed", "sse.ts", [
     "buffer += decoder.decode(value, { stream: true });", "const frames = buffer.split('\\n\\n');", "buffer = frames.pop()!;  // may be incomplete", "for (const frame of frames) {", "  const data = frame.split('\\n').find((l) => l.startsWith('data: '));", "  if (data) yield JSON.parse(data.slice(6));", "}"],
-    "So the reader does", marks=[(0, "It decodes with", HC), (1, "and splits it at", HV), (2, "And it puts the last", HR), (5, "Then every full", HG)], fs=38)
+    "So the reader does", marks=[(0, "It decodes with", HC), (1, "and cuts it at", HV), (2, "And it puts the last", HR), (5, "Then it reads every", HG)], fs=38)
 
 bi, d = S("parser-test")
 code(bi, d, "parser-test", "lab/client/src/app/sse.spec.ts · real code, trimmed", "sse.spec.ts", [

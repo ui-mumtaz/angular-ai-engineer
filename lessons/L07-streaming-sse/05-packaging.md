@@ -1,6 +1,6 @@
 # Packaging — Lesson 7: Streaming with SSE, from the model to Angular
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE07-Streaming-SSE.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE07-Streaming-SSE.mp4` (18:25)
 **Thumbnail:** `lessons/L07-streaming-sse/thumbnail/AAE7_thumb.png` (1280×720, from `t_l07.html`)
 **Thumbnail text:** "HALF AN ANSWER" (simulated broken connection; the old app showed it as finished)
 
@@ -37,7 +37,25 @@ What you'll see, from runs on 23 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 4144faf). Start with: npm run l07 -- failures
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 Half an answer, status 200
+0:35 Lesson 7: streaming with SSE
+1:09 Why stream? 0.8 s against 5.1 s
+2:08 SSE in plain words
+2:42 Why not WebSocket or EventSource
+3:23 Model → backend → Angular
+4:04 Two events, one ending
+4:53 Status 200 for a wrong key, and the fix
+6:41 Headers, buffering and empty lines
+7:24 A stop button that stops the model
+8:53 Silence: idle limits, heartbeats, slow readers
+10:04 A network chunk is not an event
+11:13 The Angular service
+11:46 The break my browser never saw
+12:56 An ending for every case
+13:30 Backup provider, and when not to stream
+15:26 Logs, tests and limits
+16:15 Mistakes, interview questions, challenge
+17:46 Recap and next: the Angular chat
 
 #Angular #SSE #OpenAI #TypeScript #AIEngineering
 

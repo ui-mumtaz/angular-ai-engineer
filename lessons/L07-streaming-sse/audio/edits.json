@@ -1,0 +1,8 @@
+[
+ {"start": 210.50, "end": 211.64, "from": "retakes.wav", "slice": 0},
+ {"start": 240.20, "end": 245.44, "from": "retakes.wav", "slice": 1},
+ {"start": 332.48, "end": 337.12, "from": "retakes.wav", "slice": 2},
+ {"start": 665.95, "end": 669.04, "from": "retakes.wav", "slice": 3},
+ {"start": 672.74, "end": 674.08, "from": "retakes.wav", "slice": 4},
+ {"start": 1122.44, "end": 1131.32, "from": "retakes.wav", "slice": 5}
+]

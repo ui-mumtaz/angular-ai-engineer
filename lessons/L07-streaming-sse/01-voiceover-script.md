@@ -54,11 +54,11 @@ The browser has a built in reader for this, called EventSource. We don't use it 
 
 **[SCREEN: three-hops]**
 
-So here's the path. The model sends pieces to our backend. The backend translates them, and passes them on to Angular. Angular puts them on the screen. That's 3 programs and 2 connections, and each of those connections can break by itself. Keep this picture in mind, because the rest of the lesson is about it.
+So here's the full picture. The model sends pieces to our backend. The backend translates them, and passes them on to Angular. Angular puts them on the screen. That's 3 programs and 2 connections, and each of those connections can break by itself. Keep this picture in mind, because the rest of the lesson is about it.
 
 **[SCREEN: vendor-events]**
 
-First, the model side. OpenAI and Claude both stream, but with different events. OpenAI sends a text delta, and at the end, response completed. Claude starts a message, sends block deltas, then the reason why it stopped, and then message stop. Same idea, different words. You know this from lesson 6.
+First, the model side. OpenAI and Claude both stream, but with different events. OpenAI sends a text delta, and at the end, response completed. Claude starts a message, sends the text in small pieces, then the reason why it stopped, and then message stop. Same idea, different words. You know this from lesson 6.
 
 **[SCREEN: model-events]**
 
@@ -78,7 +78,7 @@ Now our own backend. Here's another thing I found in my old code. With a wrong k
 
 **[SCREEN: status-once]**
 
-An HTTP status is sent once, at the very beginning. After that, you can't change it. So the trick is to wait. We don't send anything until the first event from the model has arrived. If the model fails before that, we can still answer with a real error status.
+An HTTP status is sent once, at the very beginning. After that, you can't change it. So the trick is to wait. We don't send anything until the first event from the model has arrived. If there's an error before that, we can still answer with a real error status.
 
 **[SCREEN: send-code]**
 
@@ -150,7 +150,7 @@ It can even be cut inside a character. An emoji is 4 bytes long. If the cut is i
 
 **[SCREEN: parser-code]**
 
-So the reader does three things. It decodes with the stream option. It adds the text to a buffer, and splits it at every empty line. And it puts the last part back, because it may not be complete. Then every full message is parsed. It's about 20 lines, and you write them once.
+So the reader does three things. It decodes with the stream option. It adds the text to a buffer, and cuts it at every empty line. And it puts the last part back, because it may not be complete. Then it reads every full message. It's about 20 lines, and you write them once.
 
 **[SCREEN: parser-test]**
 
@@ -250,7 +250,7 @@ Let's recap. Streaming makes the waiting shorter, not the model faster. Wait for
 
 **[SCREEN: next]**
 
-Next, lesson 8: the Angular chat interface. We'll take this stream and build a real chat around it, with signals, a clean state for every message, and a screen that also works well with a keyboard and a screen reader.
+Next, lesson 8: the Angular chat interface. We'll use this stream to build a real chat, with signals, a clean state for every message, and a screen that also works well with a keyboard and a screen reader.
 
 **[SCREEN: brand-ending]**
 
