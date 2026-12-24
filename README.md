@@ -25,6 +25,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 7 | Streaming with SSE: model, backend, Angular | `lessons/L07-streaming-sse/` | `4144faf` | video done |
 | 8 | Angular AI chat interface with Signals and RxJS | `lessons/L08-angular-chat/` | `aa1eef3` | code and script done, video in production |
 | 9 | History, cancellation, retries, loading and error states | `lessons/L09-history-retries/` | `907ab50` | code and script done, video in production |
+| 10 | OpenAI function calling and tool contracts | `lessons/L10-function-calling/` | `33b5407` | code and script done, video in production |
 
 ## Quick start
 ```bash
