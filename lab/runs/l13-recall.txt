@@ -1,0 +1,11 @@
+ours    first 12/12   in the first three 12/12
+theirs  first 1/12   in the first three 3/12
+        missed: Can I still get my money back after three weeks?
+        missed: You said yes, but nothing is on my account yet. Why?
+        missed: I want to downgrade. From when do I pay less?
+        missed: If I leave, are my files gone?
+        missed: I can't log in any more.
+        missed: My mobile was stolen, and it had the authenticator app.
+        missed: How can my coworker join us?
+        missed: My script gets blocked when it is too fast.
+        missed: Is anybody there on Sunday?

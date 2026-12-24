@@ -1,0 +1,18 @@
+question  Can I still get my money back after three weeks?
+found     refunds.md#when-the-money-arrives (8.8), cancel.md#your-data-after-that (3.4)
+outcome   not_found
+answer    I couldn't find that in our help pages. Would you like to ask a person?
+tokens    289 in, 19 out
+
+question  How can my coworker join us?
+found     nothing
+outcome   no_match
+answer    I couldn't find that in our help pages. Would you like to ask a person?
+tokens    no model call
+
+question  Is anybody there on Sunday?
+found     nothing
+outcome   no_match
+answer    I couldn't find that in our help pages. Would you like to ask a person?
+tokens    no model call
+

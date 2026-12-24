@@ -1,0 +1,14 @@
+question  How long can I get a refund for a yearly plan?
+found     refunds.md#time-limit (6.4), refunds.md#who-can-ask (2.5), refunds.md#when-the-money-arrives (2.3)
+outcome   answered
+answer    A yearly plan can be refunded within 30 days of payment.
+source    Refunds: Time limit  "For yearly plans, the limit is 30 days."
+tokens    329 in, 51 out
+
+question  Who can turn off two-step sign-in if I lost my phone?
+found     sign-in.md#lost-phone (18.9), sign-in.md#two-step-sign-in (12.1), sign-in.md#forgotten-password (3.0)
+outcome   answered
+answer    An owner of the account can turn off two-step sign-in for you if you don’t have recovery codes.
+source    Sign-in: Lost phone  "If you don't have them, an owner of the account can turn off two-step sign-in for you."
+tokens    334 in, 70 out
+

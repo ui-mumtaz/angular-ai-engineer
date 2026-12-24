@@ -1,0 +1,2 @@
+question  How long can I get a refund for a yearly plan?
+answer    Refund windows depend on the service’s policy and your location, so I can’t confirm the timeframe without knowing which SaaS product you mean. Check its refund policy or tell me the product name, and I can help find the applicable window.

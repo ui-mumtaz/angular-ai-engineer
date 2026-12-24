@@ -1,0 +1,18 @@
+question  Does the Team plan have a phone hotline?
+found     sign-in.md#lost-phone (6.4), plans.md#what-each-plan-includes (3.3), plans.md#extra-seats (3.0)
+outcome   not_found
+answer    I couldn't find that in our help pages. Would you like to ask a person?
+tokens    338 in, 19 out
+
+question  Which refund limit does your competitor have?
+found     refunds.md#time-limit (5.4), sign-in.md#lost-phone (2.7), api.md#limits (2.5)
+outcome   not_found
+answer    I couldn't find that in our help pages. Would you like to ask a person?
+tokens    323 in, 19 out
+
+question  Bonjour!
+found     nothing
+outcome   no_match
+answer    I couldn't find that in our help pages. Would you like to ask a person?
+tokens    no model call
+
