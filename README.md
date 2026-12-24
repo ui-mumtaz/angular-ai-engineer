@@ -24,6 +24,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 6 | Provider abstraction: OpenAI first, Claude second | `lessons/L06-provider-abstraction/` | `4d5149b` | video done |
 | 7 | Streaming with SSE: model, backend, Angular | `lessons/L07-streaming-sse/` | `4144faf` | code and script done, video in production |
 | 8 | Angular AI chat interface with Signals and RxJS | `lessons/L08-angular-chat/` | `aa1eef3` | code and script done, video in production |
+| 9 | History, cancellation, retries, loading and error states | `lessons/L09-history-retries/` | `907ab50` | code and script done, video in production |
 
 ## Quick start
 ```bash
