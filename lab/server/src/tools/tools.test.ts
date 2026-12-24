@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import { z } from 'zod';
 import type { ToolCall } from '../ai/contract.js';
 import { OpenAiProvider } from '../ai/openai.provider.js';
@@ -22,6 +22,9 @@ function model(rounds: object[][], status = 'completed') {
   }) as unknown as typeof globalThis.fetch;
   return { sent, provider: new OpenAiProvider('o', 'test-key', { fetch, maxRetries: 0 }) };
 }
+// Timeout signals don't keep Node alive. A server has open connections for that, a test with a hanging tool has nothing.
+const alive = setInterval(() => {}, 1_000);
+after(() => clearInterval(alive));
 const ask = [{ role: 'user' as const, content: 'Where is ORD-1042?' }];
 const ctx = { customerId: 'cus_a', signal: new AbortController().signal };
 const call = (name: string, args: unknown): ToolCall => ({ id: 'c1', name, arguments: typeof args === 'string' ? args : JSON.stringify(args) });
