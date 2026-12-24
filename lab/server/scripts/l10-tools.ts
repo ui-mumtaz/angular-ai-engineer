@@ -7,11 +7,14 @@ import { loadConfig } from '../src/config.js';
 import { answerWithTools } from '../src/tools/answer-with-tools.js';
 import { getOrder, listOrders, orderTools } from '../src/tools/orders.js';
 import { defineTool, type Tool } from '../src/tools/tool.js';
+import { findUser } from '../src/tools/who.js';
+
+const anna = findUser('anna')!;
 
 const live = () => { const c = loadConfig(); return { p: new OpenAiProvider(c.OPENAI_MODEL, c.OPENAI_API_KEY!.reveal()), client: new OpenAI({ apiKey: c.OPENAI_API_KEY!.reveal() }), model: c.OPENAI_MODEL }; };
 const forModel = (t: Tool) => zodResponsesFunction({ name: t.name, description: t.description, parameters: t.input });
 async function ask(question: string, tools: readonly Tool[] = orderTools) {
-  const a = await answerWithTools(live().p, tools, 'cus_a', [{ role: 'user', content: question }]);
+  const a = await answerWithTools(live().p, tools, anna, [{ role: 'user', content: question }]);
   console.log(`question  ${question}`);
   console.log(`tools     ${a.trace.map((t) => `${t.name} → ${t.outcome}`).join(', ') || 'none'}`);
   console.log(`answer    ${a.text}`);
@@ -81,7 +84,7 @@ const runs: Record<string, () => Promise<void>> = {
         : [{ type: 'function_call', id: `fc_${n}`, call_id: `call_${n}`, name: 'list_orders', arguments: '{"limit":1}', status: 'completed' }];
       return Response.json({ id: 'r', object: 'response', model: 'o', status: 'completed', output, usage: { input_tokens: 1, output_tokens: 1 } });
     }) as unknown as typeof globalThis.fetch;
-    const a = await answerWithTools(new OpenAiProvider('o', 'test-key', { fetch, maxRetries: 0 }), orderTools, 'cus_a', [{ role: 'user', content: 'Hi' }]);
+    const a = await answerWithTools(new OpenAiProvider('o', 'test-key', { fetch, maxRetries: 0 }), orderTools, anna, [{ role: 'user', content: 'Hi' }]);
     console.log(`tool calls ${a.trace.length}, answer: ${JSON.stringify(a.text)}`);
   },
 };

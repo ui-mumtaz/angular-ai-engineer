@@ -1,0 +1,21 @@
+--- try 1, same request id
+anna asks   Please add 2 seats to our plan.
+offered    get_order, list_orders, add_seats
+tools      add_seats → ok
+answer     Added 2 seats to your plan. You now have 22 seats; the charge was $24.00 USD. The order number is ORD-1043.
+seats      20 → 22
+
+--- try 2, same request id
+anna asks   Please add 2 seats to our plan.
+offered    get_order, list_orders, add_seats
+tools      add_seats → ok
+answer     Added 2 seats to your plan. You now have 22 seats; the charge was $24.00 USD. The order number is ORD-1043.
+seats      22 → 22
+
+--- a new question, new request id
+anna asks   Please add 2 seats to our plan.
+offered    get_order, list_orders, add_seats
+tools      add_seats → ok
+answer     Added 2 seats to your plan. You now have 24 seats; the charge was $24.00. Order: ORD-1044.
+seats      22 → 24
+

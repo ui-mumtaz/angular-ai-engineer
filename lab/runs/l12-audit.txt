@@ -1,0 +1,4 @@
+{"requestId":"req-1","userId":"anna","customerId":"cus_a","tool":"add_seats","outcome":"ok","changes":true,"ref":"ORD-1043"}
+{"requestId":"req-1","userId":"anna","customerId":"cus_a","tool":"add_seats","outcome":"ok","changes":true,"repeated":true,"ref":"ORD-1043"}
+{"requestId":"req-2","userId":"ben","customerId":"cus_a","tool":"add_seats","outcome":"forbidden","changes":true}
+{"requestId":"req-3","userId":"cara","customerId":"cus_b","tool":"add_seats","outcome":"invalid_arguments","changes":true}

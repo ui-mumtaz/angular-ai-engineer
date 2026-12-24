@@ -1,0 +1,6 @@
+2     → ok                 {"order_id":"ORD-1043","seats_added":2,"seats_now":22,"total":"24.00 USD"}
+0     → invalid_arguments  {"error":"invalid_arguments","fields":["seats: Too small: expected number to be >=1"]}
+-3    → invalid_arguments  {"error":"invalid_arguments","fields":["seats: Too small: expected number to be >=1"]}
+1.5   → invalid_arguments  {"error":"invalid_arguments","fields":["seats: Invalid input: expected int, received number"]}
+500   → invalid_arguments  {"error":"invalid_arguments","fields":["seats: Too big: expected number to be <=5"]}
+"2"   → invalid_arguments  {"error":"invalid_arguments","fields":["seats: Invalid input: expected number, received string"]}

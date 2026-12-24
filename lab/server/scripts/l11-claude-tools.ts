@@ -12,13 +12,16 @@ import { answerWithTools } from '../src/tools/answer-with-tools.js';
 import { fakeClaude, findProblem, says, thinks, wants } from '../src/tools/fake-claude.js';
 import { listOrders, orderTools } from '../src/tools/orders.js';
 import { z } from 'zod';
+import { findUser } from '../src/tools/who.js';
+
+const anna = findUser('anna')!;
 
 const QUESTION = 'Where is my order ORD-1042?';
 const messages = [{ role: 'user' as const, content: QUESTION }];
 const openai = () => { const c = loadConfig(); return new OpenAiProvider(c.OPENAI_MODEL, c.OPENAI_API_KEY!.reveal(), { maxRetries: 0 }); };
 const scripted = () => fakeClaude([{ content: [thinks(), wants('get_order', { order_id: 'ORD-1042' })] }, { content: [says('Your order for 5 extra seats is being processed.')] }]);
 async function show(label: string, p: ToolProvider) {
-  const a = await answerWithTools(p, orderTools, 'cus_a', messages);
+  const a = await answerWithTools(p, orderTools, anna, messages);
   console.log(`${label}\n  tools   ${a.trace.map((t) => `${t.name} → ${t.outcome}`).join(', ') || 'none'}\n  answer  ${a.text}\n  calls   ${a.turns} model calls, finish=${a.finish}\n`);
 }
 const short = (s: string) => JSON.stringify(s.length > 44 ? s.slice(0, 44) + '…' : s);
@@ -28,7 +31,7 @@ const runs: Record<string, () => Promise<void>> = {
   async both() { await show('OpenAI (live)', openai()); await show('Claude (simulated answers)', scripted().provider); },
   /** What our adapter sends to Claude in the second request. */
   async wire() {
-    const c = scripted(); await answerWithTools(c.provider, orderTools, 'cus_a', messages);
+    const c = scripted(); await answerWithTools(c.provider, orderTools, anna, messages);
     for (const m of c.sent[1]!.messages) {
       console.log(m.role);
       for (const b of typeof m.content === 'string' ? [{ type: 'text', text: m.content }] : m.content) {
@@ -61,14 +64,14 @@ const runs: Record<string, () => Promise<void>> = {
   async stops() {
     for (const stop of ['tool_use', 'max_tokens', 'refusal', 'schema_enforcement_failed', 'pause_turn', 'a_reason_from_2027']) {
       const c = fakeClaude([{ content: [wants('get_order', { order_id: 'ORD-1042' })], stop }, { content: [says('Done.')] }]);
-      const a = await answerWithTools(c.provider, orderTools, 'cus_a', messages);
+      const a = await answerWithTools(c.provider, orderTools, anna, messages);
       console.log(`${stop.padEnd(28)}tools run: ${a.trace.length}   finish=${a.finish}`);
     }
   },
   async runaway() {
     let n = 0;
     const c = fakeClaude([...Array.from({ length: 5 }, () => ({ content: [wants('list_orders', { limit: 1 })] })), { content: [says('Here is what I know so far.')] }], (b) => console.log(`model call ${++n}   tool_choice=${b.tool_choice.type}`));
-    const a = await answerWithTools(c.provider, orderTools, 'cus_a', messages);
+    const a = await answerWithTools(c.provider, orderTools, anna, messages);
     console.log(`tool calls ${a.trace.length}, answer: ${JSON.stringify(a.text)}`);
   },
   /** The same schema with minimum and maximum, sent to OpenAI in strict mode. */

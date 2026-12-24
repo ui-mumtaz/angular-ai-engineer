@@ -1,0 +1,2 @@
+ben, add_seats → forbidden  {"error":"forbidden"}
+seats 20
