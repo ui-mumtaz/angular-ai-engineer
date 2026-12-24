@@ -14,7 +14,7 @@ This was my old component. A list of messages. A draft for the text that's still
 
 So I measured the old version in the browser, with real answers. I pressed stop with the keyboard. Before that, the focus was on the stop button. After that, it was on the body of the page. In the next request, the half answer was included. And the note was gone.
 
-These look like three different bugs, but two of them have the same cause. The half answer and the lost note both come from one decision: the message didn't know how it ended. It was only a role and some text. So the app couldn't know it either.
+These look like three different bugs, but two of them have the same cause. The half answer and the missing note both come from one decision: the message didn't know how it ended. It was only a role and some text. So the app couldn't know it either.
 
 Here's the fix. Every answer has a state. It's waiting, when we've asked, and nothing has come back yet. It's writing, while the text is arriving. And then it ends in exactly one way: complete, cut off by the length limit, blocked, unknown, stopped by the user, or failed.
 
@@ -26,7 +26,7 @@ Notice what's missing. There's no streaming flag any more, and there's no draft.
 
 How does an answer change? With one small function. It takes the old answer and one event, and it returns a new answer. A piece of text is added at the end. Done sets the state. An error sets the state to failed, and keeps the text that's already there.
 
-And here's my favorite line. Stop is an event too. When the user presses the button, the answer gets a stopped event, exactly like it gets a done from the server. So there's no special path for stop. And a special path is where bugs like to live.
+And here's my favorite line. Stop is an event too. When the user presses the button, the answer gets a stopped event, exactly like it gets a done from the server. So there's no special case for stop. And special cases are where bugs like to live.
 
 This function knows nothing about Angular, and nothing about the network. You give it two values, and you get one back. That's why the tests for it are so short. If you take only one idea from today, take this one: keep the rules of your chat outside of the component.
 
@@ -112,13 +112,13 @@ There are nine tests, and they all pass. Three are for the rules, without Angula
 
 And what don't I test? The colors, the exact place of a button, or the words of the model. Those change all the time, and a test for them only makes noise. I test the promises: what's sent, what's stopped, what's announced, and where the focus is.
 
-What did we not prove? I counted changes in the page, and that's not the same as listening. I haven't tested this with a real screen reader yet, and you should, before your users do. Every screen reader behaves a little differently. And I tested in one browser, with short answers.
+So what's still not tested? I counted changes in the page, and that's not the same as listening. I haven't tested this with a real screen reader yet, and you should, before your users do. Every screen reader behaves a little differently. And I tested in one browser, with short answers.
 
 You can do a first test in five minutes, with no extra software. Windows has Narrator, and a Mac has Voice Over. Turn it on, close your eyes, and ask your own chat a question. You'll learn more from that than from any checklist.
 
 These are the mistakes I'd look for in a review. A flag that repeats something you already know. A note that belongs to the whole chat, and not to a message. A button that disappears while it has the focus. A live region around text that's still being written. And half an answer in the history.
 
-Interview questions. Question one: when do you use signals, and when R X J S? Signals for the state that the template shows. R X J S for things that happen over time: streams, cancelling, and one after the other. In a chat, R X J S receives the events, and a signal holds the result.
+Interview questions. Question one: when do you use signals, and when do you use R X J S? Signals for the state that the template shows. R X J S for things that happen over time: streams, cancelling, and one after the other. In a chat, R X J S receives the events, and a signal holds the result.
 
 Question two: exhaust map or switch map, for sending a question? Exhaust map, because a second question must not cancel the answer that's running. Question three: how do you make a streaming answer accessible? Not with a live region around the text. With one status line that says when it starts, and what came out.
 
@@ -128,6 +128,6 @@ You'll find the checkpoint in the course repository. Go to the client folder, an
 
 Let's recap. Every message knows its own state. Signals hold what's true now, and R X J S handles what happens over time. Stop is an event like all the others. Nothing with the focus may disappear. And a screen reader needs two good sentences, not every word.
 
-Next, lesson nine: history, retries, and errors. What happens when you reload the page? When is it safe to try again? And how long can a conversation get, before it's too much for the model? We'll build on exactly this store.
+Next, lesson nine: history, re-tries, and errors. What happens when you reload the page? When is it safe to try again? And how long can a conversation get, before it's too much for the model? We'll build on exactly this store.
 
 If this lesson helped you, give it a like, subscribe to A I Learning Stack, and ask your questions in the comments. I'll see you in lesson nine.

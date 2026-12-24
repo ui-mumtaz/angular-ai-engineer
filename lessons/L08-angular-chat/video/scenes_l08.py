@@ -251,7 +251,7 @@ bi, d = S("root-cause")
 body = (kick("Two bugs, one cause", R) + '<div style="display:flex;gap:30px;margin-top:44px">' + card("rc-0", "The half answer was sent", "", R, 780, "") + card("rc-1", "The note was lost", "", R, 780, "") + '</div>'
         + f'<div id="rc-m" class="panel mono" style="margin-top:44px;padding:28px 36px;font-size:44px;border-color:{AM};width:1590px">{{ role, content }}</div>'
         + f'<div id="rc-n" style="margin-top:36px">{note("rc-nn", "the message doesn’t know how it ended", AM, fs=44)}</div>')
-plain(bi, d, "root-cause", body, seq(bi, [("#rc-0", "The half answer and"), ("#rc-1", "the lost note"), ("#rc-n", "the message didn't know"), ("#rc-m", "It was only a")], 4, 2))
+plain(bi, d, "root-cause", body, seq(bi, [("#rc-0", "The half answer and"), ("#rc-1", "the missing note"), ("#rc-n", "the message didn't know"), ("#rc-m", "It was only a")], 4, 2))
 
 # ── message state ─────────────────────────────────────────────────────────────
 bi, d = S("state-list")

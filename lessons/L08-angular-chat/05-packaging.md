@@ -1,6 +1,6 @@
 # Packaging — Lesson 8: The Angular AI chat interface with Signals and RxJS
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE08-Angular-Chat.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE08-Angular-Chat.mp4` (18:26)
 **Thumbnail:** `lessons/L08-angular-chat/thumbnail/AAE8_thumb.png` (1280×720, from `t_l08.html`)
 **Thumbnail text:** "STOP BROKE MY CHAT" (three measured bugs in the old version)
 
@@ -33,7 +33,25 @@ What you'll see, from runs on 23 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint aa1eef3). Start with: cd lab/client, npm test
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 Stop, and a half answer goes back to the model
+0:33 Lesson 8: the Angular chat interface
+1:25 The old version, measured
+2:16 A state for every message
+3:26 One function: answer + event
+4:36 What may the model see?
+5:31 Signals or RxJS?
+6:20 The chat store: exhaustMap, takeWhile, stop
+8:06 The component, and track by ID
+8:37 64 pieces, 16 updates: no buffer needed
+9:22 Model text, Markdown and safety
+10:13 Keyboard: Enter, Escape, Hindi and Japanese
+11:16 The lost focus, and the fix
+12:10 Screen readers: 2 announcements, not 17
+14:05 Before and after
+14:41 Tests without a model
+15:43 What we did not prove
+16:17 Mistakes, interview questions, challenge
+17:43 Recap and next: history and retries
 
 #Angular #RxJS #Accessibility #TypeScript #AIEngineering
 

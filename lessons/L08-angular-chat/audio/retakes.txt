@@ -1,0 +1,9 @@
+The half answer and the missing note both come from one decision: the message didn't know how it ended.
+
+So there's no special case for stop. And special cases are where bugs like to live.
+
+So what's still not tested? I counted changes in the page, and that's not the same as listening.
+
+Question one: when do you use signals, and when do you use R X J S? Signals for the state that the template shows.
+
+Next, lesson nine: history, re-tries, and errors.

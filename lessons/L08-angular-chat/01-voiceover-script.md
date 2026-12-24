@@ -38,7 +38,7 @@ So I measured the old version in the browser, with real answers. I pressed stop 
 
 **[SCREEN: root-cause]**
 
-These look like three different bugs, but two of them have the same cause. The half answer and the lost note both come from one decision: the message didn't know how it ended. It was only a role and some text. So the app couldn't know it either.
+These look like three different bugs, but two of them have the same cause. The half answer and the missing note both come from one decision: the message didn't know how it ended. It was only a role and some text. So the app couldn't know it either.
 
 **[SCREEN: state-list]**
 
@@ -62,7 +62,7 @@ How does an answer change? With one small function. It takes the old answer and 
 
 **[SCREEN: stop-event]**
 
-And here's my favorite line. Stop is an event too. When the user presses the button, the answer gets a stopped event, exactly like it gets a done from the server. So there's no special path for stop. And a special path is where bugs like to live.
+And here's my favorite line. Stop is an event too. When the user presses the button, the answer gets a stopped event, exactly like it gets a done from the server. So there's no special case for stop. And special cases are where bugs like to live.
 
 **[SCREEN: pure]**
 
@@ -234,7 +234,7 @@ And what don't I test? The colors, the exact place of a button, or the words of 
 
 **[SCREEN: honest-limits]**
 
-What did we not prove? I counted changes in the page, and that's not the same as listening. I haven't tested this with a real screen reader yet, and you should, before your users do. Every screen reader behaves a little differently. And I tested in one browser, with short answers.
+So what's still not tested? I counted changes in the page, and that's not the same as listening. I haven't tested this with a real screen reader yet, and you should, before your users do. Every screen reader behaves a little differently. And I tested in one browser, with short answers.
 
 **[SCREEN: try-it]**
 
@@ -246,7 +246,7 @@ These are the mistakes I'd look for in a review. A flag that repeats something y
 
 **[SCREEN: interview-1]**
 
-Interview questions. Question one: when do you use signals, and when RxJS? Signals for the state that the template shows. RxJS for things that happen over time: streams, cancelling, and one after the other. In a chat, RxJS receives the events, and a signal holds the result.
+Interview questions. Question one: when do you use signals, and when do you use RxJS? Signals for the state that the template shows. RxJS for things that happen over time: streams, cancelling, and one after the other. In a chat, RxJS receives the events, and a signal holds the result.
 
 **[SCREEN: interview-2]**
 
