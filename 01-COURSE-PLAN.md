@@ -72,7 +72,7 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 | 12 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at 5820d6a; scenes built; voice recorded by the author, word check running |
 | 13 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at 966afbf; scenes built; voice recorded by the author, word check running |
 | 14 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at a6194be; scenes built; voice recorded by the author, word check running |
-| 15 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 3e5ab02; reading text ready |
+| 15 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at 3e5ab02; scenes, notes and package built; waiting for the voice recording |
 | 16–33 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | not started |
 | 34–36 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | blocked: PulseDesk repo |
 
