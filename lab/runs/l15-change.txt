@@ -1,0 +1,4 @@
+nothing changed   11 documents, 0 changed, 0 tokens paid
+one sentence      11 documents, 1 changed, 138 tokens paid
+in the database   A charge can be refunded within 14 days of the payment. For yearly plans, the limit is 45 days.
+changed back      11 documents, 1 changed, 138 tokens paid

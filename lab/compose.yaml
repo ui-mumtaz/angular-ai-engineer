@@ -1,0 +1,17 @@
+# The course database. Start: docker compose up -d --wait    Stop: docker compose stop    Delete all data: docker compose down --volumes
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg18   # PostgreSQL 18 with the pgvector extension; a fixed version, never "latest"
+    environment:
+      POSTGRES_USER: course
+      POSTGRES_PASSWORD: localdev   # only for this computer: the port below is not reachable from the network
+      POSTGRES_DB: course
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["db:/var/lib/postgresql"]   # the data survives a new container
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U course -d course"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  db:

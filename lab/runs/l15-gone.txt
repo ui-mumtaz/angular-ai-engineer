@@ -1,0 +1,3 @@
+passages of refunds.md       4
+after deleting the document  0
+after rollback               4

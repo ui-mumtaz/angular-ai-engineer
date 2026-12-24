@@ -1,0 +1,2 @@
+11 documents, 0 changed, 0 tokens paid
+{ documents: 11, passages: 36 }

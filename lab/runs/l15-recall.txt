@@ -1,0 +1,4 @@
+ours    first 12/12   first three 12/12
+theirs  first 8/12   first three 10/12
+    missed: You said yes, but nothing is on my account yet. Why?  → security-handbook.md#access-to-your-account/access-by-our-staff
+    missed: If I leave, are my files gone?  → security-handbook.md#deleting-data

@@ -1,0 +1,5 @@
+20,000 rows, no index          median 32.0 ms   exact
+building the index             8.4 s
+with index, ef_search 10       median 3.9 ms   180 of 200 true neighbors
+with index, ef_search 40       median 4.9 ms   200 of 200 true neighbors
+with index, ef_search 200      median 12.4 ms   200 of 200 true neighbors

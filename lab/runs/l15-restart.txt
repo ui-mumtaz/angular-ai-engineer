@@ -1,0 +1,4 @@
+ Network lab_default Removing 
+ Network lab_default Removed 
+ Container lab-db-1 Waiting 
+ Container lab-db-1 Healthy 
