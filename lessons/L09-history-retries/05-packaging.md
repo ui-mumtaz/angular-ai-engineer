@@ -1,6 +1,6 @@
 # Packaging — Lesson 9: History, cancellation, retries, loading and error states
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE09-History-Retries.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE09-History-Retries.mp4` (18:02)
 **Thumbnail:** `lessons/L09-history-retries/thumbnail/AAE9_thumb.png` (1280×720, from `t_l09.html`)
 **Thumbnail text:** "QUESTION 11 KILLED IT" (real run: questions 1 to 10 fine, 11 gives HTTP 400)
 
@@ -35,7 +35,25 @@ What you'll see, from runs on 24 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 907ab50). Start with: npm run l09 -- long
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 Question 11 kills the chat
+0:31 Lesson 9: history, retries and errors
+1:19 What went wrong: two hidden limits
+2:29 Why every call sends everything again
+3:03 Keep the newest part
+3:53 What the model forgets
+4:43 Limits that fit real people
+5:55 Reload: where does the chat live?
+6:45 Save and load, safely
+7:37 The answer that thinks forever
+8:27 Try again: when, who, how often
+9:18 One click, 9 calls
+10:28 The code for a safe second try
+11:49 Waiting: after 8 seconds
+12:56 Errors that say what to do
+14:26 New chat, and four ways to cancel
+14:58 Tests and honest limits
+16:02 Mistakes, interview questions, challenge
+17:22 Recap and next: function calling
 
 #Angular #OpenAI #TypeScript #UX #AIEngineering
 
