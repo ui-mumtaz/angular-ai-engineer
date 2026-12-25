@@ -1,7 +1,16 @@
 # Scenes for Lesson 21 "Reliable agents: saved runs, crashes, budgets, and memory".
 # Runs: lab/runs/l21-* (2026-12-25), PostgreSQL 18, demo data. Code: commit 92b2f4f (trimmed).
 exec(open("common.py", encoding="utf-8").read())
-LEAD = {}
+LEAD = {  # large heading while the first item is still to come
+    "steps-run": "And this is a saved run",
+    "two-run": "Two servers ask at the same moment",
+    "poison": "What if the run itself is the reason?",
+    "unknown-again": "Lesson 12 had a word for that",
+    "half-run": "The experiment from the beginning",
+    "half-fix": "Now our code looks at the results",
+    "memory-run": "I tested it with the real model",
+    "memory-cara": "The same question, as Cara",
+}
 
 CR("cold-crash", "Real run · lab/runs/l21-half.txt", R, [("Our agent sends a refund request", "", C, "1", "Our agent sends a"), ("In that second, the server dies", "nobody wrote down that the request went out", R, "✗", "the server dies The"), ("A new server finds half a run", "", V, "2", "Now a new server"), ("Send it again? Or say nothing?", "", AM, "?", "Send the request again")])
 SC("cold-lie", "Live · lab/runs/l21-half-first.txt", R, [("note", "we told the model: unknown_result, it may have worked", "We told the model"), ("bot", "I've sent your refund request …", "I've sent your refund"), ("bad", "by luck, it was true. But nobody knew that", "By luck it was")])

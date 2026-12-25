@@ -1,6 +1,6 @@
 # Packaging — Lesson 18: Who may see what, checked citations, and a RAG evaluation
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE18-Permissions-RAG-Evals.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE18-Permissions-RAG-Evals.mp4` (19:21)
 **Thumbnail:** `lessons/L18-permissions-rag-evals/thumbnail/AAE18_thumb.png` (1280×720, from `t_l18.html`)
 **Thumbnail text:** "MY AI LEAKED A SECRET" (real run with the rule removed: `lab/runs/l18-eval-open-prompt1.txt`)
 
@@ -33,7 +33,22 @@ What you'll see, from live runs on 25 December 2026, with two invented companies
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint dec757c). Start without a key: npm run l18 -- doors
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 Another customer in the answer
+0:38 Lesson 18: permissions and evaluation
+1:08 Four people, four kinds of documents
+1:43 Can a prompt keep a secret?
+2:52 Every document gets an owner
+4:20 One rule, in one place
+4:53 After the search is too late
+5:56 Who is asking?
+7:24 The other doors
+9:46 A real quote, a wrong number
+11:10 20 questions for the complete path
+13:08 19 of 20, and why
+14:18 Without the rule: 14 leaks
+15:31 Cost, size, a second lock
+17:15 Mistakes, interview questions, challenge
+18:39 Recap and next: agents
 
 #RAG #AISecurity #PostgreSQL #TypeScript #AIEngineering
 

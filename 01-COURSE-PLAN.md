@@ -75,11 +75,11 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 | 15 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE15-*.mp4 |
 | 16 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE16-*.mp4 |
 | 17 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE17-*.mp4 |
-| 18 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☐ | ☐ | lab at dec757c; voice recorded and checked, slides timed, render queued |
-| 19 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 9bd2900; voice recorded 2026-12-25, word check running |
-| 20 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 142c580; voice recorded 2026-12-25, word check running |
-| 21 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 92b2f4f; voice recorded 2026-12-25, word check running |
-| 22 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at cb47bc8; voice recorded 2026-12-25, word check running |
+| 18 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE18-*.mp4 |
+| 19 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at 9bd2900; voice recorded 2026-12-25, word check passed, render queued |
+| 20 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at 142c580; voice recorded 2026-12-25, word check passed, render queued |
+| 21 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at 92b2f4f; voice recorded 2026-12-25, word check passed, render queued |
+| 22 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at cb47bc8; voice recorded 2026-12-25, word check passed, render queued |
 | 23 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at e171fd1; voice recorded 2026-12-25, word check running |
 | 24 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 359614a; voice recorded 2026-12-25, word check running |
 | 25 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 1e71657; voice recorded 2026-12-25, word check running |

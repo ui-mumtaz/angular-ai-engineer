@@ -1,7 +1,18 @@
 # Scenes for Lesson 22 "MCP architecture: hosts, clients, servers, and what goes over the wire".
 # Runs: lab/runs/l22-* (2026-12-25), @modelcontextprotocol/server-filesystem 2.5.0. Code: commit cb47bc8 (trimmed).
 exec(open("common.py", encoding="utf-8").read())
-LEAD = {}
+LEAD = {  # large heading while the first item is still to come
+    "cold-price": "And the other side of it: the price",
+    "problem-tools": "Let’s start with the problem",
+    "list-title": "Which tools do you have?",
+    "hints": "Each tool can also have hints",
+    "circle": "The run from the beginning",
+    "circle-numbers": "And then it had what it needed",
+    "two-errors": "Two mistakes on purpose",
+    "delete-title": "What if it really wants to delete a file?",
+    "delete-ask": "The same message again, with one difference",
+    "delete-answer": "Then my program answers",
+}
 
 SC("cold-ask", "Live · lab/runs/l22-ask.txt", C, [("user", "How long can I get a refund for a yearly plan?", "how long can I"), ("bot", "You can request a refund for a yearly plan within 30 days of the charge.", "and answered 30 days"), ("ok", "the tools come from a program that other people wrote", "They come from a")])
 BR("cold-price", "Live · lab/runs/l22-cost.txt · input tokens", R, [("my question", 18, C, "18", "my short question grows"), ("+ all 18 tools", 2774, R, "2,774", "to 2,774 Before anybody")], 2774, w=860, lab=330, foot=("how it works · what it costs · who's responsible", G, "So today we look"))
