@@ -1,6 +1,6 @@
 # Packaging — Lesson 13: RAG architecture: search first, then answer, then prove it
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE13-RAG-Architecture.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE13-RAG-Architecture.mp4` (18:43)
 **Thumbnail:** `lessons/L13-rag-architecture/thumbnail/AAE13_thumb.png` (1280×720, from `t_l13.html`)
 **Thumbnail text:** "MAKE YOUR AI PROVE IT"
 
@@ -34,7 +34,24 @@ What you'll see, from runs on 24 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 966afbf). Start with: npm run l13 -- search
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 The model without our documents
+0:32 Lesson 13: RAG architecture
+1:04 An open book exam
+2:08 Two halves: prepare and answer
+3:14 Documents and passages
+5:08 The word search
+6:44 The prompt and the schema
+8:35 Check the proof
+9:35 A model that lies
+10:26 Four outcomes
+11:35 One sentence changes
+12:36 Test the search on its own
+13:17 Real people: 3 out of 12
+14:33 When an answer is bad
+15:22 RAG or a tool?
+16:08 Tests and the whole path
+16:42 Mistakes, interview questions, challenge
+18:04 Recap and next: embeddings
 
 #RAG #AIEngineering #TypeScript #Angular #LLM
 
