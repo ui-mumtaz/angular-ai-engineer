@@ -18,7 +18,7 @@ And maybe you're thinking: wait, didn't we build that in lesson 10? The model as
 
 But before we build it, let's talk about when you shouldn't. I think that's the more important question. Because an agent costs more, it's slower, and it's harder to test. You should get something for that.
 
-Here's a question that we know well. Where is my order, O R D 1042? There's no puzzle in it. Read the number, load the order, write a sentence. I know the steps before the customer has finished typing. So I built it both ways, and compared them.
+Here's a question that we know well. Where is my order, number 1042? There's no puzzle in it. Read the number, load the order, write a sentence. I know the steps before the customer has finished typing. So I built it both ways, and compared them.
 
 With fixed steps, it's one model call, and 73 input tokens. The agent needs two calls, and 469 input tokens. That's more than six times as much, for the same answer. The fixed steps took 1.1 seconds, and the agent took 1.6. These are averages of only five runs, but the direction is clear.
 

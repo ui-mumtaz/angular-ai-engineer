@@ -46,7 +46,7 @@ But before we build it, let's talk about when you shouldn't. I think that's the 
 
 **[SCREEN: simple-question]**
 
-Here's a question that we know well. Where is my order, O R D 1042? There's no puzzle in it. Read the number, load the order, write a sentence. I know the steps before the customer has finished typing. So I built it both ways, and compared them.
+Here's a question that we know well. Where is my order, number 1042? There's no puzzle in it. Read the number, load the order, write a sentence. I know the steps before the customer has finished typing. So I built it both ways, and compared them.
 
 **[SCREEN: simple-run]**
 
