@@ -4,7 +4,12 @@ import type { Permission, Who } from '../tools/who.js';
 import { checkPassword, NOBODY } from './password.js';
 
 export const IDLE_MINUTES = 30, MAX_HOURS = 8;
-const KNOWN: ReadonlySet<string> = new Set<Permission>(['orders:read', 'seats:add', 'messages:read', 'refunds:request', 'refunds:approve']);
+/** A new permission has to be in here, too. If it's missing, TypeScript says so, and nobody loses a right without a word. */
+const ALL: Record<Permission, true> = {
+  'orders:read': true, 'seats:add': true, 'docs:write': true, 'docs:staff': true, 'exports:read': true, 'help:read': true,
+  'handover:create': true, 'history:read': true, 'messages:read': true, 'refunds:request': true, 'refunds:approve': true,
+};
+const KNOWN: ReadonlySet<string> = new Set(Object.keys(ALL));
 export interface SignedIn extends Who { name: string }
 
 /** The token is long and random, so a fast hash is enough here. A password is neither, so it needs the slow one. */

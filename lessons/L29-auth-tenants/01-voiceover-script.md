@@ -154,7 +154,7 @@ One honest warning about our lab. If there's no database address, the server sta
 
 **[SCREEN: tenant-title]**
 
-The door is ready. Now to the walls between the apartments. Anna works for Alpine Tools. Cara works for Bluebird Studio. Both are real users, with a correct password, and a valid session. So for Cara, being signed in isn't enough. She may still only see her own orders.
+The door is ready. Now to the walls between the apartments. Anna works for Alder Studio. Cara works for Birch Logistics. Both are real users, with a correct password, and a valid session. So for Cara, being signed in isn't enough. She may still only see her own orders.
 
 **[SCREEN: idor]**
 

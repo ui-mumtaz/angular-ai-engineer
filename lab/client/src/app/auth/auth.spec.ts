@@ -17,7 +17,7 @@ describe('signing in and out', () => {
   });
   afterEach(() => { vi.unstubAllGlobals(); el.remove(); });
   const input = (id: string) => el.querySelector<HTMLInputElement>(`#${id}`)!;
-  const send = async () => { input('email').value = 'anna@alpine.example'; input('password').value = 'demo'; el.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true })); await vi.waitFor(() => expect(el.textContent).not.toContain('Checking')); await fixture.whenStable(); };
+  const send = async () => { input('email').value = 'anna@alder.example'; input('password').value = 'demo'; el.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true })); await vi.waitFor(() => expect(el.textContent).not.toContain('Checking')); await fixture.whenStable(); };
 
   it('goes to the start page, and knows the name and the permissions', async () => {
     vi.stubGlobal('fetch', reply(200, anna)); await send();
@@ -26,7 +26,7 @@ describe('signing in and out', () => {
   it('a wrong password: shows the sentence, keeps the address, clears the password and puts the focus there', async () => {
     vi.stubGlobal('fetch', reply(401, { message: 'The email address or the password is wrong.' })); await send();
     expect(el.querySelector('[role=alert]')!.textContent).toContain('is wrong');
-    expect([input('email').value, input('password').value]).toEqual(['anna@alpine.example', '']);
+    expect([input('email').value, input('password').value]).toEqual(['anna@alder.example', '']);
     expect(document.activeElement).toBe(input('password')); expect(went).toEqual([]);
   });
   it('signing out removes the saved conversation', async () => {

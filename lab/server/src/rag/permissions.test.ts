@@ -9,6 +9,8 @@ import type { Hit } from './retriever.js';
 test('a number in the answer has to be in the proof', () => {
   assert.deepEqual(unprovenNumbers('You have 90 days.', 'the limit is 30 days'), ['90']);
   assert.deepEqual(unprovenNumbers('Up to 10,000 rows, within 4 hours, 99.5%.', 'Up to 10000 rows. Within four working hours. 99.5 percent.'), []);
+  assert.deepEqual(unprovenNumbers('It costs 380 USD, or 1,557.', 'Training: 380.00. Sum: 1,557.00'), []);
+  assert.deepEqual(unprovenNumbers('It costs 45 USD.', 'Price: 45.50'), ['45']);
   assert.deepEqual(unprovenNumbers('After 21 days, no. The limit is 14 days.', 'within 14 days', 'Can I get a refund after 21 days?'), []);
 });
 test('a real quote next to a wrong number is not shown', async () => {

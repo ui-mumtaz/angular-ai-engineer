@@ -1,26 +1,74 @@
 new migrations [
   '001_passages.sql',
   '002_passages_hnsw.sql',
+  '010_document_details.sql',
+  '011_passages_words.sql',
+  '012_document_owner.sql',
+  '020_agent_runs.sql',
   '050_accounts.sql',
-  '051_orders.sql'
+  '051_orders.sql',
+  '052_approvals.sql'
 ]
 [
   {
     id: 'anna',
     customer_id: 'cus_a',
-    email: 'anna@alpine.example',
-    can: [ 'orders:read', 'seats:add', 'messages:read' ]
+    email: 'anna@alder.example',
+    can: [
+      'orders:read',
+      'seats:add',
+      'messages:read',
+      'refunds:request',
+      'docs:write',
+      'exports:read',
+      'help:read',
+      'handover:create',
+      'history:read'
+    ]
   },
   {
     id: 'ben',
     customer_id: 'cus_a',
-    email: 'ben@alpine.example',
-    can: [ 'orders:read' ]
+    email: 'ben@alder.example',
+    can: [
+      'orders:read',
+      'exports:read',
+      'help:read',
+      'handover:create',
+      'history:read'
+    ]
   },
   {
     id: 'cara',
     customer_id: 'cus_b',
-    email: 'cara@bluebird.example',
-    can: [ 'orders:read', 'seats:add' ]
+    email: 'cara@birch.example',
+    can: [
+      'orders:read',
+      'seats:add',
+      'refunds:request',
+      'docs:write',
+      'exports:read',
+      'help:read',
+      'handover:create',
+      'history:read'
+    ]
+  },
+  {
+    id: 'dana',
+    customer_id: 'cus_team',
+    email: 'dana@acme-desk.example',
+    can: [
+      'orders:read',
+      'refunds:request',
+      'refunds:approve',
+      'docs:write',
+      'docs:staff'
+    ]
+  },
+  {
+    id: 'eli',
+    customer_id: 'cus_team',
+    email: 'eli@acme-desk.example',
+    can: [ 'orders:read', 'refunds:approve', 'docs:write', 'docs:staff' ]
   }
 ]

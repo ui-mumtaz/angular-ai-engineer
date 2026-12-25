@@ -36,7 +36,7 @@ test('a request changes nothing about the money, and the amount comes from the o
   const id = await ask();
   assert.equal(await paid(), 0);
   const [a] = await approvals.list(dana);
-  assert.deepEqual([a!.id, a!.status, a!.amountCents, a!.customer, a!.item], [id, 'waiting', 6000, 'Alpine Tools', '5 extra seats']);
+  assert.deepEqual([a!.id, a!.status, a!.amountCents, a!.customer, a!.item], [id, 'waiting', 6000, 'Alder Studio', '5 extra seats']);
 });
 test('the whole way: request, approval by a person, one refund, and a history that says who', async () => {
   const id = await ask();

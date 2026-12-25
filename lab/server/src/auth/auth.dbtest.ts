@@ -35,7 +35,7 @@ test('without a sign-in, everything is closed, also a route that somebody added 
   assert.equal((await open().send('GET', '/api/health')).status, 200);
 });
 test('sign in: the cookie is closed to scripts and to other sites, and the answer has no token in it', async () => {
-  const b = open(), r = await b.send('POST', '/api/sign-in', { email: ' ANNA@alpine.example ', password: anna.password });
+  const b = open(), r = await b.send('POST', '/api/sign-in', { email: ' ANNA@alder.example ', password: anna.password });
   assert.equal(r.status, 200); assert.equal(r.body.name, 'Anna');
   for (const rule of ['Secure', 'HttpOnly', 'SameSite=Lax', 'Path=/']) assert.ok(r.setCookie!.includes(rule), rule);
   assert.ok(!JSON.stringify(r.body).includes(b.cookie.split('=')[1]!));
@@ -46,7 +46,7 @@ test('the database never contains the token', async () => {
   assert.ok(!JSON.stringify((await pool.query('select * from sessions')).rows).includes(token));
 });
 test('a wrong password and an unknown address look the same', async () => {
-  const a = await open().send('POST', '/api/sign-in', { email: anna.email, password: 'no' }), b = await open().send('POST', '/api/sign-in', { email: 'nobody@alpine.example', password: 'no' });
+  const a = await open().send('POST', '/api/sign-in', { email: anna.email, password: 'no' }), b = await open().send('POST', '/api/sign-in', { email: 'nobody@alder.example', password: 'no' });
   assert.deepEqual(a, b); assert.equal(a.status, 401);
 });
 test('five wrong guesses close the account for a while, also for the right password, also at the same moment', async () => {

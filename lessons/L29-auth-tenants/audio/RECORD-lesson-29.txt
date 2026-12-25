@@ -72,7 +72,7 @@ There's a test for that as well. I add a route behind the door, and I do nothing
 
 One honest warning about our lab. If there's no database address, the server starts without the door, so that the earlier lessons still work. It prints a warning. For a course, that's practical. For a real product, it's dangerous, and the server should refuse to start instead.
 
-The door is ready. Now to the walls between the apartments. Anna works for Alpine Tools. Cara works for Bluebird Studio. Both are real users, with a correct password, and a valid session. So for Cara, being signed in isn't enough. She may still only see her own orders.
+The door is ready. Now to the walls between the apartments. Anna works for Alder Studio. Cara works for Birch Logistics. Both are real users, with a correct password, and a valid session. So for Cara, being signed in isn't enough. She may still only see her own orders.
 
 The most common attack here isn't clever at all. Cara opens her order, and the address ends with a number. She changes the number by hand. That's it. If the server only checks that she's signed in, she sees the order of somebody else. It's one of the oldest mistakes on the web, and it's still everywhere.
 

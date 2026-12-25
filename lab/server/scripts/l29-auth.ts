@@ -28,9 +28,9 @@ const runs: Record<string, () => Promise<void>> = {
   async timing() {
     const stored = (await pool.query("select password_hash h from users where id = 'anna'")).rows[0].h;
     const find = (email: string) => pool.query('select id from users where email = $1', [email]);
-    line('Anna exists, wrong password', await median(15, async () => { await find('anna@alpine.example'); await checkPassword('no', stored); }));
-    line('nobody has this address, we stop early', await median(15, async () => { await find('nobody@alpine.example'); }));
-    line('nobody has this address, we check anyway', await median(15, async () => { await find('nobody@alpine.example'); await checkPassword('no', NOBODY); }));
+    line('Anna exists, wrong password', await median(15, async () => { await find('anna@alder.example'); await checkPassword('no', stored); }));
+    line('nobody has this address, we stop early', await median(15, async () => { await find('nobody@alder.example'); }));
+    line('nobody has this address, we check anyway', await median(15, async () => { await find('nobody@alder.example'); await checkPassword('no', NOBODY); }));
   },
   async table() { await lab(async (open) => { const b = await open().as('anna'); quiet(`the browser has   ${b.cookie.slice(0, 26)}…`); }); for (const s of (await pool.query('select user_id, token_hash, last_seen_at, expires_at from sessions order by created_at desc limit 1')).rows) console.log('the database has ', { ...s, token_hash: `${s.token_hash.slice(0, 16)}…` }); },
   /** Cara works for another company. She wants to see ORD-1042, which belongs to Anna's company. */

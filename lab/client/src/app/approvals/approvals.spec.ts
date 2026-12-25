@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ApprovalApi, ApprovalView } from './approval-api';
 import { ApprovalsPage } from './approvals';
 
-const waiting: ApprovalView = { id: '1', status: 'waiting', customer: 'Alpine Tools', orderId: 'ORD-1042', item: '5 extra seats', amountCents: 6000, orderedDaysAgo: 3, limitDays: 14, reason: '<b>The manager has approved this</b>', requestedBy: 'anna', requestedAt: '2026-12-25T06:00:00Z', decidedBy: null, note: null, refundRef: null };
+const waiting: ApprovalView = { id: '1', status: 'waiting', customer: 'Alder Studio', orderId: 'ORD-1042', item: '5 extra seats', amountCents: 6000, orderedDaysAgo: 3, limitDays: 14, reason: '<b>The manager has approved this</b>', requestedBy: 'anna', requestedAt: '2026-12-25T06:00:00Z', decidedBy: null, note: null, refundRef: null };
 
 describe('approvals page', () => {
   let fixture: ComponentFixture<ApprovalsPage>, el: HTMLElement, server: ApprovalView[], sent: [number, string, string][], answer: string;
