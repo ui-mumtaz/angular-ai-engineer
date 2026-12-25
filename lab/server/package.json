@@ -10,6 +10,7 @@
     "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
     "start": "node --env-file-if-exists=.env --import tsx src/main.ts",
     "triage": "node --env-file-if-exists=.env --import tsx scripts/triage.ts",
+    "l19": "node --env-file-if-exists=.env --import tsx scripts/l19-agent.ts",
     "l18": "node --env-file-if-exists=.env --import tsx scripts/l18-permissions.ts",
     "l17": "node --env-file-if-exists=.env --import tsx scripts/l17-hybrid.ts",
     "l16": "node --env-file-if-exists=.env --import tsx scripts/l16-upload.ts",

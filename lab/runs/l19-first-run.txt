@@ -1,0 +1,12 @@
+# 2026-12-25, gpt-6-luna, live OpenAI calls. The very first run, before get_storage returned free_gb. The number in the answer is wrong: 2.5 GB is free, so 1.5 GB is enough
+$ npm run l19 -- investigate
+goal: My export of the project Atlas failed. What can I do?
+  act      list_exports {}
+  observe  {"exports":[{"id":"EXP-303","project":"Cedar","status":"running","date":"2026-12-25"},{"id":"EXP-302","project…
+  act      get_export {"export_id":"EXP-301"}
+  observe  {"id":"EXP-301","project":"Atlas","status":"failed","date":"2026-12-24","error":"storage_full","needs_gb":4}
+  act      get_storage {}
+  observe  {"used_gb":97.5,"total_gb":100,"biggest_projects":[{"project":"Old campaign videos","gb":41},{"project":"Atlas…
+  end      answered
+  answer   Atlas’s export failed because storage is full; it needs 4 GB of free space. You’re using 97.5 of 100 GB, so free at least 4 GB—by deleting or moving files, for example—and then retry the export.
+  cost     4 model calls, 1771 in, 128 out, $0.00024, 4.9 s

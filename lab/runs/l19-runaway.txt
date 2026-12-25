@@ -1,0 +1,15 @@
+# 2026-12-25, simulated model: real Anthropic SDK, fake network, no key
+$ npm run l19 -- runaway
+asked     → acting    turn 1
+observed  → thinking  turn 1
+asked     → acting    turn 2
+observed  → thinking  turn 2
+asked     → acting    turn 3
+observed  → thinking  turn 3
+asked     → acting    turn 4
+observed  → thinking  turn 4
+asked     → acting    turn 5
+observed  → thinking  turn 5
+ended     → done      turn 6
+stop: turn_limit
+answer: I checked your exports, but I did not find the cause.

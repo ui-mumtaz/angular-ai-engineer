@@ -1,0 +1,57 @@
+import type { ToolCall, ToolResult, ToolStep, Usage } from '../ai/contract.js';
+import type { ToolTrace } from '../tools/answer-with-tools.js';
+
+/** Where the agent is right now. It is always in exactly one of these. */
+export type Phase = 'planning' | 'thinking' | 'acting' | 'done';
+
+/** Why a run ended. Every run has exactly one, and "answered" is the only one that means: the model was finished. */
+export type StopReason = 'answered' | 'turn_limit' | 'call_limit' | 'time_limit' | 'canceled' | 'cut_off' | 'refused' | 'failed';
+
+/** What can happen in a run. Plain data: an event can be printed, tested, and later saved. */
+export type AgentEvent =
+  | { type: 'planned'; plan: string[]; usage?: Usage }
+  | { type: 'asked'; calls: ToolCall[]; items: unknown[]; usage?: Usage }
+  | { type: 'observed'; results: ToolResult[]; trace: ToolTrace[] }
+  | { type: 'ended'; stop: StopReason; text: string; usage?: Usage };
+
+/** Everything that we know about one run. No functions and no connections in here. */
+export interface AgentState {
+  phase: Phase;
+  goal: string;
+  plan: string[];
+  /** The finished rounds: what the model asked for, and what we observed. */
+  steps: ToolStep[];
+  /** The model asked for these calls, and we have no results yet. */
+  pending?: { calls: ToolCall[]; items: unknown[] };
+  turns: number;
+  trace: ToolTrace[];
+  usage: Usage;
+  text: string;
+  stop?: StopReason;
+}
+
+export const startState = (goal: string, plan = false): AgentState =>
+  ({ phase: plan ? 'planning' : 'thinking', goal, plan: [], steps: [], turns: 0, trace: [], usage: { inputTokens: 0, outputTokens: 0 }, text: '' });
+
+/** The whole map. An event that isn't listed for a phase is a bug in our code, never something to accept quietly. */
+const ALLOWED: Record<Phase, readonly AgentEvent['type'][]> = {
+  planning: ['planned', 'ended'],
+  thinking: ['asked', 'ended'],
+  acting: ['observed', 'ended'],
+  done: [],
+};
+
+/** Old state + what happened = new state. No model, no network, no clock: the same events always give the same state. */
+export function transition(s: AgentState, e: AgentEvent): AgentState {
+  if (!ALLOWED[s.phase].includes(e.type)) throw new Error(`"${e.type}" can't happen while the agent is ${s.phase}`);
+  const paid = 'usage' in e && e.usage ? { turns: s.turns + 1, usage: { inputTokens: s.usage.inputTokens + e.usage.inputTokens, outputTokens: s.usage.outputTokens + e.usage.outputTokens } } : {};
+  switch (e.type) {
+    case 'planned': return { ...s, ...paid, phase: 'thinking', plan: e.plan };
+    case 'asked': return { ...s, ...paid, phase: 'acting', pending: { calls: e.calls, items: e.items } };
+    case 'observed': {
+      const { pending, ...rest } = s;
+      return { ...rest, phase: 'thinking', steps: [...s.steps, { items: pending!.items, results: e.results }], trace: [...s.trace, ...e.trace] };
+    }
+    case 'ended': return { ...s, ...paid, phase: 'done', stop: e.stop, text: e.text };
+  }
+}

@@ -1,0 +1,4 @@
+# 2026-12-25, gpt-6-luna, live OpenAI calls
+$ npm run l19 -- simple
+fixed steps  1 model calls, 73 in, 56 out, 1.1 s   Your order ORD-1042 is processing. No location or tracking information is available in the order details.
+agent        2 model calls, 469 in, 50 out, 1.6 s   Your order ORD-1042 for 5 extra seats is processing. The order details don’t include a location or tracking information.

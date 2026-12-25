@@ -1,0 +1,10 @@
+# 2026-12-25, no model, no key
+$ npm run l19 -- map
+thinking  turns 0   rounds 0   pending 0   stop -
+  asked
+acting    turns 1   rounds 0   pending 1   stop -
+  observed
+thinking  turns 1   rounds 1   pending 0   stop -
+  ended
+done      turns 2   rounds 1   pending 0   stop answered
+one more call after the end → "asked" can't happen while the agent is done

@@ -1,0 +1,15 @@
+# 2026-12-25, no network, no key
+$ npx tsx --test src/agent/agent.test.ts
+ok 1 - agent state · the same events always give the same state
+ok 2 - agent state · an event at the wrong moment is refused
+ok 3 - agent · it looks, decides, looks again, and then it answers
+ok 4 - agent · the plan is one extra call, and it travels as part of the question
+ok 5 - agent · it never stops asking: the last turn has no tools, and the reason is written down
+ok 6 - agent · too many calls at once: the rest is refused, and every call gets a result
+ok 7 - agent · out of time, canceled, cut off, refused: four different reasons, and no exception
+ok 8 - agent · a provider that fails ends the run, and what we already know is still there
+ok 9 - agent · a step that can't be reported stops the run
+ok 10 - agent · another customer's export looks like one that does not exist
+# tests 10
+# pass 10
+# fail 0
