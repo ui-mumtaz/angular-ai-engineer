@@ -1,0 +1,3 @@
+Anna exists, wrong password                                1001.6 ms
+nobody has this address, we stop early                     2.2 ms
+nobody has this address, we check anyway                   848.4 ms

@@ -4,4 +4,5 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   { path: '', pathMatch: 'full', children: [] },
   { path: 'knowledge', title: 'Knowledge', loadComponent: () => import('./knowledge/knowledge').then((m) => m.Knowledge) },
+  { path: 'sign-in', title: 'Sign in', loadComponent: () => import('./auth/sign-in').then((m) => m.SignIn) },
 ];

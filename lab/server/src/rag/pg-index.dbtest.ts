@@ -29,7 +29,7 @@ before(async () => {
 beforeEach(async () => { await pool.query('truncate documents cascade'); });
 after(async () => { await pool?.end(); });
 
-test('a migration runs once', async () => { assert.deepEqual(await migrate(pool), []); });
+test('a migration runs once', async () => { assert.deepEqual((await migrate(pool)).slice(0, 2), []); });
 
 test('save and search: the closest passage comes first, with its score', async () => {
   const index = new PgIndex(pool, new Toy());

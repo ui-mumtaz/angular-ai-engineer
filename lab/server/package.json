@@ -10,6 +10,7 @@
     "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
     "start": "node --env-file-if-exists=.env --import tsx src/main.ts",
     "triage": "node --env-file-if-exists=.env --import tsx scripts/triage.ts",
+    "l29": "node --env-file-if-exists=.env --import tsx scripts/l29-auth.ts",
     "l28": "node --env-file-if-exists=.env --import tsx scripts/l28-injection.ts",
     "l27": "node --env-file-if-exists=.env --import tsx scripts/l27-scans.ts",
     "l26": "node --env-file-if-exists=.env --import tsx scripts/l26-voice.ts",

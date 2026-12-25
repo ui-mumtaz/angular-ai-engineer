@@ -1,0 +1,10 @@
+Anna opens ORD-1042                                        200  ORD-1042
+nobody is signed in                                        401  sign_in
+Cara opens ORD-1042                                        404  not_found
+Cara opens ORD-9999, which does not exist                  404  not_found
+Cara lists orders with ?customer_id=cus_a                  200  ORD-1041, ORD-1040
+Cara sends a header: x-customer-id: cus_a                  404  not_found
+Cara writes SQL into the order number                      404  not_found
+a made-up session                                          401  sign_in
+another website sends Anna's cookie                        403  other_site
+a copied cookie, after Anna has signed out                 401  sign_in

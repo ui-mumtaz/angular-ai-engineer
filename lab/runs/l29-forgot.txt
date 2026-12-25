@@ -1,0 +1,5 @@
+select id, customer_id from orders order by id
+  without the second net                                   ORD-1038 (cus_a), ORD-1040 (cus_b), ORD-1041 (cus_b), ORD-1042 (cus_a)
+  as customer cus_a                                        ORD-1038 (cus_a), ORD-1042 (cus_a)
+  as customer cus_b                                        ORD-1040 (cus_b), ORD-1041 (cus_b)
+  as customer (nobody)                                     no rows

@@ -1,0 +1,2 @@
+role course, superuser: true                               sees 4 orders
+role course_app, superuser: false                          sees 2 orders

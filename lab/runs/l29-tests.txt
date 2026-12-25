@@ -1,0 +1,138 @@
+TAP version 13
+# Subtest: a password is saved with its own salt, and only the right one fits
+ok 1 - a password is saved with its own salt, and only the right one fits
+  ---
+  duration_ms: 18179.4759
+  type: 'test'
+  ...
+# Subtest: without a sign-in, everything is closed, also a route that somebody added later
+ok 2 - without a sign-in, everything is closed, also a route that somebody added later
+  ---
+  duration_ms: 355.8321
+  type: 'test'
+  ...
+# [auth] sign-in ok
+# Subtest: sign in: the cookie is closed to scripts and to other sites, and the answer has no token in it
+ok 3 - sign in: the cookie is closed to scripts and to other sites, and the answer has no token in it
+  ---
+  duration_ms: 2191.0208
+  type: 'test'
+  ...
+# [auth] sign-in ok
+# Subtest: the database never contains the token
+ok 4 - the database never contains the token
+  ---
+  duration_ms: 1922.144
+  type: 'test'
+  ...
+# [auth] sign-in wrong
+# [auth] sign-in wrong
+# Subtest: a wrong password and an unknown address look the same
+ok 5 - a wrong password and an unknown address look the same
+  ---
+  duration_ms: 4105.3433
+  type: 'test'
+  ...
+# [auth] sign-in too_many
+# [auth] sign-in too_many
+# [auth] sign-in too_many
+# [auth] sign-in too_many
+# [auth] sign-in too_many
+# [auth] sign-in too_many
+# [auth] sign-in too_many
+# [auth] sign-in wrong
+# [auth] sign-in wrong
+# [auth] sign-in wrong
+# [auth] sign-in wrong
+# [auth] sign-in wrong
+# [auth] sign-in too_many
+# [auth] sign-in ok
+# Subtest: five wrong guesses close the account for a while, also for the right password, also at the same moment
+ok 6 - five wrong guesses close the account for a while, also for the right password, also at the same moment
+  ---
+  duration_ms: 4267.8171
+  type: 'test'
+  ...
+# [auth] sign-in ok
+# Subtest: another customer: every way to ask for their order says 404, like an order that does not exist
+ok 7 - another customer: every way to ask for their order says 404, like an order that does not exist
+  ---
+  duration_ms: 3184.9847
+  type: 'test'
+  ...
+# [auth] sign-in ok
+# Subtest: an invented, changed or empty token opens nothing
+ok 8 - an invented, changed or empty token opens nothing
+  ---
+  duration_ms: 2092.5694
+  type: 'test'
+  ...
+# [auth] sign-in ok
+# Subtest: after signing out, a copied cookie is worthless
+ok 9 - after signing out, a copied cookie is worthless
+  ---
+  duration_ms: 1993.1806
+  type: 'test'
+  ...
+# [auth] sign-in ok
+# [auth] sign-in ok
+# Subtest: a session ends after 30 quiet minutes, and after 8 hours in any case
+ok 10 - a session ends after 30 quiet minutes, and after 8 hours in any case
+  ---
+  duration_ms: 3688.5367
+  type: 'test'
+  ...
+# [auth] sign-in ok
+# [auth] sign-in wrong
+# Subtest: a removed permission and a disabled user count at once, in a session that is already open
+ok 11 - a removed permission and a disabled user count at once, in a session that is already open
+  ---
+  duration_ms: 2966.085
+  type: 'test'
+  ...
+# [auth] sign-in ok
+# Subtest: another website can not use the cookie to send something
+ok 12 - another website can not use the cookie to send something
+  ---
+  duration_ms: 1327.4364
+  type: 'test'
+  ...
+# Subtest: the second net: a query without "where" still returns only one customer
+ok 13 - the second net: a query without "where" still returns only one customer
+  ---
+  duration_ms: 160.035
+  type: 'test'
+  ...
+# Subtest: the customer does not stay in the connection for the next request
+ok 14 - the customer does not stay in the connection for the next request
+  ---
+  duration_ms: 341.6928
+  type: 'test'
+  ...
+# Subtest: many customers at the same moment never mix
+ok 15 - many customers at the same moment never mix
+  ---
+  duration_ms: 1020.4166
+  type: 'test'
+  ...
+# Subtest: every table that the customer role may read has a filter; the others are closed to it
+ok 16 - every table that the customer role may read has a filter; the others are closed to it
+  ---
+  duration_ms: 285.3217
+  type: 'test'
+  ...
+# Subtest: the tools of the model get the same filter
+ok 17 - the tools of the model get the same filter
+  ---
+  duration_ms: 198.2014
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55221.6722

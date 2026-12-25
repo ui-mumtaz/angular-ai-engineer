@@ -1,0 +1,26 @@
+RUN  v5.1.2 C:/Users/Rentorzo/aae-wt/m10/lab/client
+
+
+ Test Files  3 passed (3)
+      Tests  23 passed (23)
+   Start at  11:45:47
+   Duration  42.08s (environment 63%, setup 24%, tests 8%, transform 3%, import 1%)
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+chunk-WIBSNJL7.js   | -             | 238.63 kB |                65.49 kB
+main-OREF2VSJ.js    | main          |  15.94 kB |                 5.31 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 254.57 kB |                70.81 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-M42NQRK2.js   | sign-in       |   2.25 kB |               964 bytes
+
+Application bundle generation complete. [23.617 seconds] - 2026-12-25T06:17:51.481Z
+
+Output location: C:\Users\Rentorzo\aae-wt\m10\lab\client\dist\client
+
+
+[exited with code 0]

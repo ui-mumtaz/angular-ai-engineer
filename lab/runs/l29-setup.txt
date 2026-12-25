@@ -1,0 +1,26 @@
+new migrations [
+  '001_passages.sql',
+  '002_passages_hnsw.sql',
+  '050_accounts.sql',
+  '051_orders.sql'
+]
+[
+  {
+    id: 'anna',
+    customer_id: 'cus_a',
+    email: 'anna@alpine.example',
+    can: [ 'orders:read', 'seats:add', 'messages:read' ]
+  },
+  {
+    id: 'ben',
+    customer_id: 'cus_a',
+    email: 'ben@alpine.example',
+    can: [ 'orders:read' ]
+  },
+  {
+    id: 'cara',
+    customer_id: 'cus_b',
+    email: 'cara@bluebird.example',
+    can: [ 'orders:read', 'seats:add' ]
+  }
+]

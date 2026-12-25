@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterOutlet, isActive } from '@angular/router';
+import { Auth } from './auth/auth';
 import { Chat } from './chat/chat';
 import { ScreenshotTicket } from './vision/screenshot-ticket';
 
@@ -14,8 +15,13 @@ interface Triage {
   imports: [Chat, RouterLink, RouterOutlet, ScreenshotTicket],
   template: `
     <header><strong>Support Console</strong><span class="pill">AI via backend only</span>
-      <nav><a routerLink="/">Desk</a> <a routerLink="/knowledge">Knowledge</a></nav></header>
-    <router-outlet />
+      <nav aria-label="Pages">
+        <a routerLink="/">Desk</a>
+        <a routerLink="/knowledge">Knowledge</a>
+        @if (auth.me(); as me) { <span>{{ me.name }}</span> <button type="button" (click)="signOut()">Sign out</button> } @else { <a routerLink="/sign-in">Sign in</a> }
+        <span role="alert">{{ signOutError() }}</span>
+      </nav>
+    </header>
     @if (desk()) {
     <main>
       <section aria-labelledby="t">
@@ -40,12 +46,13 @@ interface Triage {
       <section><app-screenshot-ticket /></section>
     </main>
     }
+    <router-outlet />
   `,
   styles: `
     :host { display:block; font-family: Inter, system-ui, sans-serif; background:#0b1020; color:#e5ecff; min-height:100vh; }
     header { display:flex; gap:12px; align-items:center; padding:14px 24px; border-bottom:1px solid #1e2a4a; }
     .pill { font-size:12px; color:#22d3ee; border:1px solid #22d3ee55; border-radius:99px; padding:2px 10px; }
-    nav a { color:#e5ecff; margin-right:12px; }
+    nav { display:flex; gap:14px; align-items:center; margin-left:auto; } nav a { color:#22d3ee; } nav button { margin:0; }
     main { display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:24px; }
     section { background:#111a33; border:1px solid #1e2a4a; border-radius:12px; padding:18px; }
     h2 { margin:0 0 12px; font-size:16px; color:#a78bfa; }
@@ -57,11 +64,17 @@ interface Triage {
   `,
 })
 export class App {
+  protected readonly auth = inject(Auth);
   protected readonly desk = isActive('/', inject(Router), { paths: 'exact' });
+  protected readonly signOutError = signal('');
   protected readonly ticket = signal('');
   protected readonly triaging = signal(false);
   protected readonly result = signal<Triage | null>(null);
   protected readonly triageError = signal('');
+
+  constructor() { this.auth.load(); }
+
+  protected async signOut() { this.signOutError.set(await this.auth.signOut()); }
 
   async triage() {
     this.triaging.set(true); this.triageError.set(''); this.result.set(null);
