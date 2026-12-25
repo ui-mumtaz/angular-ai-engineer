@@ -1,0 +1,13 @@
+❯ Building...
+✔ Building...
+Application bundle generation complete. [18.119 seconds] - 2026-12-25T06:29:37.943Z
+
+
+ RUN  v5.1.2 C:/Users/Rentorzo/aae-wt/m10/lab/client
+
+
+ Test Files  4 passed (4)
+      Tests  29 passed (29)
+   Start at  11:59:39
+   Duration  19.14s (environment 81%, setup 12%, tests 5%, transform 1%, worker 1%, import 1%)
+

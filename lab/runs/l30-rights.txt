@@ -1,0 +1,6 @@
+SQL with the rights of a customer, which is also what every tool of the model gets:
+read my own request                            worked
+approve it                                     permission denied for table approvals
+write "dana approved this" into the history    new row violates row-level security policy for table "approval_events"
+delete the history                             permission denied for table approval_events
+delete the history, as the owner               the history can only grow

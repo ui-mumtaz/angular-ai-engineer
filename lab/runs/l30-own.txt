@@ -1,0 +1,3 @@
+Dana approves her own request                  {"error":"own_request"}
+Eli approves with an old amount on the screen  {"error":"changed"}
+Eli approves                                   {"status":"done"}

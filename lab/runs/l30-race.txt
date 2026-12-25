@@ -1,0 +1,6 @@
+Dana says yes                                  {"status":"done"}
+Eli says no, at the same moment                {"error":"already_decided","status":"approved","by":"dana"}
+paid                                           1 refund(s), 60.00 USD
+   06:27:21.138  anna    requested      {"request_id":"f16b8d56-851b-4846-943e-cc6a3933327f","amount_cents":6000}
+   06:27:21.227  dana    approved       {"amount_cents":6000}
+   06:27:21.350  system  refunded       {"ref":"RF-6A254466","amount_cents":6000}

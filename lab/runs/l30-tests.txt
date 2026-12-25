@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: a request changes nothing about the money, and the amount comes from the order
+ok 1 - a request changes nothing about the money, and the amount comes from the order
+  ---
+  duration_ms: 8120.6829
+  type: 'test'
+  ...
+# Subtest: the whole way: request, approval by a person, one refund, and a history that says who
+ok 2 - the whole way: request, approval by a person, one refund, and a history that says who
+  ---
+  duration_ms: 1264.0924
+  type: 'test'
+  ...
+# Subtest: a "no" pays nothing, and the customer may ask again
+ok 3 - a "no" pays nothing, and the customer may ask again
+  ---
+  duration_ms: 1071.5957
+  type: 'test'
+  ...
+# Subtest: asking ten times at the same moment gives one request
+ok 4 - asking ten times at the same moment gives one request
+  ---
+  duration_ms: 567.0538
+  type: 'test'
+  ...
+# Subtest: the order of another customer, and an order that does not exist, look the same
+ok 5 - the order of another customer, and an order that does not exist, look the same
+  ---
+  duration_ms: 404.1246
+  type: 'test'
+  ...
+# Subtest: two people decide at the same moment: one wins, the other one hears who it was
+ok 6 - two people decide at the same moment: one wins, the other one hears who it was
+  ---
+  duration_ms: 1273.2925
+  type: 'test'
+  ...
+# Subtest: nobody approves their own request, also not directly in the database
+ok 7 - nobody approves their own request, also not directly in the database
+  ---
+  duration_ms: 472.644
+  type: 'test'
+  ...
+# Subtest: the decision counts only for the amount that was on the screen
+ok 8 - the decision counts only for the amount that was on the screen
+  ---
+  duration_ms: 728.3249
+  type: 'test'
+  ...
+# Subtest: an old request expires, and then nobody can approve it
+ok 9 - an old request expires, and then nobody can approve it
+  ---
+  duration_ms: 1456.8753
+  type: 'test'
+  ...
+# Subtest: a crash after the payment: the next start finishes it, and pays only once
+ok 10 - a crash after the payment: the next start finishes it, and pays only once
+  ---
+  duration_ms: 1088.5771
+  type: 'test'
+  ...
+# Subtest: five workers at the same moment: one refund, one line in the history
+ok 11 - five workers at the same moment: one refund, one line in the history
+  ---
+  duration_ms: 1268.9223
+  type: 'test'
+  ...
+# Subtest: the same key with a different amount is refused by the payment side
+ok 12 - the same key with a different amount is refused by the payment side
+  ---
+  duration_ms: 118.2392
+  type: 'test'
+  ...
+# Subtest: with the rights of a customer, the database refuses to approve, and to change or invent history
+ok 13 - with the rights of a customer, the database refuses to approve, and to change or invent history
+  ---
+  duration_ms: 425.7882
+  type: 'test'
+  ...
+# Subtest: without the permission, there is no list, no history and no decision
+ok 14 - without the permission, there is no list, no history and no decision
+  ---
+  duration_ms: 829.2549
+  type: 'test'
+  ...
+# Subtest: a completely fooled model can only ask: invented amounts and invented approvals go nowhere
+ok 15 - a completely fooled model can only ask: invented amounts and invented approvals go nowhere
+  ---
+  duration_ms: 1036.6019
+  type: 'test'
+  ...
+# Subtest: over HTTP: who may see it, who may decide, and a "no" needs a reason
+ok 16 - over HTTP: who may see it, who may decide, and a "no" needs a reason
+  ---
+  duration_ms: 10134.6831
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 41847.1031

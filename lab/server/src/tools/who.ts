@@ -1,5 +1,5 @@
 /** Every tool names one of these. A new permission is a decision, so it is written down here. */
-export type Permission = 'orders:read' | 'seats:add' | 'docs:write' | 'docs:staff' | 'exports:read' | 'help:read' | 'handover:create' | 'refunds:request' | 'history:read' | 'messages:read';
+export type Permission = 'orders:read' | 'seats:add' | 'docs:write' | 'docs:staff' | 'exports:read' | 'help:read' | 'handover:create' | 'refunds:request' | 'history:read' | 'messages:read' | 'refunds:approve';
 
 /** Who is asking. Built by our server from the session. Nothing in here ever comes from the model or from the request body. */
 export interface Who {

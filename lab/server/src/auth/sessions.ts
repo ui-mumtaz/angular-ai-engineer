@@ -4,7 +4,7 @@ import type { Permission, Who } from '../tools/who.js';
 import { checkPassword, NOBODY } from './password.js';
 
 export const IDLE_MINUTES = 30, MAX_HOURS = 8;
-const KNOWN: ReadonlySet<string> = new Set<Permission>(['orders:read', 'seats:add', 'messages:read']);
+const KNOWN: ReadonlySet<string> = new Set<Permission>(['orders:read', 'seats:add', 'messages:read', 'refunds:request', 'refunds:approve']);
 export interface SignedIn extends Who { name: string }
 
 /** The token is long and random, so a fast hash is enough here. A password is neither, so it needs the slow one. */

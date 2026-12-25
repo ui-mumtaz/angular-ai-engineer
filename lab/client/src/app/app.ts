@@ -18,6 +18,7 @@ interface Triage {
       <nav aria-label="Pages">
         <a routerLink="/">Desk</a>
         <a routerLink="/knowledge">Knowledge</a>
+        @if (auth.permissions().has('refunds:approve')) { <a routerLink="/approvals">Refund requests</a> }
         @if (auth.me(); as me) { <span>{{ me.name }}</span> <button type="button" (click)="signOut()">Sign out</button> } @else { <a routerLink="/sign-in">Sign in</a> }
         <span role="alert">{{ signOutError() }}</span>
       </nav>

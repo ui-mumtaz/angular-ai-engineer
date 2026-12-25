@@ -1,0 +1,9 @@
+Anna asks for a refund                         waiting
+paid so far                                    0 refund(s), 0.00 USD
+Dana approves                                  {"status":"done"}
+paid now                                       1 refund(s), 60.00 USD
+Dana clicks again                              {"error":"already_decided","status":"done","by":"dana"}
+paid now                                       1 refund(s), 60.00 USD
+   06:27:14.929  anna    requested      {"request_id":"593c3d30-4a92-4ca7-b93f-e87c06ed148e","amount_cents":6000}
+   06:27:15.129  dana    approved       {"amount_cents":6000}
+   06:27:15.249  system  refunded       {"ref":"RF-976D3BD3","amount_cents":6000}
