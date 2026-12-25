@@ -1,0 +1,18 @@
+DEMO_USER=(nobody)
+  GET documents           401  
+  GET passage of Birch    {"code":"signed_out","message":"Please sign in.","retryable":false} 401
+  POST documents          {"code":"signed_out","message":"Please sign in.","retryable":false} 401
+  POST ask as another     {"code":"signed_out","message":"Please sign in.","retryable":false} 401
+  POST ask                {"code":"signed_out","message":"Please sign in.","retryable":false} 401
+DEMO_USER=ben
+  GET documents           200  "file":"cus_a/price-agreement.md" 
+  GET passage of Birch    {"code":"not_found","message":"This source is not there any more.","retryable":false} 404
+  POST documents          {"code":"forbidden","message":"You can't add documents. Ask an owner of your account.","retryable":false} 403
+  POST ask as another     {"code":"invalid","message":"Body must be { question: string } with up to 1000 characters","retryable":false} 400
+  POST ask                {"outcome":"answered","text":"Alder Studio has a 15% discount on the Team plan, valid until 31 March 2027.","citations":[{"id":"cus_a/price-agreement.
+DEMO_USER=cara
+  GET documents           200  (the list was not captured in this run; see l18-doors.txt)
+  GET passage of Birch    {"id":"cus_b/price-agreement.md#discount","title":"Price agreement: Birch Logistics","section":"Discount","page":null,"text":"Birch Logistics pays the Team plan with a di
+  POST documents          {"file":"cus_b/refunds.md","title":"Our refunds","passages":1,"changed":true} 201
+  POST ask as another     {"code":"invalid","message":"Body must be { question: string } with up to 1000 characters","retryable":false} 400
+  POST ask                {"outcome":"answered","text":"Birch Logistics has a 22% discount on the Team plan, valid until 30 June 2027.","citations":[{"id":"cus_b/price-agreemen

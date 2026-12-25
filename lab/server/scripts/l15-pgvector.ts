@@ -2,6 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { loadConfig } from '../src/config.js';
 import { connect, migrate } from '../src/db/db.js';
+import { PUBLIC } from '../src/rag/access.js';
 import { toChunks } from '../src/rag/chunk.js';
 import { OpenAiEmbedder } from '../src/rag/embed.js';
 import { ingest, type Passage } from '../src/rag/ingest.js';
@@ -18,7 +19,7 @@ async function documents() {
 }
 async function load(docs: Map<string, Passage[]>) {
   const i = index(); let changed = 0, tokens = 0;
-  for (const [file, passages] of docs) { const r = await i.save(file, passages); if (r.changed) changed++; tokens += r.tokens; }
+  for (const [file, passages] of docs) { const r = await i.save(file, passages, PUBLIC); if (r.changed) changed++; tokens += r.tokens; }
   return `${docs.size} documents, ${changed} changed, ${tokens} tokens paid`;
 }
 const count = async () => (await table('select (select count(*) from documents)::int documents, (select count(*) from passages)::int passages'))[0]!;

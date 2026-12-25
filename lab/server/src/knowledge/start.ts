@@ -6,6 +6,7 @@ import { OpenAiEmbedder } from '../rag/embed.js';
 import { HybridIndex } from '../rag/hybrid.js';
 import { ModelReranker } from '../rag/hybrid-rerank.js';
 import { PgIndex } from '../rag/pg-index.js';
+import { findUser } from '../tools/who.js';
 import { Documents } from './documents.js';
 import { knowledgeRoutes } from './routes.js';
 
@@ -17,5 +18,5 @@ export async function startKnowledge(config: AppConfig, provider: AiProvider): P
   pool.on('error', (e) => console.error(`[db] lost a connection: ${e.message}`)); // without this line, a database restart ends our server, too
   try { const fresh = await migrate(pool); if (fresh.length) console.log(`[db] new migrations: ${fresh.join(', ')}`); }
   catch (e) { console.error(`[db] not ready: ${(e as { code?: string }).code ?? (e as Error).message}. Start it with: docker compose up -d --wait`); }
-  return knowledgeRoutes(provider, new Documents(pool, index), search);
+  return knowledgeRoutes(provider, new Documents(pool, index), search, () => findUser(config.DEMO_USER ?? ''));
 }

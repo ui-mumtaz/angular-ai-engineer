@@ -8,6 +8,8 @@ export interface Passage {
   title: string;
   section: string;
   text: string;
+  /** It belongs to the customer who asks, and it isn't one of our public pages. */
+  own?: boolean;
 }
 export const KNOWLEDGE_DIR = new URL('../../../knowledge/', import.meta.url);
 

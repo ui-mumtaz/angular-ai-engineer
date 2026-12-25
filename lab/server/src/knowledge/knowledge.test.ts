@@ -6,6 +6,7 @@ import type { AiProvider } from '../ai/contract.js';
 import { MockClaudeProvider } from '../ai/mock-claude.provider.js';
 import { createApp } from '../http/app.js';
 import type { Retriever } from '../rag/retriever.js';
+import { findUser, type Who } from '../tools/who.js';
 import { MOCK_TRIAGE } from '../triage/triage.schema.js';
 import { toUploadPassages, uploadName, type Documents } from './documents.js';
 import { kindOf, LIMITS, parse, UploadError } from './parse.js';
@@ -14,6 +15,7 @@ import { exactQuote } from './quote.js';
 import { knowledgeRoutes } from './routes.js';
 
 const sample = async (f: string) => new Uint8Array(await readFile(new URL(`../../../knowledge-upload/${f}`, import.meta.url)));
+const anna = findUser('anna')!;
 const code = (c: string) => (e: unknown) => e instanceof UploadError && e.code === c;
 const bytes = (s: string) => new TextEncoder().encode(s);
 
@@ -59,9 +61,9 @@ test('a file that takes too long, or kills its thread, costs only that thread', 
   assert.equal((await parseSafely('markdown', bytes('# A\n\nHello there.'))).text, '# A\n\nHello there.');
 });
 test('an uploaded file can never take the name of our own page', () => {
-  assert.equal(uploadName('refunds.md'), 'upload/refunds.md');
-  assert.equal(uploadName('../../refunds.md'), 'upload/refunds.md');
-  assert.equal(uploadName('C:\\Users\\me\\Über uns.pdf'), 'upload/Über uns.pdf');
+  assert.equal(uploadName(anna, 'refunds.md'), 'cus_a/refunds.md');
+  assert.equal(uploadName(anna, '../../refunds.md'), 'cus_a/refunds.md');
+  assert.equal(uploadName(anna, 'C:\\Users\\me\\Über uns.pdf'), 'cus_a/Über uns.pdf');
 });
 test('two sections with the same heading get two ids, also without Latin letters', () => {
   const ids = (text: string) => toUploadPassages('upload/a.md', 'a.md', { text }).map((c) => c.id);
@@ -77,10 +79,10 @@ test('the quote on the screen has the words of the document, not those of the mo
   assert.equal(exactQuote('something else', 'not in there'), undefined);
 });
 
-async function withRoutes(documents: Partial<Documents>, fn: (base: string) => Promise<void>, data: unknown = {}, log: (line: string) => void = () => {}) {
+async function withRoutes(documents: Partial<Documents>, fn: (base: string) => Promise<void>, data: unknown = {}, log: (line: string) => void = () => {}, who: Who | null = anna) {
   const retriever: Retriever = { search: async () => [{ score: 1, passage: { id: 'a.md#x', file: 'a.md', title: 'A', section: 'X', text: 'The limit is\n30 days.' } }] };
   const provider = { generateStructured: async () => ({ data, provider: 'openai', model: 'fake', usage: { inputTokens: 1, outputTokens: 1 } }) } as unknown as AiProvider;
-  const server = createApp(new MockClaudeProvider(MOCK_TRIAGE), undefined, log, undefined, knowledgeRoutes(provider, documents as Documents, retriever)).listen(0);
+  const server = createApp(new MockClaudeProvider(MOCK_TRIAGE), undefined, log, undefined, knowledgeRoutes(provider, documents as Documents, { for: () => retriever }, () => who ?? undefined)).listen(0);
   await new Promise((r) => server.once('listening', r));
   try { await fn(`http://localhost:${(server.address() as AddressInfo).port}/api`); } finally { server.close(); }
 }
@@ -88,7 +90,7 @@ const upload = (base: string, body: BodyInit, name = 'a.md') => fetch(`${base}/d
 
 test('upload: the name survives, and a problem becomes a clear answer', async () => {
   let got = '';
-  const add = async (name: string, data: Uint8Array) => { kindOf(name, data); got = name; return { file: `upload/${name}`, title: 'T', kind: 'markdown' as const, passages: 1, changed: true, tokens: 1 }; };
+  const add = async (_: Who, name: string, data: Uint8Array) => { kindOf(name, data); got = name; return { file: `upload/${name}`, title: 'T', kind: 'markdown' as const, passages: 1, changed: true, tokens: 1 }; };
   await withRoutes({ add }, async (base) => {
     assert.equal((await upload(base, '# T', 'Über uns.md')).status, 201); assert.equal(got, 'Über uns.md');
     const wrong = await upload(base, 'MZ', 'tool.exe');
@@ -104,7 +106,7 @@ test('an unknown error tells the browser nothing about our server', async () => 
   });
 });
 test('ask: the citation carries the exact words and an id that opens the source', async () => {
-  const documents = { passage: async (id: string) => (id === 'upload/a b.md#x/y' ? { id } as never : undefined) };
+  const documents = { passage: async (_: Who, id: string) => (id === 'upload/a b.md#x/y' ? { id } as never : undefined) };
   await withRoutes(documents, async (base) => {
     const r = await fetch(`${base}/knowledge/ask`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"question":"How long?"}' });
     assert.deepEqual(await r.json(), { outcome: 'answered', text: '30 days.', citations: [{ id: 'a.md#x', title: 'A', section: 'X', quote: 'The limit is\n30 days.' }] });
@@ -116,4 +118,11 @@ test('the log has the pattern of the address, and never the name of a file', asy
   const lines: string[] = [];
   await withRoutes({ passage: async () => undefined }, async (base) => { await fetch(`${base}/passages/secret-merger.pdf`); await new Promise((r) => setTimeout(r, 20)); }, {}, (l) => lines.push(l));
   assert.match(lines[0]!, /GET \/api\/passages\/:id status=404/); assert.doesNotMatch(lines[0]!, /merger/);
+});
+test('without a session, nothing works, and without the permission, no upload', async () => {
+  let calls = 0; const documents = { list: async () => { calls++; return []; }, passage: async () => { calls++; return undefined; }, add: async () => { calls++; throw new Error(); } };
+  const all = (base: string) => Promise.all([fetch(`${base}/documents`), fetch(`${base}/passages/x`), upload(base, '# T'), fetch(`${base}/knowledge/ask`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"question":"Q?"}' })].map(async (r) => (await r).status));
+  await withRoutes(documents, async (base) => { assert.deepEqual(await all(base), [401, 401, 401, 401]); }, {}, undefined, null);
+  assert.equal(calls, 0);
+  await withRoutes(documents, async (base) => { assert.equal((await upload(base, '# T')).status, 403); }, {}, undefined, findUser('ben')); assert.equal(calls, 0);
 });

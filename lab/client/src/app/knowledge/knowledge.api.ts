@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-export interface DocumentInfo { file: string; title: string; kind: string | null; passages: number; loadedAt: string }
+export interface DocumentInfo { file: string; title: string; kind: string | null; passages: number; loadedAt: string; visibleTo: 'everyone' | 'your company' | 'our team' }
 export interface Citation { id: string; title: string; section: string; quote: string }
 export interface KnowledgeAnswer { outcome: 'answered' | 'no_match' | 'not_found' | 'unproven'; text: string; citations: Citation[] }
 export interface Passage { id: string; title: string; section: string; page: string | null; before: string | null; text: string; after: string | null }

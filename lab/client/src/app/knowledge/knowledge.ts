@@ -17,7 +17,7 @@ const MAX_MB = 5;
       @if (documents.error(); as e) { <p role="alert">{{ e.message }}</p> <button type="button" (click)="documents.reload()">Try again</button> }
       @if (documents.hasValue()) {
         <ul>
-          @for (d of documents.value(); track d.file) { <li>{{ d.title }} <small>{{ d.kind ?? 'help page' }} · {{ d.passages }} passages</small></li> }
+          @for (d of documents.value(); track d.file) { <li>{{ d.title }} <small>{{ d.kind ?? 'help page' }} · {{ d.passages }} passages · for {{ d.visibleTo }}</small></li> }
           @empty { <li>No documents yet. Add the first one.</li> }
         </ul>
       }

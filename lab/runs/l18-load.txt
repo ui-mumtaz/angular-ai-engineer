@@ -1,0 +1,9 @@
+new migrations: 012_document_owner.sql
+cus_a/price-agreement.md   changed true, 91 tokens
+cus_b/price-agreement.md   changed true, 90 tokens
+staff/birch-note.md        changed true, 39 tokens
+cus_a      customers  1 documents
+cus_b      customers  1 documents
+cus_b      staff      1 documents
+everyone   customers  13 documents
+everyone   staff      3 documents

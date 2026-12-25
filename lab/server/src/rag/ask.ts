@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { AiProvider, Usage } from '../ai/contract.js';
 import { renderPrompt } from '../prompts/registry.js';
+import { unprovenNumbers } from './claims.js';
 import type { Hit, Retriever } from './retriever.js';
 
 export const Grounded = z.object({
@@ -34,10 +35,12 @@ export function checkCitations(hits: readonly Hit[], raw: z.infer<typeof Grounde
 export async function askKnowledge(provider: AiProvider, retriever: Retriever, question: string, { limit = 3, signal = AbortSignal.timeout(45_000) } = {}): Promise<KnowledgeAnswer> {
   const hits = await retriever.search(question, limit);
   if (!hits.length) return { outcome: 'no_match', text: SORRY, citations: [], hits };
-  const prompt = renderPrompt('knowledge-answer', 1, { question, sources: hits.map(({ passage: p }) => ({ title: `${p.title}: ${p.section}`, text: p.text })) });
+  const prompt = renderPrompt('knowledge-answer', 2, { question, sources: hits.map(({ passage: p }) => ({ title: `${p.title}: ${p.section}${p.own ? ' (own document of this customer)' : ''}`, text: p.text })) });
   const { data, usage } = await provider.generateStructured({ instructions: prompt.instructions, input: prompt.input, schema: Grounded, schemaName: 'knowledge_answer', maxOutputTokens: 1_500 }, signal);
   if (!data.found || !data.answer.trim()) return { outcome: 'not_found', text: SORRY, citations: [], hits, usage };
   const citations = checkCitations(hits, data.citations);
   if (!citations) return { outcome: 'unproven', text: SORRY, citations: [], hits, usage };
+  const proof = citations.map((c) => c.quote).join(' ');
+  if (unprovenNumbers(data.answer, proof, question).length) return { outcome: 'unproven', text: SORRY, citations: [], hits, usage };
   return { outcome: 'answered', text: data.answer, citations, hits, usage };
 }

@@ -7,15 +7,19 @@ import { Documents, toUploadPassages } from '../src/knowledge/documents.js';
 import { kindOf, LIMITS } from '../src/knowledge/parse.js';
 import { parseSafely } from '../src/knowledge/parse-safely.js';
 import { askKnowledge } from '../src/rag/ask.js';
+import { PUBLIC } from '../src/rag/access.js';
 import { toChunks } from '../src/rag/chunk.js';
 import { OpenAiEmbedder } from '../src/rag/embed.js';
 import { ingest, type Passage } from '../src/rag/ingest.js';
+import { HybridIndex } from '../src/rag/hybrid.js';
 import { PgIndex } from '../src/rag/pg-index.js';
+import { findUser } from '../src/tools/who.js';
 import { similarity, textFor } from '../src/rag/vector-index.js';
 
 const read = async (f: string) => new Uint8Array(await readFile(new URL(`../../knowledge-upload/${f}`, import.meta.url)));
+const dana = findUser('dana')!; // since lesson 18, somebody has to ask: a member of our team
 const PDF = 'service-agreement.pdf', WORD = 'import-guide.docx';
-const open = () => { const pool = connect(), index = new PgIndex(pool, new OpenAiEmbedder(loadConfig().OPENAI_API_KEY!.reveal())); return { pool, index, docs: new Documents(pool, index) }; };
+const open = () => { const pool = connect(), e = new OpenAiEmbedder(loadConfig().OPENAI_API_KEY!.reveal()), index = new PgIndex(pool, e), hybrid = new HybridIndex(pool, e); return { pool, index, search: { search: (q: string, n: number) => hybrid.meaning(dana, q, n) }, docs: new Documents(pool, index) }; };
 
 const runs: Record<string, () => Promise<void>> = {
   /** What you get when you only take all letters out of the PDF, one page after the other. */
@@ -58,16 +62,16 @@ const runs: Record<string, () => Promise<void>> = {
       const own = new Map<string, Passage[]>(), long = 'security-handbook.md';
       for (const p of await ingest()) own.set(p.file, [...(own.get(p.file) ?? []), p]);
       own.set(long, toChunks(long, await readFile(new URL(`../../knowledge-long/${long}`, import.meta.url), 'utf8')));
-      let tokens = 0; for (const [f, p] of own) tokens += (await index.save(f, p)).tokens;
+      let tokens = 0; for (const [f, p] of own) tokens += (await index.save(f, p, PUBLIC)).tokens;
       console.log(`own pages   ${own.size} documents, ${tokens} tokens`);
-      for (const f of [PDF, WORD, WORD]) { const t = performance.now(), d = await docs.add(f, await read(f)); console.log(`upload      ${d.title}: ${d.passages} passages, changed ${d.changed}, ${d.tokens} tokens, ${Math.round(performance.now() - t)} ms`); }
+      for (const f of [PDF, WORD, WORD]) { const t = performance.now(), d = await docs.add(dana, f, await read(f)); console.log(`upload      ${d.title}: ${d.passages} passages, changed ${d.changed}, ${d.tokens} tokens, ${Math.round(performance.now() - t)} ms`); }
     } finally { await pool.end(); }
   },
   async ask() {
-    const { pool, index } = open(), c = loadConfig(), p = new OpenAiProvider(c.OPENAI_MODEL, c.OPENAI_API_KEY!.reveal());
+    const { pool, search } = open(), c = loadConfig(), p = new OpenAiProvider(c.OPENAI_MODEL, c.OPENAI_API_KEY!.reveal());
     try {
       for (const q of ['The application was down for half a day last month. Do we get money back?', 'How do I have to write the date in my import file?', 'How much time do we have if you change the contract?', 'Who won the football game yesterday?']) {
-        const t = performance.now(), r = await askKnowledge(p, index, q);
+        const t = performance.now(), r = await askKnowledge(p, search, q);
         console.log(`question  ${q}\nfound     ${r.hits.map((h) => h.passage.id).join(', ')}\noutcome   ${r.outcome}  in ${r.usage?.inputTokens} out ${r.usage?.outputTokens}  ${Math.round(performance.now() - t)} ms\nanswer    ${r.text}`);
         for (const x of r.citations) console.log(`source    ${x.title}: ${x.section}  "${x.quote}"`); console.log();
       }

@@ -1,0 +1,6 @@
+anna  opens cus_b/price-agreement.md#discount: not there
+      list: cus_a/price-agreement.md (your company)
+cara  opens cus_b/price-agreement.md#discount: Birch Logistics pays the Team plan with a discount of 22 per…
+      list: cus_b/price-agreement.md (your company)
+dana  opens cus_b/price-agreement.md#discount: not there
+      list: staff/birch-note.md (our team), staff-refunds.md (our team), upload/service-agreement.pdf (our team), upload/import-guide.docx (our team)

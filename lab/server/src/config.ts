@@ -27,6 +27,8 @@ const EnvSchema = z.object({
   ANTHROPIC_API_KEY: optionalSecret,
   ANTHROPIC_MODEL: z.string().min(1).default('claude-haiku-5-5'),
   SUPPORT_ANSWER_PROMPT: z.coerce.number().int().default(3),
+  /** Until there is a real sign-in, every browser is this user, for example DEMO_USER=anna. Without it, nobody is signed in. Only for your own computer. */
+  DEMO_USER: z.string().optional(),
   PORT: z.coerce.number().int().min(1).max(65535).default(3100),
 }).superRefine((env, ctx) => {
   // Fail fast at startup, not on the first customer request.
@@ -65,6 +67,7 @@ export function describeConfig(c: AppConfig) {
     openai: { key: c.OPENAI_API_KEY ? 'set' : 'missing', model: c.OPENAI_MODEL },
     anthropic: { key: c.ANTHROPIC_API_KEY ? 'set' : 'missing', model: c.ANTHROPIC_MODEL },
     prompt: `support-answer@${c.SUPPORT_ANSWER_PROMPT}`,
+    demoUser: c.DEMO_USER || 'none',
     port: c.PORT,
   };
 }

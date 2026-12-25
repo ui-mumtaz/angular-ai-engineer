@@ -13,7 +13,7 @@ describe('knowledge page', () => {
     uploads = []; upload = async () => ({ title: 'Agreement', passages: 9, changed: true });
     answer = async () => ({ outcome: 'answered', text: 'You have 30 days.', citations: [citation] });
     const api: Partial<KnowledgeApi> = {
-      documents: async () => [{ file: 'refunds.md', title: 'Refunds', kind: null, passages: 4, loadedAt: '' }],
+      documents: async () => [{ file: 'refunds.md', title: 'Refunds', kind: null, passages: 4, loadedAt: '', visibleTo: 'everyone' }],
       upload: (f) => { uploads.push(f.name); return upload(); }, ask: (_q, s) => { signal = s; return answer(); }, passage: async () => passage,
     };
     TestBed.configureTestingModule({ providers: [{ provide: KnowledgeApi, useValue: api }] });
@@ -39,6 +39,7 @@ describe('knowledge page', () => {
     await choose(new File([new Uint8Array(5 * 1024 * 1024 + 1)], 'big.pdf'));
     expect(uploads).toEqual(['scan.pdf']); expect(el.textContent).toContain('too big');
   });
+  it('says who can see a document', () => { expect(el.querySelector('li')!.textContent).toContain('for everyone'); });
   it('opens a source, marks the quote, and never turns document text into HTML', async () => {
     await ask('How long?'); await click('Agreement: Credits');
     expect(el.querySelector('mark')!.textContent).toBe('within 30 days');
