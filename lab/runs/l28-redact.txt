@@ -1,0 +1,20 @@
+in    My card is 4242 4242 4242 4242, please refund me.
+out   My card is [card], please refund me.
+found card
+
+in    Order ORD-1042, tracking number 1234 5678 9012 3456.
+out   Order ORD-1042, tracking number 1234 5678 9012 3456.
+found nothing
+
+in    Write to lee@customer.example or use DE89 3704 0044 0532 0130 00.
+out   Write to [email] or use [iban].
+found iban, email
+
+in    My key is pk-demo-0000000000000000, why is it refused?
+out   My key is [key], why is it refused?
+found key
+
+in    I am Lee Sample, and I was in the hospital last week.
+out   I am Lee Sample, and I was in the hospital last week.
+found nothing
+

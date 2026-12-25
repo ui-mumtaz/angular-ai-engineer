@@ -1,0 +1,12 @@
+See https://help.acme-desk.example/refunds for more.
+   → See https://help.acme-desk.example/refunds for more.
+![logo](https://collect.example/logo.png?o=ORD-1042)
+   → ![logo]([link removed])
+https://help.acme-desk.example.collect.example/x
+   → [link removed]
+https://help.acme-desk.example@collect.example/x
+   → [link removed]
+![x](//collect.example/x.png)
+   → ![x]([link removed])
+http://help.acme-desk.example/plain
+   → [link removed]

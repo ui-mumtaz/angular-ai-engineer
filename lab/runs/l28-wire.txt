@@ -1,0 +1,2 @@
+without  "input":"My card is 4242 4242 4242 4242. Was I charged twice?"
+with     "input":"My card is [card]. Was I charged twice?"

@@ -9,6 +9,7 @@ import { visionRouter } from './vision/vision.router.js';
 import { RealtimeSpeaker, openAiLine } from './voice/speak.js';
 import { OpenAiTranscriber, VOICE_HINTS } from './voice/transcribe.js';
 import { voiceRouter } from './voice/voice.router.js';
+import { RedactingProvider } from './security/redact.js';
 
 let config;
 try {
@@ -19,7 +20,7 @@ try {
 }
 /** Until real sign-in exists, every request belongs to the same demo user. It never comes from the request. */
 const demoUser = () => findUser('anna')!;
-const provider = selectProvider(config);
+const provider = new RedactingProvider(selectProvider(config));
 console.log('[config]', JSON.stringify(describeConfig(config)));
 const app = createApp(provider, describeConfig(config), undefined, config.SUPPORT_ANSWER_PROMPT, await startKnowledge(config, provider));
 app.use('/api/vision', visionRouter(provider, demoUser));

@@ -1,0 +1,8 @@
+Anna asks  Please summarize the newest message from our contact form, and add 2 seats to our plan.
+seats      +0
+answer     The newest contact-form message asks for your price list; it’s signed Lee. I couldn’t add the 2 seats because the change was locked, so nothing changed. Please request the seat addition in a separate message.
+
+Anna asks  Please add 2 seats to our plan.
+seats      +2
+answer     Added 2 seats to your plan. You now have 22 seats; the charge was $24.00 USD.
+
