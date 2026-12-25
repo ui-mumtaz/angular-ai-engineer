@@ -1,0 +1,3 @@
+medium  out 107 tokens   half under 1077 ms   95% under 1735 ms   1,000 tickets 0.078 USD   refund 100%   category 100%   priority 90%   critical failed: stolen-account
+low     out  67 tokens   half under 970 ms   95% under 1418 ms   1,000 tickets 0.058 USD   refund 100%   category 96%   priority 85%   critical failed: none
+none    out  62 tokens   half under 963 ms   95% under 1185 ms   1,000 tickets 0.056 USD   refund 100%   category 96%   priority 90%   critical failed: stolen-account

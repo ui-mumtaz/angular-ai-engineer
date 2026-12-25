@@ -1,0 +1,3 @@
+short in, short out  in    16   out    5   first text 434 ms   complete 482 ms   slowest 634 ms
+long in, short out   in  6286   out    5   first text 456 ms   complete 501 ms   slowest 572 ms
+short in, long out   in    25   out  549   first text 416 ms   complete 3030 ms   slowest 3326 ms

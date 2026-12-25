@@ -5,6 +5,7 @@ import type { AiProvider, ClientOptions, Finish, ModelEvent, StreamRequest, Stru
 import { claudeInput } from './media.js';
 import { ProviderError, toProviderError } from './provider-error.js';
 import { readStructured } from './structured.js';
+import { claudeUsage } from '../usage/tokens.js';
 
 /** Every reason is written down. If a new SDK version adds one, this stops compiling until we decide what it means. */
 const FINISH: Record<Anthropic.StopReason, Finish> = {
@@ -53,7 +54,7 @@ export class ClaudeProvider implements AiProvider, ToolProvider {
         // Claude answers with a list of content blocks; keep the text ones.
         text: m.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join(''),
         finish: finishOf(m.stop_reason), provider: this.name, model: m.model,
-        usage: { inputTokens: m.usage.input_tokens, outputTokens: m.usage.output_tokens },
+        usage: claudeUsage(m.usage),
         providerRequestId: m._request_id ?? undefined,
       };
     } catch (err) { throw toProviderError(err, this.name); }
@@ -80,7 +81,7 @@ export class ClaudeProvider implements AiProvider, ToolProvider {
         text: m.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join(''),
         finish: wantsTools ? 'complete' : finishOf(m.stop_reason), provider: this.name, model: m.model, items: m.content,
         calls: wantsTools ? m.content.flatMap((b) => (b.type === 'tool_use' ? [{ id: b.id, name: b.name, arguments: JSON.stringify(b.input) }] : [])) : [],
-        usage: { inputTokens: m.usage.input_tokens, outputTokens: m.usage.output_tokens },
+        usage: claudeUsage(m.usage),
         providerRequestId: m._request_id ?? undefined,
       };
     } catch (err) { throw toProviderError(err, this.name); }
@@ -92,13 +93,13 @@ export class ClaudeProvider implements AiProvider, ToolProvider {
         { model: this.model, max_tokens: req.maxOutputTokens, system: req.instructions, messages: req.messages, stream: true },
         { signal },
       ).withResponse();
-      let model = this.model, inputTokens = 0, outputTokens = 0, stop: Anthropic.StopReason | null = null;
+      let model = this.model, started: Anthropic.Usage | undefined, outputTokens = 0, stop: Anthropic.StopReason | null = null;
       for await (const event of stream) {
-        if (event.type === 'message_start') { model = event.message.model; inputTokens = event.message.usage.input_tokens; }
+        if (event.type === 'message_start') { model = event.message.model; started = event.message.usage; }
         else if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') yield { type: 'delta', text: event.delta.text };
         else if (event.type === 'message_delta') { stop = event.delta.stop_reason; outputTokens = event.usage.output_tokens; }
         else if (event.type === 'message_stop') {
-          yield { type: 'done', provider: this.name, model, finish: finishOf(stop), usage: { inputTokens, outputTokens }, providerRequestId: request_id ?? undefined };
+          yield { type: 'done', provider: this.name, model, finish: finishOf(stop), usage: started && claudeUsage({ ...started, output_tokens: outputTokens }), providerRequestId: request_id ?? undefined };
           return;
         }
       }

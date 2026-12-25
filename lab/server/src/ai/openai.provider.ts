@@ -5,6 +5,7 @@ import type { AiProvider, ClientOptions, Finish, ModelEvent, StreamRequest, Stru
 import { openAiInput } from './media.js';
 import { ProviderError, toProviderError } from './provider-error.js';
 import { readStructured } from './structured.js';
+import { openAiUsage } from '../usage/tokens.js';
 
 type Ended = Pick<OpenAI.Responses.Response, 'status' | 'incomplete_details' | 'output'>;
 const refused = (r: Ended) => (r.output ?? []).some((o) => o.type === 'message' && o.content.some((c) => c.type === 'refusal'));
@@ -37,13 +38,13 @@ export class OpenAiProvider implements AiProvider, ToolProvider {
   private async send(req: TextRequest, signal?: AbortSignal, format?: OpenAI.Responses.ResponseFormatTextConfig): Promise<TextResult> {
     try {
       const r = await this.client.responses.create(
-        { model: this.model, instructions: req.instructions, input: openAiInput(req), max_output_tokens: req.maxOutputTokens, store: STORE, text: format && { format } },
+        { model: this.model, instructions: req.instructions, input: openAiInput(req), ...(req.stable !== undefined && { prompt_cache_options: { mode: 'explicit' as const } }), max_output_tokens: req.maxOutputTokens, store: STORE, text: format && { format } },
         { signal },
       );
       if (r.status === 'failed') throw new ProviderError('unavailable', this.name, undefined, r._request_id ?? undefined);
       return {
         text: r.output_text, finish: finishOf(r), provider: this.name, model: r.model,
-        usage: r.usage && { inputTokens: r.usage.input_tokens, outputTokens: r.usage.output_tokens },
+        usage: openAiUsage(r.usage),
         providerRequestId: r._request_id ?? undefined,
       };
     } catch (err) { throw toProviderError(err, this.name); }
@@ -69,7 +70,7 @@ export class OpenAiProvider implements AiProvider, ToolProvider {
       return {
         text: r.output_text, finish: finishOf(r), provider: this.name, model: r.model, items: r.output,
         calls: r.output.flatMap((o) => (o.type === 'function_call' ? [{ id: o.call_id, name: o.name, arguments: o.arguments }] : [])),
-        usage: r.usage && { inputTokens: r.usage.input_tokens, outputTokens: r.usage.output_tokens },
+        usage: openAiUsage(r.usage),
         providerRequestId: r._request_id ?? undefined,
       };
     } catch (err) { throw toProviderError(err, this.name); }
@@ -87,7 +88,7 @@ export class OpenAiProvider implements AiProvider, ToolProvider {
           const r = event.response;
           yield {
             type: 'done', provider: this.name, model: r.model, finish: finishOf(r),
-            usage: r.usage && { inputTokens: r.usage.input_tokens, outputTokens: r.usage.output_tokens },
+            usage: openAiUsage(r.usage),
             providerRequestId: request_id ?? undefined,
           };
           return;

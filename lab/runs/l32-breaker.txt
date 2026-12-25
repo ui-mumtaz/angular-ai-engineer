@@ -1,0 +1,2 @@
+fallback only   six customers waited 2487, 2519, 2466, 2483, 2548, 2497 ms
+with a breaker  six customers waited 2582, 2516, 2819, 8, 2, 2 ms

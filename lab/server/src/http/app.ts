@@ -9,6 +9,7 @@ import { toHttp, toProviderError } from '../ai/provider-error.js';
 import type { describeConfig } from '../config.js';
 import { requestLog } from './request-log.js';
 import { sendStream } from './sse.js';
+import { RateLimit, rateLimit } from '../usage/rate-limit.js';
 
 /** Limits against abuse, not against long conversations: the browser sends its last 40 messages, and `recent` decides what the model sees. */
 const ChatBody = z.object({
@@ -22,6 +23,7 @@ export function createApp(provider: AiProvider, config?: ReturnType<typeof descr
   const app = express();
   app.disable('x-powered-by');
   app.use(requestLog(log));
+  app.use(['/api/triage', '/api/answer', '/api/chat'], rateLimit(new RateLimit({ burst: 20, perMinute: 20 }), (req) => req.ip ?? 'unknown')); // every route that calls a model
   app.use('/api/chat', express.json({ limit: '1mb' })); // a conversation is bigger than one ticket
   app.use(express.json({ limit: '32kb' }));
 

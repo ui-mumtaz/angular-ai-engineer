@@ -1,0 +1,17 @@
+one text, the question at the end
+  in 1745   cached    0   written 1742   input cost 0.000218   1148 ms
+  in 1740   cached    0   written 1737   input cost 0.000217   923 ms
+  in 1740   cached    0   written 1737   input cost 0.000217   1068 ms
+  in 1739   cached    0   written 1736   input cost 0.000217   960 ms
+  in 1740   cached    0   written 1737   input cost 0.000217   744 ms
+  input cost of all five: 0.001088 USD
+
+with a mark after the help pages
+  in 1742   cached    0   written 1725   input cost 0.000217   1053 ms
+  in 1737   cached 1725   written    0   input cost 0.000018   760 ms
+  in 1737   cached 1725   written    0   input cost 0.000018   955 ms
+  in 1736   cached 1725   written    0   input cost 0.000018   1153 ms
+  in 1737   cached 1725   written    0   input cost 0.000018   971 ms
+  input cost of all five: 0.000291 USD
+
+without any caching, each 1,000 input tokens cost 0.000100 USD

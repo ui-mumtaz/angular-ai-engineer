@@ -1,0 +1,4 @@
+SDK alone (2 retries)                         3 requests
+our own loop with 3 tries around it           9 requests
+and a job queue that repeats that 3 times     27 requests
+429 with "wait 2 seconds": the SDK waited      2029 ms, 2 requests

@@ -18,6 +18,14 @@ export const MODELS: Record<string, ModelSpec> = {
     price: { input: 0.1, cachedInput: 0.01, cacheWrite: 0.125, output: 0.5 },
     longContext: { above: 272_000, inputMultiplier: 2, outputMultiplier: 1.5 },
   },
+  'claude-haiku-5-5': {
+    verifiedOn: '2026-12-25',
+    contextWindow: 1_000_000,
+    maxInput: 1_000_000,
+    maxOutput: 128_000,
+    price: { input: 0.1, cachedInput: 0.01, cacheWrite: 0.125, output: 0.5 }, // cacheWrite: for 5 minutes
+    longContext: { above: 100_000, inputMultiplier: 5, outputMultiplier: 5 },
+  },
 };
 
 export interface BilledUsage {

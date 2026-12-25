@@ -1,0 +1,1 @@
+50 requests at once: 20 answered, 30 refused with 429, Retry-After 3 s

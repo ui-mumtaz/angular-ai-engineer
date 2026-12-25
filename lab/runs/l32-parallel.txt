@@ -1,0 +1,2 @@
+one after the other 2806 ms
+at the same time    857 ms

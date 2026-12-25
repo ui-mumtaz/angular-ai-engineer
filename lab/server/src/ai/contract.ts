@@ -34,11 +34,13 @@ export interface TextRequest {
   instructions: string;
   input: string;
   media?: readonly Media[];
+  /** Text before `input` that is the same for many requests, for example our help pages. The provider may keep it for a while. */
+  stable?: string;
   /** Safety cap for everything the model generates, including reasoning. */
   maxOutputTokens: number;
 }
 
-export interface StreamRequest extends Omit<TextRequest, 'input' | 'media'> {
+export interface StreamRequest extends Omit<TextRequest, 'input' | 'media' | 'stable'> {
   messages: ChatMessage[];
 }
 
@@ -60,8 +62,13 @@ export interface ClientOptions {
 }
 
 export interface Usage {
+  /** Everything that was sent, cached or not. */
   inputTokens: number;
   outputTokens: number;
+  /** A part of `inputTokens`, much cheaper. */
+  cachedInputTokens?: number;
+  /** A part of `inputTokens`, a bit more expensive: saved for the next request. */
+  cacheWriteTokens?: number;
 }
 
 export interface StructuredRequest<S extends z.ZodType> extends TextRequest {

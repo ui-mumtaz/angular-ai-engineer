@@ -1,0 +1,5 @@
+0.89   How long can I get a refund for a yearly plan?   |   How long can I get a refund for a monthly plan?
+0.82   Can I add a seat on the Team plan?   |   Can I add a seat on the Starter plan?
+0.91   How do I turn on two-step sign-in?   |   How do I turn off two-step sign-in?
+0.60   How long can I get a refund for a yearly plan?   |   We pay once a year. Until when can we have our money back?
+0.79   What does an extra seat cost?   |   How much is one more seat?

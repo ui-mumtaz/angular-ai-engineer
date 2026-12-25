@@ -1,0 +1,24 @@
+ok 1 - the same request costs the same in our books, although the providers count differently
+ok 2 - Claude: a stable part gets its mark, the question does not, and written tokens are on the bill
+ok 3 - OpenAI: a stable part gets its mark, and a request without one is sent like before
+ok 4 - the highest price is never lower than the real one, and a model without a price is refused before the call
+ok 5 - cache key: spelling details do not matter, everything else does
+ok 6 - ten equal questions at the same moment make one call; later, the answer is old
+ok 7 - errors and "not found" are never saved
+ok 8 - rate limit: a burst, then a wait, and every customer has an own bucket
+ok 9 - rate limit over HTTP: 429 with Retry-After
+ok 10 - breaker: after three failures nobody waits any more, then one request tests it
+ok 11 - breaker: our own mistakes do not open it
+ok 12 - an empty budget is not sent to the second provider, and the customer gets a clear answer
+# tests 12
+# pass 12
+# fail 0
+ok 1 - every call is one row with its real price, and no text
+ok 2 - ten requests at the same moment cannot spend more than the budget
+ok 3 - the budget of one customer does not stop another one
+ok 4 - refused calls are free, but after a timeout we keep the reserved amount
+ok 5 - a reader who leaves the stream does not get a free answer
+ok 6 - yesterday is another budget
+# tests 6
+# pass 6
+# fail 0

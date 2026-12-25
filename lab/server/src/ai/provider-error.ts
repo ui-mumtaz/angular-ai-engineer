@@ -1,5 +1,5 @@
 /** One vocabulary for provider failures, so routes never import a vendor's error classes. */
-export type ProviderErrorKind = 'auth' | 'rate_limit' | 'timeout' | 'bad_request' | 'unavailable' | 'aborted' | 'bad_output';
+export type ProviderErrorKind = 'auth' | 'rate_limit' | 'timeout' | 'bad_request' | 'unavailable' | 'aborted' | 'bad_output' | 'budget';
 
 export class ProviderError extends Error {
   constructor(readonly kind: ProviderErrorKind, readonly provider: string, readonly status?: number, readonly providerRequestId?: string,
@@ -33,6 +33,7 @@ export function toHttp(e: ProviderError): { status: number; body: { code: string
     case 'rate_limit': return { status: 503, body: { code: 'busy', message: 'The assistant is busy. Please try again shortly.', retryable: true } };
     case 'timeout': return { status: 504, body: { code: 'timeout', message: 'The assistant took too long. Please try again.', retryable: true } };
     case 'unavailable': return { status: 502, body: { code: 'unavailable', message: 'The assistant is unavailable. Please try again.', retryable: true } };
+    case 'budget': return { status: 429, body: { code: 'budget', message: 'The daily limit for the assistant is used up. It starts again tomorrow.', retryable: false } };
     default: return { status: 502, body: { code: 'failed', message: 'The assistant could not answer.', retryable: false } };
   }
 }
