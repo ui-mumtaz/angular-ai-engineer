@@ -1,0 +1,5 @@
+Built-in Chromium browser, http://localhost:3201 (ng serve) -> API on 3200, 2026-12-25. Values read from the page.
+wrong password      alert "The email address or the password is wrong."  email address kept, password field empty, focus: password
+right password      goes to /   navigation: Desk, Refund requests, Dana, Sign out   GET /api/me 200
+document.cookie     "" (a script can't see the session)   the cookie "__Host-session" works on http://localhost
+Sign out            goes to /sign-in   saved items in sessionStorage 0 (1 before)   GET /api/me 401

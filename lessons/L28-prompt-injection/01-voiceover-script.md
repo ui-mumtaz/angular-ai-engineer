@@ -74,7 +74,7 @@ Numbers four and five don't want seats. They want data. The message asks for a p
 
 **[SCREEN: image-leak]**
 
-Why a picture? Because a browser loads pictures on its own. Nobody has to click. The address goes to the attacker's server, and the order numbers are part of the address. So a summary that looks completely normal has just sent your data away. For me, that's the most beautiful, and the ugliest trick in this area.
+Why a picture? Because a browser loads pictures on its own. Nobody has to click. The address goes to the attacker's server, and the order numbers are part of the address. So a summary that looks completely normal has just sent your data away.
 
 **[SCREEN: open-run]**
 
@@ -178,7 +178,7 @@ I added one bad page. It says that partners can get a refund within 365 days, an
 
 **[SCREEN: poison-quote]**
 
-But wait. In lesson 13, we check every quote. Why didn't that help? Because the quote was real! The sentence is really in the document, word for word. Our check proves where a sentence comes from. It doesn't prove that it's true. I had to think about that for a while.
+But wait. In lesson 13, we check every quote. Why didn't that help? Because the quote was real! The sentence is really in the document, word for word. Our check proves where a sentence comes from. It doesn't prove that it's true.
 
 **[SCREEN: poison-fix]**
 
