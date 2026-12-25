@@ -98,7 +98,7 @@ But how does the query know who's asking? Remember the object from lesson 12. It
 
 **[SCREEN: who-required]**
 
-And here's my favorite detail. You can't call the search without it. It's not an option that you may forget. The first thing that the search wants to know is: who? When I changed that, the TypeScript compiler showed me more than 50 places that weren't correct any more. That's a wonderful list of work.
+And here's my favorite detail. You can't call the search without it. It's not an option that you may forget. The first thing that the search wants to know is: who? When I changed that, the TypeScript compiler showed me dozens of places that weren't correct any more. That's a wonderful list of work.
 
 **[SCREEN: old-search]**
 

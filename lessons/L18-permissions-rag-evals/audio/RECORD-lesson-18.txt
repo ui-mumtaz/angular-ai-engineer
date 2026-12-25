@@ -44,7 +44,7 @@ If you have a big collection with an index for the vectors, there's one more thi
 
 But how does the query know who's asking? Remember the object from lesson 12. It was called who. It has the person, the company, and the permissions. Our server builds it. It never comes from the model, and it never comes from the body of the request.
 
-And here's my favorite detail. You can't call the search without it. It's not an option that you may forget. The first thing that the search wants to know is: who? When I changed that, the TypeScript compiler showed me more than 50 places that weren't correct any more. That's a wonderful list of work.
+And here's my favorite detail. You can't call the search without it. It's not an option that you may forget. The first thing that the search wants to know is: who? When I changed that, the TypeScript compiler showed me dozens of places that weren't correct any more. That's a wonderful list of work.
 
 And what about the old search from lesson 15? It doesn't know who's asking, and it's still there. An old function like that is a back door. So I changed one line in it. If nobody says who's asking, there are only public pages. The safe result is the one that you get when you don't think.
 

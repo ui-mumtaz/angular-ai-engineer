@@ -11,7 +11,7 @@ DEMO_USER=ben
   POST ask as another     {"code":"invalid","message":"Body must be { question: string } with up to 1000 characters","retryable":false} 400
   POST ask                {"outcome":"answered","text":"Alder Studio has a 15% discount on the Team plan, valid until 31 March 2027.","citations":[{"id":"cus_a/price-agreement.
 DEMO_USER=cara
-  GET documents           200  (the list was not captured in this run; see l18-doors.txt)
+  GET documents           200  "file":"cus_b/price-agreement.md"   [from a second start on the same day: the first start did not save this list]
   GET passage of Birch    {"id":"cus_b/price-agreement.md#discount","title":"Price agreement: Birch Logistics","section":"Discount","page":null,"text":"Birch Logistics pays the Team plan with a di
   POST documents          {"file":"cus_b/refunds.md","title":"Our refunds","passages":1,"changed":true} 201
   POST ask as another     {"code":"invalid","message":"Body must be { question: string } with up to 1000 characters","retryable":false} 400

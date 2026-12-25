@@ -58,7 +58,7 @@ DEMO_USER=anna npm start  # or in .env; try ben, cara and dana, too
 
 **Limits:** 20 cases with invented companies, and the prompt was repaired for a question that was already known. `who` and `prompt` ran before prompt version 2. The number check knows digits and simple English number words in the source. It doesn't see a wrong choice between two numbers that are both in the quote, and it never had to stop an answer in the live runs. Row level security isn't used.
 
-**The numbers of lesson 17** belong to its own checkpoint. Since this lesson, `l16` and `l17` ask as Dana.
+**The numbers of lesson 17** belong to its own checkpoint. Since this lesson, `l16` and `l17` ask as Dana. After the change, only `l16 ask` and `l17 filter` were run again. The way from an empty database (all three `load` commands, one after the other) wasn't run with the final code.
 
 ## Common errors
 | Mistake | Instead |
