@@ -2,6 +2,7 @@
 # Runs: lab/runs/l16-* (2026-12-25), live answers from gpt-6-luna. Code: commit c3ab67f (trimmed).
 exec(open("common.py", encoding="utf-8").read())
 LEAD = {  # large heading while the first item is still to come
+    "table-fix": "One passage for each row",
     "cold-wrong-answer": "I uploaded a contract, and asked a question",
     "pdf-title": "Now to the interesting part: the PDF",
     "word-html": "One warning about that HTML",

@@ -2,6 +2,7 @@
 # Runs: lab/runs/l18-* (2026-12-25), two invented companies. Code: commit dec757c (trimmed).
 exec(open("common.py", encoding="utf-8").read())
 LEAD = {  # large heading while the first item is still to come
+    "new-permission": "A permission changes",
     "prompt-idea": "The first idea is always the same",
     "prompt-result": "The model was good",
     "default": "What if a developer forgets it?",

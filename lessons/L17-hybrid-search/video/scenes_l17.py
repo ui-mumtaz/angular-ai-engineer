@@ -2,6 +2,7 @@
 # Runs: lab/runs/l17-* (2026-12-25), 16 documents, 72 passages, 38 questions. Code: commit ff0480b (trimmed).
 exec(open("common.py", encoding="utf-8").read())
 LEAD = {  # large heading while the first item is still to come
+    "measure-both": "I put both together, and I lost",
     "cold-worse": "So I added a word search",
     "common-words": "But “or” has a price, too",
     "twice": "So I tried to repair it",
