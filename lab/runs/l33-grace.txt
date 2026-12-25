@@ -1,0 +1,5 @@
+A process that ignores the signal. How long does docker stop wait? (measured by the container's own finish time)
+option 'none'   killed after 3046 ms, exit code 137
+option 'none'   killed after 3045 ms, exit code 137
+option '--stop-timeout 10'   killed after 10200 ms, exit code 137
+option '--stop-timeout 10'   killed after 10062 ms, exit code 137

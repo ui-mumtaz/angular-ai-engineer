@@ -10,8 +10,7 @@ import { dbOrderTools } from './orders.js';
 import { secured } from './secured.js';
 
 /** Used by main.ts: database first, and then the door in front of the application. */
-export async function securedLab(inside: Express, provider: ToolProvider) {
-  const pool = connect();
+export async function securedLab(inside: Express, provider: ToolProvider, pool = connect()) {
   const fresh = await migrate(pool);
   console.log(`[db] ready, new migrations: ${fresh.join(', ') || 'none'}`);
   const approvals = new Approvals(pool, new DemoPayments(pool));

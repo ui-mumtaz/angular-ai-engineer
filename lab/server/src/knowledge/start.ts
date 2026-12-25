@@ -11,9 +11,9 @@ import { Documents } from './documents.js';
 import { knowledgeRoutes } from './routes.js';
 
 /** Puts the parts together. Without a key for the embeddings, there is no knowledge base, and the rest of the server still works. */
-export async function startKnowledge(config: AppConfig, provider: AiProvider, whoIs: (req: Request) => Who | undefined = () => findUser(config.DEMO_USER ?? '')): Promise<Router | undefined> {
+export async function startKnowledge(config: AppConfig, provider: AiProvider, whoIs: (req: Request) => Who | undefined = () => findUser(config.DEMO_USER ?? ''), pool = connect()): Promise<Router | undefined> {
   if (!config.OPENAI_API_KEY) return undefined;
-  const pool = connect(), embedder = new OpenAiEmbedder(config.OPENAI_API_KEY.reveal()), index = new PgIndex(pool, embedder);
+  const embedder = new OpenAiEmbedder(config.OPENAI_API_KEY.reveal()), index = new PgIndex(pool, embedder);
   const search = new HybridIndex(pool, embedder, { reranker: new ModelReranker(provider), onProblem: (p) => console.error(`[search] weaker result: ${p}`) });
   pool.on('error', (e) => console.error(`[db] lost a connection: ${e.message}`)); // without this line, a database restart ends our server, too
   try { const fresh = await migrate(pool); if (fresh.length) console.log(`[db] new migrations: ${fresh.join(', ')}`); }

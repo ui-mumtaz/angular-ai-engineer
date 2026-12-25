@@ -4,7 +4,7 @@ import { LIMITS, UploadError, type Kind, type Parsed } from './parse.js';
 let running = 0;
 
 /** Reads a stranger's file in a separate thread. A file that never ends, or eats the memory, costs us that thread and not the server. */
-export async function parseSafely(kind: Kind, data: Uint8Array, { ms = LIMITS.parseMs, file = new URL('./parse-worker.ts', import.meta.url) } = {}): Promise<Parsed> {
+export async function parseSafely(kind: Kind, data: Uint8Array, { ms = LIMITS.parseMs, file = new URL(import.meta.url.endsWith('.ts') ? './parse-worker.ts' : './parse-worker.js', import.meta.url) } = {}): Promise<Parsed> {
   if (running >= 2) throw new UploadError('busy', 'We are reading other files right now. Please try again in a moment.');
   running++;
   const worker = new Worker(file, { workerData: { kind, data }, resourceLimits: { maxOldGenerationSizeMb: 256 } });

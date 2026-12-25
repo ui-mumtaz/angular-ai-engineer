@@ -1,0 +1,8 @@
+only the model call
+chat gpt-6-luna                |██████████████████████████████|  3237 ms   input_tokens=270 output_tokens=60
+
+with every attempt
+chat gpt-6-luna                |██████████████████████████████|  3325 ms   input_tokens=270 output_tokens=60
+  POST api.openai.com          |████                          |   405 ms   status_code=429 type=429
+  POST api.openai.com          |                         ████ |   487 ms   status_code=200
+

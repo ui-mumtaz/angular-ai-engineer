@@ -1,0 +1,8 @@
+{"at":"2026-12-25T06:45:40.522Z","level":"info","event":"request","requestId":"6c5ac30e","method":"POST","route":"/api/answer","status":200,"ms":185,"traceId":"fa19ab2b2696edd2147b19737af0af9c"}
+{"at":"2026-12-25T06:45:40.568Z","level":"info","event":"request","requestId":"05360f13","method":"POST","route":"/api/triage","status":400,"ms":9,"traceId":"6eede3a7ac73d2f905eff8dc460e6a06"}
+{"at":"2026-12-25T06:45:40.586Z","level":"info","event":"request","requestId":"4aa141de","method":"GET","route":"unmatched","status":404,"ms":8,"traceId":"30ad031ff16b4474569e7a40e9bc9c40"}
+
+http_server_request_duration_count{http_request_method="POST",http_route="/api/answer",http_response_status_code="200"} 1
+http_server_request_duration_count{http_request_method="POST",http_route="/api/triage",http_response_status_code="400"} 1
+http_server_request_duration_count{http_request_method="GET",http_route="unmatched",http_response_status_code="404"} 1
+ai_call_duration_count{provider="claude-mock",model="mock (no model call)",result="ok"} 1

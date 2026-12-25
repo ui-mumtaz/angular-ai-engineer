@@ -1,0 +1,4 @@
+everything is fine   alive 200   ready 200 {"ok":true,"checks":{"database":"ok"}}
+{"at":"2026-12-25T06:43:38.241Z","level":"warn","event":"not_ready","check":"database"}
+database is gone     alive 200   ready 503 {"ok":false,"checks":{"database":"failed"}}
+database is back     alive 200   ready 200 {"ok":true,"checks":{"database":"ok"}}

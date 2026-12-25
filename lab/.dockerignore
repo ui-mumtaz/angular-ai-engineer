@@ -1,0 +1,16 @@
+# Everything is forbidden, and then we allow a few things. So a new .env or a private file can never slip in.
+*
+!server/package.json
+!server/package-lock.json
+!server/tsconfig.json
+!server/tsconfig.build.json
+!server/src
+!server/db
+!knowledge
+**/*.test.ts
+**/*.dbtest.ts
+# Demo accounts with public passwords never belong into an image.
+server/db/seed
+server/src/auth/seed.ts
+server/src/auth/test-server.ts
+**/.env*

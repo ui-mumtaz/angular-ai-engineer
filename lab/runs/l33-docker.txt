@@ -1,0 +1,50 @@
+== a fake .env in the folder, then build again
+user: node
+.env files: 0
+test files: 0
+TypeScript compiler: 0 files
+app folder: 107M
+== size on disk
+aae-m11-support-desk 449MB
+aae-m11-build 551MB
+
+== start, with fixed development answers and our own database
+livez  {"ok":true} 200
+readyz {"ok":true,"checks":{"database":"ok"}} 200
+answer {"text":"[mock Claude] Same contract, different adapter.","finish":"complete"} 200
+health status of Docker: healthy
+[config] {"provider":"claude-mock","fallback":"none","openai":{"key":"missing","model":"gpt-6-luna"},"anthropic":{"key":"missing","model":"claude-haiku-5-5"},"prompt":"support-answer@3","port":3100}
+{"at":"2026-12-25T06:54:45.553Z","level":"info","event":"started","port":3100,"provider":"claude-mock","model":"mock (no model call)"}
+[answer] prompt=support-answer@3 provider=claude-mock finish=complete in=- out=- attempts=1 provider_request_id=-
+{"at":"2026-12-25T06:54:48.077Z","level":"info","event":"request","requestId":"2fdae93f","method":"POST","route":"/api/answer","status":200,"ms":78,"traceId":"92cbaa3adcc8dba501ebee1fadd9946c"}
+
+== without a key
+Invalid server configuration:
+  - OPENAI_API_KEY: required when AI_PROVIDER=openai (put it in server/.env)
+exit code 1
+
+== docker stop, no customer connected
+stopped after 3274 ms, exit code 0
+{"at":"2026-12-25T06:55:20.373Z","level":"info","event":"stopping","signal":"SIGTERM"}
+{"at":"2026-12-25T06:55:21.379Z","level":"info","event":"stopped","signal":"SIGTERM","ms":1006}
+
+== stop in the middle of an answer of 8 seconds   our stop code: no   node is not process 1 (--init)
+customer: 3 pieces, end event: 0, curl exit code 18
+server: exit code 143
+
+== stop in the middle of an answer of 8 seconds   our stop code: no   
+customer: 8 pieces, end event: 1, curl exit code 0
+server: exit code 137
+
+== stop in the middle of an answer of 8 seconds   our stop code: yes   
+customer: 8 pieces, end event: 1, curl exit code 0
+server: exit code 0
+{"at":"2026-12-25T07:00:19.607Z","level":"info","event":"stopping","signal":"SIGTERM"}
+{"at":"2026-12-25T07:00:25.131Z","level":"info","event":"stopped","signal":"SIGTERM","ms":5524}
+
+== stop in the middle of an answer of 60 seconds   our stop code: yes   
+customer: 10 pieces, end event: 0, curl exit code 18
+server: exit code 0
+{"at":"2026-12-25T07:00:41.003Z","level":"info","event":"stopping","signal":"SIGTERM"}
+{"at":"2026-12-25T07:00:49.006Z","level":"warn","event":"connections_cut"}
+{"at":"2026-12-25T07:00:49.009Z","level":"info","event":"stopped","signal":"SIGTERM","ms":8006}

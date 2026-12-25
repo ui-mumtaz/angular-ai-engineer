@@ -30,6 +30,14 @@ const EnvSchema = z.object({
   /** Until there is a real sign-in, every browser is this user, for example DEMO_USER=anna. Without it, nobody is signed in. Only for your own computer. */
   DEMO_USER: z.string().optional(),
   PORT: z.coerce.number().int().min(1).max(65535).default(3100),
+  APP_VERSION: z.string().default('dev'),
+  /** Traces are sent only if this is set. The name is the standard one of OpenTelemetry. */
+  OTEL_EXPORTER_OTLP_ENDPOINT: z.preprocess((v) => v || undefined, z.url().optional()),
+  /** Never the public port, and only for this computer if nobody says something else. */
+  METRICS_PORT: z.preprocess((v) => v || undefined, z.coerce.number().int().min(1).max(65535).optional()),
+  METRICS_HOST: z.string().default('127.0.0.1'),
+  /** How many proxies of our own stand in front of this server. */
+  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(0),
 }).superRefine((env, ctx) => {
   // Fail fast at startup, not on the first customer request.
   const used = (name: 'openai' | 'claude') => env.AI_PROVIDER === name ? `AI_PROVIDER=${name}` : env.AI_FALLBACK === name ? `AI_FALLBACK=${name}` : undefined;

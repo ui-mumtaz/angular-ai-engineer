@@ -1,0 +1,14 @@
+ok 1 - one request is one tree: route, model call, and every attempt of the SDK
+ok 2 - no question, no answer, and no error text in any log line or span
+ok 3 - an unknown address gets one name, not its own
+ok 4 - a browser that leaves the stream is visible, and is not counted as a finished answer
+ok 5 - behind a proxy, two customers are two customers; without one, nobody can invent an address
+ok 6 - the log drops every field that is not on the list
+ok 7 - alive and ready are two questions
+ok 8 - a check that hangs is a no, and not a request that never ends
+ok 9 - stop: the running answer gets its end, new connections are refused, and the last steps run once
+ok 10 - stop: an answer that takes too long is cut before the platform does it
+ok 11 - traces arrive at a collector, also the ones from the last second
+# tests 11
+# pass 11
+# fail 0

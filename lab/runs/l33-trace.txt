@@ -1,0 +1,12 @@
+answer a question              |██████████████████████████████|  2252 ms   outcome=answered
+  search                       |████████                      |   580 ms   hits=3
+    POST api.openai.com        |███████                       |   561 ms   status_code=200
+  chat gpt-6-luna              |        ██████████████████████|  1668 ms   input_tokens=322 output_tokens=159
+    POST api.openai.com        |        ██████████████████████|  1634 ms   status_code=200
+
+answer a question              |██████████████████████████████|  1676 ms   outcome=answered
+  search                       |██████                        |   357 ms   hits=3
+    POST api.openai.com        |██████                        |   352 ms   status_code=200
+  chat gpt-6-luna              |      ████████████████████████|  1316 ms   input_tokens=322 output_tokens=114
+    POST api.openai.com        |      ██████████████████████  |  1205 ms   status_code=200
+
