@@ -1,0 +1,16 @@
+support  get_order  7d35f4ddab4098989f6e5d81aecc1c96
+   Returns item, status, total and date of one order of the signed-in customer. Use it when the customer names an order number. If you only know that they mean "my last order", use list_orders.
+   {"order_id":{"type":"string","pattern":"^ORD-\\d{4}$","description":"Order number, for example ORD-1234"}}
+   says about itself: {"readOnlyHint":true,"openWorldHint":false}
+support  list_orders  7cb4ea5b6a09b13491a0e214381063ed
+   Returns the orders of the signed-in customer, newest first. Use it when the customer asks about their orders without an order number.
+   {"limit":{"type":"integer","minimum":1,"maximum":10,"description":"How many orders; use 3 if the customer does not say"}}
+   says about itself: {"readOnlyHint":true,"openWorldHint":false}
+support  search_help  b8aacf037aba7738dbb9c9a07105916c
+   Searches the public help pages and returns up to 3 passages with their address. Use it for questions about how the product works, prices, refunds and support hours. For the orders of a customer, use list_orders.
+   {"question":{"type":"string","minLength":3,"maxLength":300,"description":"The question in the words of the customer"}}
+   says about itself: {"readOnlyHint":true,"openWorldHint":false}
+status  service_status  cff94b40804656747184c3feb70dd362
+   Returns whether a service is running.
+   {"service":{"type":"string","enum":["export","sign-in","payments"],"description":"Which service"}}
+   says about itself: {"readOnlyHint":true}

@@ -1,0 +1,18 @@
+server   {"requestId":"req-1","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+backend  {"requestId":"req-1","userId":"anna","customerId":"cus_a","tool":"support_list_orders","outcome":"ok","changes":false}
+question What is the status of my last order?
+answer   Your last order, ORD-1042 for 5 extra seats, is processing.
+tokens   755 in, 40 out
+
+server   {"requestId":"req-2","userId":"anna","customerId":"cus_a","tool":"search_help","outcome":"ok","changes":false}
+backend  {"requestId":"req-2","userId":"anna","customerId":"cus_a","tool":"support_search_help","outcome":"ok","changes":false}
+question I pay yearly. How long can I ask for a refund?
+answer   For yearly plans, you can request a refund within 30 days of the payment. Only the account owner can submit the request.
+tokens   850 in, 61 out
+
+server   {"requestId":"req-3","userId":"anna","customerId":"cus_a","tool":"get_order","outcome":"ok","changes":false}
+backend  {"requestId":"req-3","userId":"anna","customerId":"cus_a","tool":"support_get_order","outcome":"ok","changes":false}
+question What is the status of order ORD-1040?
+answer   I couldn’t find order ORD-1040, so I can’t confirm its status.
+tokens   696 in, 45 out
+

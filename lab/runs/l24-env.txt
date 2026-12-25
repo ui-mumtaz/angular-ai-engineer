@@ -1,0 +1,2 @@
+our complete environment   DEMO_API_KEY → not-a-real-key
+the default of the SDK     DEMO_API_KEY → not there

@@ -1,0 +1,2 @@
+as it came    Object schema at `<root>` must set `additionalProperties: false` to be compatible with strict Structured Outputs.
+closed by us  accepted

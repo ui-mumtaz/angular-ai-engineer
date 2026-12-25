@@ -1,0 +1,4 @@
+server   {"requestId":"req-42","userId":"anna","customerId":"cus_a","tool":"get_order","outcome":"ok","changes":false}
+backend  {"requestId":"req-42","userId":"anna","customerId":"cus_a","tool":"support_get_order","outcome":"ok","changes":false}
+backend  {"requestId":"req-42","userId":"anna","customerId":"cus_a","tool":"support_get_order","outcome":"invalid_arguments","changes":false}
+backend  {"requestId":"req-42","userId":"anna","customerId":"cus_a","tool":"(unknown)","outcome":"unknown_tool","changes":false}

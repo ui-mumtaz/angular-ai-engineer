@@ -1,0 +1,11 @@
+anna, token for support + orders:read: support_get_order, support_list_orders, support_search_help
+   support_list_orders → ok {"orders":[{"id":"ORD-1042","item":"5 extra seats","status":"processing","total":"60.00 USD","date":"2026-12-22"},{"id":
+
+[mcp] support: get_order refused, missing
+[mcp] support: list_orders refused, missing
+anna, token for support: support_search_help
+   support_list_orders → unknown_tool {"error":"unknown_tool"}
+
+cara, token for support + orders:read: support_get_order, support_list_orders, support_search_help
+   support_list_orders → ok {"orders":[{"id":"ORD-1040","item":"Starter plan, 1 year","status":"refunded","total":"120.00 USD","date":"2026-11-19"}]
+

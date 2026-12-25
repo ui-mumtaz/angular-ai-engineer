@@ -8,6 +8,10 @@ import { Once } from '../tools/once.js';
 import { runTool, toolsFor, type Tool } from '../tools/tool.js';
 import type { Who } from '../tools/who.js';
 
+/** The caller may send the id of its own request along, so both audit logs can be read together. It's for the log only: anybody can write anything in there. */
+export const REQUEST_ID = 'com.example.support/request-id';
+const requestIdOf = (meta: Record<string, unknown> | undefined) => { const id = meta?.[REQUEST_ID]; return typeof id === 'string' && /^[\w-]{1,64}$/.test(id) ? id : randomUUID(); };
+
 export interface SupportServer {
   /** One server object belongs to one user. It never asks anybody who they are: whoever builds it has to know. */
   who: Who;
@@ -30,7 +34,7 @@ export function createSupportServer({ who, tools, help, pages, audit, toolMs = 1
   // Nothing that changes something: a retry gets a new message id here, so our "only once" from lesson 12 could not recognize it.
   for (const tool of toolsFor(who, tools).filter((t) => !t.changes)) {
     server.registerTool(tool.name, { description: tool.description, inputSchema: tool.input as z.ZodObject, annotations: { readOnlyHint: true, openWorldHint: false } }, async (args, ctx) => {
-      const { outcome, result } = await runTool(tools, { id: String(ctx.mcpReq.id), name: tool.name, arguments: JSON.stringify(args) }, { who, requestId: randomUUID(), signal: ctx.mcpReq.signal, once: new Once(), audit }, toolMs);
+      const { outcome, result } = await runTool(tools, { id: String(ctx.mcpReq.id), name: tool.name, arguments: JSON.stringify(args) }, { who, requestId: requestIdOf(ctx.mcpReq._meta), signal: ctx.mcpReq.signal, once: new Once(), audit }, toolMs);
       return { content: [{ type: 'text', text: result.output }], ...(outcome !== 'ok' && { isError: true }) };
     });
   }
@@ -40,10 +44,10 @@ export function createSupportServer({ who, tools, help, pages, audit, toolMs = 1
     inputSchema: z.object({ question: z.string().trim().min(3).max(300).describe('The question in the words of the customer') }),
     outputSchema: found, // the client gets data that it can check, and not only text
     annotations: { readOnlyHint: true, openWorldHint: false },
-  }, async ({ question }) => {
+  }, async ({ question }, ctx) => {
     const hits = await help.search(question, 3);
     const output = { passages: hits.map(({ passage: p }) => ({ uri: `help://${p.file.replace(/\.md$/, '')}`, title: p.title, section: p.section, text: p.text })) };
-    audit({ at: new Date().toISOString(), requestId: randomUUID(), userId: who.userId, customerId: who.customerId, tool: 'search_help', outcome: 'ok', changes: false });
+    audit({ at: new Date().toISOString(), requestId: requestIdOf(ctx.mcpReq._meta), userId: who.userId, customerId: who.customerId, tool: 'search_help', outcome: 'ok', changes: false });
     return { content: [{ type: 'text', text: JSON.stringify(output) }], structuredContent: output };
   });
 

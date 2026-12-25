@@ -1,0 +1,6 @@
+no token                   401  {"error":"invalid_token","error_description":"Missing Authorization header"}
+made-up token              401  {"error":"invalid_token","error_description":"unknown token"}
+token for another server   401  {"error":"invalid_token","error_description":"Token was not issued for this resource"}
+expired token              401  {"error":"invalid_token","error_description":"Token has expired"}
+token without "support"    403  {"error":"insufficient_scope","error_description":"Insufficient scope"}
+right token                200  {"result":{"tools":[{"name":"get_order","description":"Returns item, status, total and date of one order of th
