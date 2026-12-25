@@ -1,0 +1,3 @@
+reading 1   Data import: 265.00. Training: 380.00. Sum: 1,557.00.
+reading 2   Data import: 265.00. Training: 330.00. Sum: 1557.00.
+disagree    380.00, 330.00

@@ -1,0 +1,16 @@
+POST /api/scans 201 14492 ms
+   {"number":1,"by":"file","doubts":[]}
+   {"number":2,"by":"model","doubts":[]}
+   {"number":3,"by":"model","doubts":["two readings disagree about: 10, 5, 0"]}
+   {"number":4,"by":"model","doubts":["1 unreadable place"]}
+
+POST ask What does the training cost? 200 1961 ms
+   {"outcome":"answered","text":"Training costs $190 per half day, for a total of $380 for two half-days.","sources":[{"page":2,"quote":"Item: Training, half a day; Quantity: 2; Price each: 190.00; Total: 380.00","readByModel":true,"doubts":[]}]}
+
+POST ask Can it be moved? 200 2670 ms
+   {"outcome":"answered","text":"Yes. Unused training can be moved once.","sources":[{"page":4,"quote":"Unused training can be moved once, but it is not paid back.","readByModel":true,"doubts":["1 unreadable place"]}]}
+
+POST ask How many days before the end do I have to cancel? 200 2381 ms
+   {"outcome":"not_found","text":"I couldn't find that in this document. But page 4 is hard to read, so please look at the original page.","sources":[]}
+
+GET page 4 200 image/png 105447 bytes 343 ms

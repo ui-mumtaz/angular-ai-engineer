@@ -1,0 +1,4 @@
+page 1    239 characters of text   0 large pictures   → use the text, no model
+page 2      0 characters of text   1 large picture    → a model reads the page
+page 3    102 characters of text   1 large picture    → a model reads the page
+page 4      0 characters of text   1 large picture    → a model reads the page

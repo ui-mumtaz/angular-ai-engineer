@@ -1,0 +1,9 @@
+customer  And when is it?
+found     Page 4 (0.20), Page 1 (0.17), Page 2 (0.16)
+answer    answered: The training is scheduled for January 19 at 9:30; the year isn’t specified.
+
+customer  And how long can I still get my data after that?
+found     Page 4 (0.47), Page 1 (0.28), Page 3 (0.26)
+answer    answered: You can download all your data for 60 days after the agreement ends. Then it is deleted.
+
+counted here: 15551 in, 1954 out, 0.00253 USD

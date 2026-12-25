@@ -1,0 +1,11 @@
+longest side 1600   2415 tokens in per reading   19 numbers read, different from the paper: none
+    our doubts: none
+longest side 1000   1138 tokens in per reading   19 numbers read, different from the paper: none
+    our doubts: none
+longest side 700     677 tokens in per reading   19 numbers read, different from the paper: none
+    our doubts: none
+longest side 500     485 tokens in per reading   19 numbers read, different from the paper: 19, 14
+    our doubts: none
+longest side 400     395 tokens in per reading   19 numbers read, different from the paper: 2071, 21, 19, 201, 30, 14
+    our doubts: 1 unreadable place | two readings disagree about: 201, 265.00, 1557.00, 2011, 65.00, 1357.00
+counted here: 10220 in, 6474 out, 0.00426 USD

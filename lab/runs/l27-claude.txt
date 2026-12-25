@@ -1,0 +1,4 @@
+{"type":"image","source":{"type":"base64","media_type":"image/png","data":"… 259360 characters"}}
+{"type":"text","text":"Copy the page in the picture."}
+{"type":"document","source":{"type":"base64","media_type":"application/pdf","data":"… 438320 characters"}}
+{"type":"text","text":"What does the training cost?"}

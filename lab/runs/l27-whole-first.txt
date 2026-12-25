@@ -1,0 +1,9 @@
+customer  What does the training cost?
+answer    The training costs $380 total for two half-day sessions, before tax.
+tokens    7075 in, 19 out, 3717 ms
+
+customer  How many days before the end do I have to cancel?
+answer    You must give written notice at least 30 days before the end of the 12-month term.
+tokens    7081 in, 139 out, 3105 ms
+
+counted here: 14156 in, 158 out, 0.00149 USD

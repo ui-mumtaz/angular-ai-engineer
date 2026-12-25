@@ -1,0 +1,52 @@
+--- page 1, by file, 0 in, 0 out, 1 ms
+Service agreement
+Between Demo Workspace and Example Bakery.
+The agreement starts on February 1, 2027.
+It includes the Team plan with 25 seats and 100 GB of storage. The prices are on
+page 2.
+Support answers on working days within 8 hours.
+doubts: none
+--- page 2, by model, 4828 in, 1061 out, 4061 ms
+Price list
+For Example Bakery, offer number DW-2071
+Item; Quantity; Price each; Total
+Item: Team plan, 1 year; Quantity: 1; Price each: 480.00; Total: 480.00
+Item: Extra seats, 1 year; Quantity: 3; Price each: 144.00; Total: 432.00
+Item: Data import; Quantity: 1; Price each: 265.00; Total: 265.00
+Item: Training, half a day; Quantity: 2; Price each: 190.00; Total: 380.00
+Item: Sum in USD; Total: 1,557.00
+All prices are without tax. Payment is due within 21 days after the invoice.
+Handwritten: Training on January 19, 9:30.
+Handwritten: Please call Ms. Example first!
+doubts: none
+--- page 3, by model, 4828 in, 550 out, 2201 ms
+Your last six months
+
+We plan the support with these numbers. If your team grows, please tell us early.
+
+Support requests per month
+10
+5
+0
+Jul
+Aug
+Sep
+Oct
+Nov
+Dec
+
+Page 3 of 4
+Chart: Bar chart, “Support requests per month”: Jul 4; Aug 6; Sep 3; Oct 11; Nov 5; Dec 2.
+doubts: none
+--- page 4, by model, 4828 in, 463 out, 2530 ms
+End of the agreement
+
+The agreement runs for 12 months. After that, it continues for another 12 months, unless one side ends it in writing.
+
+A notice must arrive at least [unreadable] days before the end of the 12 months.
+
+After the end, the customer can download all data for 60 days. Then we delete it.
+
+Unused training can be moved once, but it is not paid back.
+doubts: 1 unreadable place
+counted here: 14484 in, 2074 out, 0.00249 USD

@@ -1,0 +1,18 @@
+version 1  try 1  And when is it?  →  When is the training?
+version 1  try 2  And when is it?  →  When is the training?
+version 1  try 3  And when is it?  →  When is the training?
+version 2  try 1  And when is it?  →  And when is training?
+version 2  try 2  And when is it?  →  And when is the training?
+version 2  try 3  And when is it?  →  And when is the training?
+version 1  try 1  How many days before the end do I have to cancel?  →  How many days before the end of the training do I have to cancel?
+version 1  try 2  How many days before the end do I have to cancel?  →  How many days before the end of the training do I have to cancel?
+version 1  try 3  How many days before the end do I have to cancel?  →  How many days before the end of the training do I have to cancel?
+version 2  try 1  How many days before the end do I have to cancel?  →  How many days before the end do I have to cancel?
+version 2  try 2  How many days before the end do I have to cancel?  →  How many days before the end do I have to cancel?
+version 2  try 3  How many days before the end do I have to cancel?  →  How many days before the end do I have to cancel?
+version 1  try 1  Can it be moved?  →  Can the training be moved?
+version 1  try 2  Can it be moved?  →  Can the training be moved?
+version 1  try 3  Can it be moved?  →  Can the training be moved?
+version 2  try 1  Can it be moved?  →  Can the training be moved?
+version 2  try 2  Can it be moved?  →  Can the training be moved?
+version 2  try 3  Can it be moved?  →  Can the training be moved?

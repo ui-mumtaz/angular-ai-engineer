@@ -1,5 +1,7 @@
+import { followUp } from './follow-up.js';
 import { knowledgeAnswer } from './knowledge-answer.js';
 import { passageRerank } from './passage-rerank.js';
+import { pageReading } from './page-reading.js';
 import { screenReading } from './screen-reading.js';
 import { supportAnswer } from './support-answer.js';
 import { ticketTriage } from './ticket-triage.js';
@@ -20,7 +22,7 @@ export interface RenderedPrompt {
 }
 
 /** Every version stays here. A published version is never edited: add the next one instead. */
-export const prompts = { 'support-answer': supportAnswer, 'ticket-triage': ticketTriage, 'knowledge-answer': knowledgeAnswer, 'passage-rerank': passageRerank, 'screen-reading': screenReading };
+export const prompts = { 'support-answer': supportAnswer, 'ticket-triage': ticketTriage, 'knowledge-answer': knowledgeAnswer, 'passage-rerank': passageRerank, 'screen-reading': screenReading, 'page-reading': pageReading, 'follow-up': followUp };
 export type PromptId = keyof typeof prompts;
 type VarsOf<I extends PromptId> = Parameters<(typeof prompts)[I][number]['input']>[0];
 

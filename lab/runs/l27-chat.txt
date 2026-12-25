@@ -1,0 +1,35 @@
+customer  What does the training cost?
+searched  What does the training cost?
+answer    answered: Training costs $190 per half-day, or $380 for the two half-days, before tax.
+source    page 2, read by a model: "Item: Training, half a day; Quantity: 2; Price each: 190.00; Total: 380.00"
+tokens    745
+
+customer  And when is it?
+searched  And when is the training?
+answer    answered: The training is on January 19 at 9:30.
+source    page 2, read by a model: "Handwritten: Training on January 19, 9:30."
+tokens    954
+
+customer  How many days before the end do I have to cancel?
+searched  How many days before the end do I have to cancel?
+answer    not_found: I couldn't find that in this document. But page 4 is hard to read, so please look at the original page.
+tokens    932
+
+customer  And how long can I still get my data after that?
+searched  And how long can I still get my data after canceling?
+answer    answered: You can download all your data for 60 days after the agreement ends.
+source    page 4, read by a model: "After the end, the customer can download all data for 60 days."   (1 unreadable place)
+tokens    1033
+
+customer  Which month had the most support requests?
+searched  Which month had the most support requests?
+answer    answered: October had the most support requests, with 11.
+source    page 3, read by a model: "Chart: Bar chart of support requests per month: Jul 4; Aug 6; Sep 3; Oct 11; Nov 5; Dec 2."   (two readings disagree about: 10, 5, 0)
+tokens    889
+
+customer  Can I pay with a credit card?
+searched  Can I pay with a credit card?
+answer    not_found: I couldn't find that in this document.
+tokens    930
+
+counted here: 14490 in, 1585 out, 0.00224 USD
