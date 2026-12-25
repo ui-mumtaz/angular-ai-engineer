@@ -100,6 +100,14 @@ CSS = """
 MOTION = "mg"   # "mg" = motion-graphics move in / move out (from Lesson 1.3); a scenes file may set MOTION = "classic"
 
 
+def lead_text(k):
+    """The heading without its technical parts: 'Live · lab/runs/x.txt · shortened' → 'Live'."""
+    parts = [p.strip() for p in k.split("·")]
+    keep = [p for p in parts if not re.search(r"lab/|\.txt|shortened|trimmed|simplified|illustration|split over lines|comments added|not measured|no model|calculated", p, re.I)]
+    t = keep[0] if keep else re.split(r"[/ ]", parts[0])[-1]
+    return t[:1].upper() + t[1:] if not re.search(r"\.(ts|sql|html)$", t) else t
+
+
 def scene(sid, dur, body, tweens, fade_in=True):
     if MOTION == "classic":
         fade = ((f"tl.fromTo('#{sid}-wrap', {{opacity: 0}}, {{opacity: 1, duration: 0.3, ease: 'power1.out'}}, 0);\n" if fade_in else "") +
@@ -128,6 +136,11 @@ def scene(sid, dur, body, tweens, fade_in=True):
                 f""
                 f"tl.to('#{sid}-wrap > *', {{opacity: 0, x: -160, duration: 0.4, stagger: 0.06, ease: 'power2.in'}}, {max(0.5, dur - 0.85):.2f});\n"
                 f"tl.to('#{sid}-wrap', {{opacity: 0, duration: 0.15}}, {max(0.6, dur - 0.18):.2f});\n")
+    if MOTION == "mg4" and not sid.startswith("brand"):
+        # the last item of a slide stays readable for 1.3 s before the slide leaves (leaving starts at dur - 0.85)
+        latest = dur - 2.15
+        tweens = re.sub(r"(?m)^(tl\.fromTo\('#[\w-]+', .*(?:rotationY: -42|scaleX: 0\}).*, )([\d.]+)(\);)$",
+                        lambda m: m[1] + f"{min(float(m[2]), latest + (0.3 if 'scaleX: 0}' in m[1] else 0)):.2f}" + m[3], tweens)
     if MOTION == "mg4":
         # v4 "2.5D": everything is 2D, staged in perspective so it reads as 3D
         own = sorted(set(re.findall(r"#([\w-]+)", tweens)))
@@ -166,6 +179,18 @@ def scene(sid, dur, body, tweens, fade_in=True):
     <div id="{sid}-wipe" data-layout-allow-overlap style="position:absolute;inset:-200px;z-index:50;pointer-events:none;background:linear-gradient(110deg,rgba(139,92,246,0) 30%,rgba(196,181,253,.55) 48%,rgba(147,197,253,.5) 52%,rgba(96,165,250,0) 70%);opacity:0"></div>
     <div id="{sid}-prog" data-layout-allow-overlap style="position:absolute;left:0;bottom:0;height:4px;width:100%;transform-origin:left center;background:linear-gradient(90deg,#8b5cf6,#60a5fa);box-shadow:0 0 12px rgba(139,92,246,.8)"></div>""")
         P = "transformPerspective: 1600"
+        # nothing to see until a late first cue? Then the heading fills the screen, and leaves when the first item is spoken
+        cue = [float(x) for x in re.findall(r"^tl\.fromTo\(.*, ([\d.]+)\);", tweens, re.M)]
+        km = re.search(r'<div class="kicker"[^>]*?color:([^;"]+)[^>]*>(.*?)</div>', body, re.S)
+        first_cue = min(cue) if cue else 0
+        lead = globals().get("LEAD", {}).get(sid) or (lead_text(km[2]) if km else "")
+        lead_on = bool(fade_in and km and lead and first_cue > 3.2)
+        enter = first_cue - 0.35 if lead_on else 0.3
+        if lead_on:
+            print(f"  lead {sid:18} {first_cue:5.1f} s  {lead}")
+            decor += (f'\n    <div id="{sid}-lead" data-layout-allow-overlap style="position:absolute;left:0;right:0;top:300px;display:flex;flex-direction:column;align-items:center;gap:34px;text-align:center">'
+                      f'<div class="h1" style="font-size:{104 if len(lead) < 34 else 84}px;line-height:1.12;max-width:1500px;color:#fff;text-wrap:balance">{lead}</div>'
+                      f'<div id="{sid}-leadbar" style="width:220px;height:8px;border-radius:8px;background:{km[1]};box-shadow:0 0 26px {km[1]}"></div></div>')
         fade = (f"tl.fromTo('#{sid}-floor', {{backgroundPosition: '0px 0px'}}, {{backgroundPosition: '0px {int(dur * 40)}px', duration: {dur:.2f}, ease: 'none'}}, 0);\n"
                 f"tl.fromTo('#{sid}-wrap', {{rotationY: -3.5, rotationX: 2.5, scale: 0.99, {P}}}, {{rotationY: 3.5, rotationX: -1.5, scale: 1.035, duration: {dur:.2f}, ease: 'sine.inOut'}}, 0);\n"
                 f"tl.fromTo('#{sid}-prog', {{scaleX: 0}}, {{scaleX: 1, duration: {dur:.2f}, ease: 'none'}}, 0);\n")
@@ -173,6 +198,10 @@ def scene(sid, dur, body, tweens, fade_in=True):
             sgn = 1 if n % 2 == 0 else -1
             fade += (f"tl.fromTo('#{sid}-s{n}', {{y: {-30 * sgn}, x: {20 * sgn}, rotation: {-12 * sgn}, scale: 0.9}}, "
                      f"{{y: {40 * sgn}, x: {-60 * sgn}, rotation: {14 * sgn}, scale: 1.08, duration: {dur:.2f}, ease: 'sine.inOut'}}, 0);\n")
+        if lead_on:
+            fade += (f"tl.fromTo('#{sid}-lead', {{opacity: 0, rotationX: -50, y: 90, z: -260, {P}}}, {{opacity: 1, rotationX: 0, y: 0, z: 0, duration: 0.8, ease: 'expo.out'}}, 0.3);\n"
+                     f"tl.fromTo('#{sid}-leadbar', {{scaleX: 0}}, {{scaleX: 1, duration: {max(0.8, first_cue - 1.4):.2f}, ease: 'none'}}, 0.6);\n"
+                     f"tl.to('#{sid}-lead', {{opacity: 0, y: -110, scale: 0.7, duration: 0.35, ease: 'power2.in'}}, {first_cue - 0.55:.2f});\n")
         shp = json.dumps([f"#{sid}-s{n}" for n in range(3)])
         if fade_in:
             fade += (f"tl.fromTo('#{sid}-wipe', {{xPercent: -70, opacity: 1}}, {{xPercent: 70, opacity: 1, duration: 0.8, ease: 'power2.inOut'}}, 0);\n"
@@ -181,7 +210,7 @@ def scene(sid, dur, body, tweens, fade_in=True):
                      f"tl.fromTo({shp}, {{opacity: 0}}, {{opacity: 0.75, duration: 0.8}}, 0);\n"
                      f"tl.fromTo(gsap.utils.toArray('#{sid}-wrap > *').filter(e => !{json.dumps(own)}.includes(e.id)), "
                      f"{{opacity: 0, rotationX: -50, y: 90, z: -260, {P}, transformOrigin: '50% 100%'}}, "
-                     f"{{opacity: 1, rotationX: 0, y: 0, z: 0, duration: 0.9, stagger: 0.13, ease: 'expo.out'}}, 0.3);\n")
+                     f"{{opacity: 1, rotationX: 0, y: 0, z: 0, duration: 0.9, stagger: 0.13, ease: 'expo.out'}}, {enter:.2f});\n")
         fade += (f"tl.to('#{sid}-wrap > *', {{opacity: 0, rotationY: 38, x: -240, z: -320, {P}, transformOrigin: '0% 50%', duration: 0.45, stagger: 0.05, ease: 'power3.in'}}, {max(0.5, dur - 0.85):.2f});\n"
                  f"tl.to('#{sid}-wrap', {{opacity: 0, duration: 0.15}}, {max(0.6, dur - 0.18):.2f});\n")
     if MOTION == "mg3":

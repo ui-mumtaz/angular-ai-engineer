@@ -1,6 +1,18 @@
 # Scenes for Lesson 13 "RAG architecture: search first, then answer, then prove it".
 # Runs: lab/runs/l13-* (2026-12-24). without, ask, outside, tokens, change, meaning: live gpt-6-luna. The rest: no model. Code: commit 966afbf (trimmed).
 exec(open("common.py", encoding="utf-8").read())
+LEAD = {  # large heading while the first item is still to come
+    'cold-after': 'The same model, asked again',
+    'tokens-run': 'What if we send everything?',
+    'first-half': 'First half: ingestion',
+    'second-half': 'Second half: three steps',
+    'check-number': 'Does this source exist?',
+    'fake-limit': 'Now the honest part',
+    'outside-run': 'A question outside our pages',
+    'model-innocent': 'Who is responsible?',
+    'search-idea': 'An old idea, and a really good one',
+    'score-limit': 'Why keep low scores?',
+}
 
 SC("cold-question", "Live · lab/runs/l13-without.txt · answer shortened", R, [("user", "How long can I get a refund for a yearly plan?", "How long can I"), ("bot", "… I can’t confirm the timeframe without knowing which SaaS product you mean.", "I can't tell you"), ("note", "the answer is on our own help page", "The answer is on")])
 SC("cold-after", "Live · lab/runs/l13-ask.txt · same model, same question", G, [("bot", "A yearly plan can be refunded within 30 days of payment.", "The answer was"), ("ok", "“For yearly plans, the limit is 30 days.”", "there was the exact"), ("note", "only the order of the work was different", "Only the order of")])

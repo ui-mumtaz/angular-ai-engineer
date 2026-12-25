@@ -1,6 +1,22 @@
 # Scenes for Lesson 14 "Chunks, metadata and embeddings: search by meaning".
 # Runs: lab/runs/l14-* (2026-12-24). Embeddings live (text-embedding-3-small), ask also gpt-6-luna; chunks needs no key. Code: commit a6194be (trimmed).
 exec(open("common.py", encoding="utf-8").read())
+LEAD = {  # large heading while the first item is still to come
+    'cold-score': '12 questions from real people',
+    'map-idea': 'Imagine a very big map',
+    'pairs-good': '“How can my coworker join us?”',
+    'pairs-trap': '“How can my coworker leave us?”',
+    'recall-run': 'The same test as before',
+    'ask-run': 'The complete path, with the real model',
+    'weather-run': 'What about the weather tomorrow?',
+    'weather-trap': 'The refund limit of our competitor?',
+    'chunk-title': 'Real documents are long',
+    'metadata': 'Facts about the document',
+    'cut-200': 'A cut after every 200 characters',
+    'cut-1000': 'A cut after every 1,000 characters',
+    'surprise': 'I expected this to work',
+    'naive-cut': 'The simplest way to cut',
+}
 
 SC("cold-coworker", "Lesson 13 · the word search · lab/runs/l13-meaning.txt", R, [("user", "How can my coworker join us?", "How can my coworker"), ("note", "our page says: invite a colleague", "But it says invite"), ("bad", "found: nothing", "our search found nothing")])
 BR("cold-score", "Live embeddings · lab/runs/l14-recall.txt · right passage in the first 3", G, [("word search", 3, R, "3 of 12", "The word search found"), ("today", 11, G, "11 of 12", "This time it's 11")], 12, foot=("and one is still missing", AM, "And we'll also look"))

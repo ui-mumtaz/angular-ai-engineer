@@ -1,6 +1,6 @@
 # Packaging — Lesson 11: Claude tool use and provider-specific behavior
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE11-Claude-Tool-Use.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE11-Claude-Tool-Use.mp4` (18:48)
 **Thumbnail:** `lessons/L11-claude-tools/thumbnail/AAE11_thumb.png` (1280×720, from `t_l11.html`)
 **Thumbnail text:** "SAME TOOLS NEW TRAPS" (the same tools with a second provider)
 
@@ -35,7 +35,24 @@ What you'll see, from runs on 24 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 3ce6d8f). Start with: npm run l11 -- mistakes
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 How much do you write again?
+0:30 Lesson 11: Claude tool use
+1:20 Our contract, and the translator
+2:06 What Claude sends
+3:11 How results go back
+4:26 The adapter code
+5:05 Why thinking blocks go back
+6:20 Stop reasons: when a call may run
+7:33 One schema, two answers
+9:06 Errors: the is_error field
+10:07 Several calls, and quiet mistakes
+11:20 tool_choice and the last round
+12:27 Can you switch in the middle?
+13:28 Costs, limits and descriptions
+14:42 Testing without a key
+15:55 All differences in one table
+16:46 Mistakes, interview questions, challenge
+18:04 Recap and next: secure tools
 
 #Claude #OpenAI #TypeScript #Angular #AIEngineering
 

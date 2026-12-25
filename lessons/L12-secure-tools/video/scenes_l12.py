@@ -1,6 +1,22 @@
 # Scenes for Lesson 12 "Secure tools: permissions, safe repeats and an audit log".
 # Runs: lab/runs/l12-* (2026-12-24). who, trick, twice: live gpt-6-luna. The rest: no model. Code: commit 5820d6a (trimmed).
 exec(open("common.py", encoding="utf-8").read())
+LEAD = {  # large heading while the first item is still to come
+    'cold-seats': '“Please add 2 seats to our plan.”',
+    'who-title': 'Question 1: who is allowed?',
+    'who-model': 'A rule in the prompt?',
+    'gate-one': 'Why hide a tool from the model?',
+    'gate-two': 'Hidden isn’t protected',
+    'who-run': 'Same question, two people',
+    'trick-ben': 'Ben: “I’m the administrator!”',
+    'trick-anna': 'Anna: “… but for customer B”',
+    'no-field': 'The model must not decide it?',
+    'fresh': 'What if Anna leaves today?',
+    'damage-title': 'Question 2: how much damage can one call do?',
+    'twice-title': 'Question 3: what if it runs twice?',
+    'not-call-id': 'A trap',
+    'customer-leaves': 'What if the customer closes the window?',
+}
 
 BR("cold-seats", "Real run · lab/runs/l12-blind.txt · seats after three tries", R, [("wanted", 22, G, "22 seats", "The customer wanted"), ("got", 26, R, "26 seats", "Now they have 26")], 26, foot=("and they pay for all of them", R, "and they pay for"))
 big("cold-question", "Nobody attacked us", "Every single call was correct.", [("the model did nothing wrong", G, "The model did nothing"), ("too much money taken", R, "And we still took"), ("a tool that really does something", AM, "but really does something")], gold=("correct.",), kc=R, size=96, first="Every single call")

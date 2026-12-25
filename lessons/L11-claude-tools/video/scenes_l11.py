@@ -1,6 +1,17 @@
 # Scenes for Lesson 11 "Claude tool use and provider-specific behavior".
 # Runs: lab/runs/l11-* (2026-12-24). OpenAI live (gpt-6-luna); Claude simulated (real SDK, fake network). Code: commit 3ce6d8f (trimmed).
 exec(open("common.py", encoding="utf-8").read())
+LEAD = {  # large heading while the first item is still to come
+    'cold-same': 'Your team wants Claude, too',
+    'contract-recap': 'Remember our contract?',
+    'unchanged': 'The original goes back, unchanged',
+    'result-user': 'role: user, but no person wrote it',
+    'new-reason': 'The list of reasons grows',
+    'schema-lesson': 'If we had trusted the first provider…',
+    'tokens': 'What does it cost?',
+    'both-run': 'OpenAI and Claude, side by side',
+    'not-found': 'What is an error, and what isn’t?',
+}
 SIM = "Claude simulated"
 
 big("cold-same", "New provider", "How much do you write again?", [("the loop?", C, "The loop"), ("the tools?", V, "The tools"), ("the safety checks?", AM, "The safety checks")], gold=("again?",), kc=AM, size=96, first="How much of that")
@@ -63,7 +74,7 @@ CR("descriptions", "Descriptions can stay the same", C, [("Anthropic recommends"
 T2("one-text", "One text for both", G, [("two versions: test everything twice", "find one text that works for both", "Then try to find"), ("because it feels better", "only if the numbers show it", "I'd only do that")][:2])
 CR("runner", "Who runs the loop?", V, [("The SDK's tool runner", "a small project with one provider", C, "1", "and it's a good"), ("Our own loop", "our own limits, two providers", G, "2", "We write the loop")])
 FL("fake-title", "Test without the provider", G, [("our adapter", "real", G, "How can you test"), ("the SDK", "real", G, "We use the real"), ("the network", "replaced", R, "and replace only the")], foot=("everything goes through the original code", G, "So everything that we"))
-FL("fake-code", "Our fake does two jobs", V, [("read the request", "check the documented rules", C, "it reads our request"), ("rule broken", "HTTP 400", R, "If we forget a"), ("all fine", "the prepared answer", G, "It gives the answers")], foot=("a fake that accepts everything proves nothing", R, "A fake that accepts"))
+CR("fake-code", "Our fake does two jobs", V, [("It gives the prepared answers", "like the network would", G, "1", "It gives the answers"), ("It reads our request", "and checks the documented rules", C, "2", "it reads our request"), ("Rule broken: HTTP 400", "for example, a forgotten result", R, "!", "If we forget a"), ("A fake that accepts everything proves nothing", "", AM, "✗", "A fake that accepts")])
 T2("fake-limits", "What the tests prove", AM, [("that Claude chooses the right tool", "our requests follow the rules I know", "It proves that our"), ("how fast it is, how well it writes", "for that, you need real calls", "For that you need")])
 LG("tests-run", "Real run · lab/runs/l11-run1-tests.txt (shortened)", [("cmd", "npm test", "The server now has"), ("ok", "# tests 103    10 new", None), ("ok", "# pass 103", None), ("ok", "# fail 0", None), ("out", "", None), ("gold", "2 older tests stopped too early: fixed", "I also found two")])
 LG("live-command", "With your own Anthropic key · not run by me", [("cmd", "npm run l11 -- live", "there's a command for"), ("out", "ANTHROPIC_API_KEY is not set in lab/server/.env,", "I haven't run it"), ("out", "so there is no live Claude run.", None), ("gold", "Did you run it? Tell us in the comments.", "please write in the")])
