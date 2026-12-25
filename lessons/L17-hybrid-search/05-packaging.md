@@ -1,6 +1,6 @@
 # Packaging — Lesson 17: Hybrid search: words, meaning, both, and a second look
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE17-Hybrid-Search.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE17-Hybrid-Search.mp4` (20:04)
 **Thumbnail:** `lessons/L17-hybrid-search/thumbnail/AAE17_thumb.png` (1280×720, from `t_l17.html`)
 **Thumbnail text:** "HYBRID SEARCH GOT WORSE" (real run: `lab/runs/l17-measure.txt`, 33 → 30 → 37 of 38)
 
@@ -34,7 +34,23 @@ What you'll see, from live runs on 25 December 2026 (right passage in the first 
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint ff0480b). Start with: npm run l17 -- measure
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 The code is there, the search misses it
+0:34 Lesson 17: hybrid search
+1:05 Why meaning fails with codes
+1:42 The word search in PostgreSQL
+3:19 A whole sentence finds nothing
+5:00 Two lists, one result
+7:03 38 questions, measured
+8:10 Why both together were worse
+9:01 400 more error codes
+9:53 Reranking: a second look
+12:11 What does it cost?
+13:25 Filters, and rows without a value
+15:10 The provider is down
+16:00 Before and after
+17:08 What I would do first
+18:00 Mistakes, interview questions, challenge
+19:22 Recap and next: permissions
 
 #RAG #HybridSearch #PostgreSQL #TypeScript #AIEngineering
 

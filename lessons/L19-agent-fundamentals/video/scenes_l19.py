@@ -1,7 +1,13 @@
 # Scenes for Lesson 19 "Agent fundamentals: plan, act, observe, and stop".
 # Runs: lab/runs/l19-* (2026-12-25), invented demo data. Code: commit 9bd2900 (trimmed).
 exec(open("common.py", encoding="utf-8").read())
-LEAD = {}
+LEAD = {  # large heading while the first item is still to come
+    "borealis-run": "And the second customer: Borealis",
+    "wrong-number": "The mistake from the beginning",
+    "experiment-run": "And the honest result",
+    "plan-verdict": "So, does the plan help?",
+    "runaway-run": "A model that only ever asks for tools",
+}
 
 SC("cold-two-paths", "Two customers, almost the same sentence", C, [("user", "My export failed. What can I do?", "My export failed what"), ("note", "customer 1: the storage was full", "For the first one"), ("note", "customer 2: a service was down", "For the second one"), ("bad", "which steps would you write, before you know the cause?", "So which steps would")])
 CR("cold-found", "Live · lab/runs/l19-investigate.txt", G, [("Four small tools and a goal", "no steps written", C, "4", "I gave the model"), ("Customer 1: it checked the storage", "", G, "1", "For the first customer"), ("Customer 2: it checked the service", "", G, "2", "For the second one"), ("But one number was wrong", "in my very first run", R, "!", "But in my very")])

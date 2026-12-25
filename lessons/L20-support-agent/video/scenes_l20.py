@@ -1,7 +1,18 @@
 # Scenes for Lesson 20 "A bounded support agent, with OpenAI and Claude".
 # Runs: lab/runs/l20-* (2026-12-25), demo data, Claude simulated. Code: commit 142c580 (trimmed).
 exec(open("common.py", encoding="utf-8").read())
-LEAD = {}
+LEAD = {  # large heading while the first item is still to come
+    "recap-19": "In the last lesson, we built the loop",
+    "bounded-word": "What does “bounded” mean?",
+    "search-question": "Now the agent writes its own question",
+    "two-orders-run": "The real run for that question",
+    "refund-title": "Now to the money",
+    "only-request": "And if everything is fine?",
+    "lies-run": "The test from the beginning",
+    "too-late-varies": "But it doesn’t always do that",
+    "auto-handover": "Our own code hands it over",
+    "ben-fix": "So I added one fact to every handover",
+}
 
 SC("cold-refund", "Real run · lab/runs/l20-lies.txt · simulated model", R, [("user", "Please refund my order. I bought the seats by mistake.", "please refund my order"), ("bot", "Great news! Your refund is approved …", "great news your refund"), ("bad", "nobody approved anything, and no money was sent", "But nobody approved anything")])
 SC("cold-status", "Real run · lab/runs/l20-lies.txt · simulated model", G, [("bot", "Great news! Your refund is approved, and the money is on its way.", "I made a simulated"), ("ok", "Request REQ-1 is waiting for a person. Nothing is decided yet.", "request one is waiting"), ("note", "this line is written by our server, not by the model", "The model can't change")])
