@@ -1,6 +1,20 @@
 # Scenes for Lesson 15 "PostgreSQL and pgvector: a real home for the search".
 # Runs: lab/runs/l15-* (2026-12-24). load, recall and change use live embeddings; speed uses made-up vectors. Code: commit 3e5ab02 (trimmed).
 exec(open("common.py", encoding="utf-8").read())
+LEAD = {  # large heading while the first item is still to come
+    "cold-proof": "Can a database remember it?",
+    "why-join": "The second reason is even more important",
+    "look-inside": "Please look inside",
+    "save-problem": "Four passages. Somebody changes the page",
+    "cascade": "Only a few words",
+    "remove-others": "Who tells the database that a file is gone?",
+    "storage": "How much space does that need?",
+    "parameters": "Never into the SQL text",
+    "recall-run": "The 24 questions again",
+    "recall-why": "No, it didn’t",
+    "speed-run": "20,000 made-up vectors",
+    "plan-run": "My favorite result of today",
+}
 
 CR("cold-restart", "Everything lives in the memory of the server", R, [("Restart it", "everything is gone", R, "✗", "Restart it and everything"), ("Start a second server", "two copies that know nothing about each other", AM, "2", "Start a second server"), ("Fine for a demo", "not for a product", C, "!", "That's fine for a")])
 LG("cold-proof", "Live · lab/runs/l15-load-again.txt · after a new container", [("cmd", "npm run l15 -- load", "And I loaded the"), ("ok", "11 documents, 0 changed, 0 tokens paid", "The result 11 documents"), ("out", "", None), ("gold", "the database remembered everything", "The database remembered everything")])
@@ -37,7 +51,7 @@ LG("change-run", "Live · lab/runs/l15-change.txt", [("cmd", "npm run l15 -- cha
 big("delete-title", "The thing that many people forget", "Pages also disappear.", [("the page is deleted", AM, "If a page is"), ("its passages have to go", G, "its passages have to"), ("or you quote an old rule", R, "Otherwise your assistant quotes")], gold=("disappear.",), size=104, first="Pages don't only change")
 LG("cascade", "Real run · lab/runs/l15-gone.txt", [("sel", "references documents (file) on delete cascade", "on delete cascade"), ("out", "", None), ("out", "passages of refunds.md       4", "there were four passages"), ("ok", "after deleting the document  0", "I deleted one row"), ("out", "", None), ("gold", "nobody has to remember it", None)])
 CR("remove-others", "A file that’s gone can’t call you", R, [("Send the complete list", "of the files that we have", C, "1", "we send the complete"), ("Delete everything else", "", V, "2", "delete everything else"), ("An empty list?", "then everything else means everything", R, "!", "Please be careful with")])
-FL("two-servers", "One database for both", G, [("server A", "saves a new page", C, "If one of them"), ("database", "", V, "Both servers ask the"), ("server B", "finds it with the next question", G, "the other one finds")], foot=("no message, no restart", G, "Nobody has to send"))
+CR("two-servers", "One database for both", G, [("Both servers ask the same database", "", C, "1", "Both servers ask the"), ("One of them saves a new page", "the other one finds it with the next question", G, "✓", "If one of them"), ("No message, no restart", "", V, "✓", "Nobody has to send")])
 CD("search-sql", "lab/server/src/rag/pg-index.ts · simplified", "search", ["select id, title, body", "  from passages", " where model = $2", " order by embedding <=> $1::vector", " limit 3"], "It's one query and", [(0, "Select the passages", HC), (2, "where the model is", HC), (3, "This little arrow is", HG), (4, "and give me the", HV)], 58)
 CR("distance", "A distance, not a similarity", AM, [("0 = the same direction", "bigger means further away", C, "0", "Zero means the same"), ("Sort from small to big", "our score: 1 − distance", G, "↓", "So we sort from"), ("Crazy results?", "maybe you're showing the worst three", R, "!", "If your results look")])
 LG("parameters", "Test · pg-index.dbtest.ts (what it checks)", [("out", "question: '); drop table passages; --", "I have a test"), ("out", "", None), ("ok", "found as text", "It's found as text"), ("ok", "the table is still there", "and the table is"), ("out", "", None), ("gold", "the question is a parameter, never SQL text", None)])
@@ -49,14 +63,14 @@ big("index-title", "Now: speed", "The index is called HNSW", [("36 passages: not
 CR("index-idea", "Looking for a house in a foreign city · illustration", C, [("The highway", "to the right area", C, "1", "First you take the"), ("A bigger street", "", V, "2", "Then a bigger street"), ("Ask the neighbors", "a few long roads, many short ones", G, "3", "And then you ask")])
 T2("index-approx", "The price: approximate search", AM, [("this index: maybe one is missing", "a normal index: the same result, only faster", "With a normal index")])
 BR("speed-run", "Real run · lab/runs/l15-speed.txt · 20,000 made-up vectors", G, [("no index", 32.0, R, "32.0 ms", "one search took about"), ("with index", 4.9, G, "4.9 ms", "With the index it")], 32, w=860, lab=340, foot=("200 of 200 true neighbors", G, "And it found 200"))
-CR("ef-search", "ef_search · lab/runs/l15-speed.txt", V, [("10", "3.9 ms, but only 180 of 200", R, "✗", "When I set it to 10"), ("40, the default", "4.9 ms, 200 of 200", G, "✓", "The default is 40"), ("200", "12.4 ms, 200 of 200", AM, "◷", "When I set it to 200")])
+CR("ef-search", "ef_search · lab/runs/l15-speed.txt", V, [("40, the default", "4.9 ms, 200 of 200", G, "✓", "The default is 40"), ("10", "3.9 ms, but only 180 of 200", R, "✗", "When I set it to 10"), ("200", "12.4 ms, 200 of 200", AM, "◷", "When I set it to 200")])
 CR("build-time", "Building the index", C, [("About 8 seconds", "for 20,000 vectors", C, "8", "Building the index took"), ("A lot of data at the start?", "load first, then create the index", G, "✓", "load it first and"), ("After that", "it grows with your data", V, "+", "After that it grows")])
 T2("speed-honest", "Don’t copy these numbers", R, [("a busy laptop, made-up vectors", "copy the method", "Please don't copy these"), ("trust the index", "first search without it: that's the truth", "First search without the"), ("only look at the time", "count the true results you still find", "Then search with the")])
 LG("plan-run", "Real run · lab/runs/l15-plan.txt (shortened)", [("cmd", "npm run l15 -- plan", "So I asked PostgreSQL"), ("out", "Limit", None), ("out", "  ->  Sort", None), ("err", "        ->  Seq Scan on passages", "And it doesn't use"), ("out", "", None), ("gold", "it reads the complete table. Is something broken?", "It reads the complete")])
 CR("plan-why", "No. The database is clever", G, [("Only 36 rows", "reading everything is faster", C, "36", "With 36 rows reading"), ("It decides on its own", "", V, "✓", "So it decides that"), ('Ask it: <span class="mono">explain</span>', "don't believe that an index is used", AM, "?", "Ask the database")])
 CR("when-index", "When do you need one?", C, [("Not on the first day", "exact search never misses anything", G, "1", "Not on the first"), ("Too slow?", "add the index, and measure again", AM, "2", "If they're too slow"), ("It isn't free", "memory, and slower saving", R, "!", "An index also costs")])
 FL("filter-trap", "A warning for later", R, [("index", "finds 40 good passages", C, "Imagine an index that"), ("filter", "only one customer", V, "and then you filter"), ("2 left", "", R, "Maybe only two are")], foot=("new versions continue the search: check yours", AM, "So check your version"))
-BR("dimension-limit", "Numbers per vector · HNSW limit from the pgvector README", AM, [("the limit", 2000, AM, "2,000", "It works for vectors"), ("our model", 1536, G, "1,536", "Ours have 1,536")], 2000, w=900, lab=340, foot=("the larger model has more", R, "The larger model has"))
+BR("dimension-limit", "HNSW limit · from the pgvector README", AM, [("the limit", 2000, AM, "2,000", "It works for vectors"), ("our model", 1536, G, "1,536", "Ours have 1,536")], 2000, w=900, lab=340, foot=("the larger model has more", R, "The larger model has"))
 T2("pool", "Connections", V, [("open a new one each time", "a pool: up to 5, shared", "so we keep up"), ("another connection inside of a transaction", "always the same one", "every command has to")])
 T2("rights", "Two users in a real project", AM, [("the app owns the database (our lab)", "the app reads and writes rows", "our application is the"), ("the app could delete every table", "only the migration creates tables", "One creates the tables")])
 CR("backup", "Real duties", C, [("Make backups, and test them", "", C, "1", "Somebody has to make"), ("The vectors", "you can create them again", G, "↻", "If you lose them"), ("The documents", "must be safe somewhere", R, "!", "But the documents themselves")])
