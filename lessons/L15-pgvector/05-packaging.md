@@ -1,6 +1,6 @@
 # Packaging — Lesson 15: PostgreSQL and pgvector: a real home for the search
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE15-PostgreSQL-pgvector.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE15-PostgreSQL-pgvector.mp4` (19:26)
 **Thumbnail:** `lessons/L15-pgvector/thumbnail/AAE15_thumb.png` (1280×720, from `t_l15.html`)
 **Thumbnail text:** "YOUR INDEX IS IGNORED" (real run: `explain` shows a Seq Scan with 36 rows)
 
@@ -34,7 +34,24 @@ What you'll see, from runs on 24 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 3e5ab02). Start with: docker compose up -d --wait
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 Restart the server, lose everything
+0:32 Lesson 15: PostgreSQL and pgvector
+1:02 Why PostgreSQL?
+1:39 Docker in one minute
+3:18 The tables
+5:25 Migrations
+6:27 Saving without holes
+7:27 Embeddings first, then the transaction
+8:38 Pages that disappear
+9:40 The search query
+10:48 Did the database make it worse?
+11:38 The HNSW index
+12:31 Measured: 32 ms or 5 ms
+13:43 The index is ignored
+15:07 Connections, rights, backups
+16:24 The whole picture
+17:21 Mistakes, interview questions, challenge
+18:47 Recap and next: the knowledge assistant
 
 #PostgreSQL #pgvector #RAG #TypeScript #AIEngineering
 
