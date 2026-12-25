@@ -1,0 +1,16 @@
+E4017   [meaning only]
+  found    error-codes.md#e4071, error-codes.md#e4016, error-codes.md#e4029
+  outcome  not_found  2605 ms
+  answer   I couldn't find that in our help pages. Would you like to ask a person?
+E4017   [both, reranked]
+  found    error-codes.md#e4017, error-codes.md#e4071, error-codes.md#e4016
+  outcome  answered  2159 ms
+  answer   The import has more rows than your plan allows. Split the file into smaller parts and import them one after another. Nothing was saved from the file that failed.
+I can't log in any more.   [meaning only]
+  found    error-codes.md#e4003, security-handbook.md#if-something-goes-wrong/report-a-problem, sign-in.md#lost-phone
+  outcome  not_found  1503 ms
+  answer   I couldn't find that in our help pages. Would you like to ask a person?
+I can't log in any more.   [both, reranked]
+  found    sign-in.md#forgotten-password, sign-in.md#lost-phone, security-handbook.md#access-to-your-account/passwords
+  outcome  answered  3560 ms
+  answer   If you forgot your password, choose Reset password on the sign-in page; the email link is valid for 30 minutes. If you lost your phone with your codes, use a recovery code, or ask an account owner to turn off two-step sign-in. After 8 wrong attempts, sign-in is blocked for 15 minutes.

@@ -1,0 +1,34 @@
+first three (first place)  codes and names (10)    code in a sentence (4)  everyday words (12)     handbook (12)           all (38)
+words, all of them         6 (6)                   0 (0)                   0 (0)                   1 (1)                   7 (7)
+words, any of them         8 (8)                   4 (2)                   0 (0)                   7 (4)                   19 (14)
+meaning                    8 (7)                   4 (3)                   10 (7)                  11 (11)                 33 (28)
+both                       9 (9)                   4 (4)                   7 (3)                   10 (6)                  30 (22)
+both, meaning twice        9 (9)                   4 (4)                   7 (3)                   12 (7)                  32 (23)
+meaning, then reranked     10 (10)                 4 (4)                   11 (9)                  12 (12)                 37 (35)
+both, then reranked        10 (10)                 4 (4)                   11 (9)                  12 (12)                 37 (35)
+
+missed by: meaning
+  E4017  (place 4)
+  error 4018  (place 4)
+  You said yes, but nothing is on my account yet. Why?  (not in ten)
+  I can't log in any more.  (place 5)
+  Can you bring back one comment that I removed?  (place 7)
+
+missed by: both
+  error 4018  (place 5)
+  Can I still get my money back after three weeks?  (place 6)
+  You said yes, but nothing is on my account yet. Why?  (not in ten)
+  If I leave, are my files gone?  (place 6)
+  I can't log in any more.  (place 7)
+  My script gets blocked when it is too fast.  (place 4)
+  Can you bring back one comment that I removed?  (place 4)
+  I threw away a project two weeks ago. Is it gone?  (place 4)
+
+missed by: meaning, then reranked
+  You said yes, but nothing is on my account yet. Why?  (not in ten)
+
+missed by: both, then reranked
+  You said yes, but nothing is on my account yet. Why?  (not in ten)
+
+word search       median 9 ms
+reranking         median 964 ms, slowest 2978 ms, 76 calls, in 59105 out 6694 tokens, 0.0093 USD, problems: none

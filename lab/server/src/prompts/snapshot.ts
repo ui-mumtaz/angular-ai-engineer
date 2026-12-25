@@ -8,5 +8,6 @@ export const snapshots = () => [
   ...prompts['support-answer'].map((p) => renderPrompt('support-answer', p.version, supportExample)),
   ...prompts['ticket-triage'].map((p) => renderPrompt('ticket-triage', p.version, triageExample)),
   ...prompts['knowledge-answer'].map((p) => renderPrompt('knowledge-answer', p.version, knowledgeExample)),
+  ...prompts['passage-rerank'].map((p) => renderPrompt('passage-rerank', p.version, knowledgeExample)),
 ].map((r: RenderedPrompt) => ({ file: `${r.ref}.txt`, text: `--- instructions ---\n${r.instructions}\n\n--- input ---\n${r.input}\n` }));
 export const SNAPSHOT_DIR = new URL('./snapshots/', import.meta.url);

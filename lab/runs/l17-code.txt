@@ -1,0 +1,37 @@
+E4017
+  words
+    0.608  error-codes.md#e4017
+  meaning
+    0.410  error-codes.md#e4071
+    0.406  error-codes.md#e4016
+    0.401  error-codes.md#e4029
+  both
+    0.0320  error-codes.md#e4017
+    0.0164  error-codes.md#e4071
+    0.0161  error-codes.md#e4016
+I tried to import our customer list and now there is a red box with E4017. What do I have to do with my file?
+  words
+    0.172  upload/import-guide.docx#prepare-your-file
+    0.152  error-codes.md#e4017
+    0.131  upload/import-guide.docx#start-the-import
+  meaning
+    0.656  error-codes.md#e4016
+    0.647  error-codes.md#e4017
+    0.624  error-codes.md#e4018
+  both
+    0.0323  error-codes.md#e4017
+    0.0315  upload/import-guide.docx#prepare-your-file
+    0.0308  upload/import-guide.docx#start-the-import
+error 4018
+  words
+    0.380  error-codes.md#intro
+    0.304  error-codes.md#e4003
+    0.304  error-codes.md#e4007
+  meaning
+    0.537  error-codes.md#e4016
+    0.519  error-codes.md#e4012
+    0.509  error-codes.md#e4017
+  both
+    0.0318  error-codes.md#e4016
+    0.0318  error-codes.md#e4012
+    0.0311  error-codes.md#e4003

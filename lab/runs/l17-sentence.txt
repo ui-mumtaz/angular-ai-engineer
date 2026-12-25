@@ -1,0 +1,8 @@
+I tried to import our customer list and now there is a red box with E4017. What do I have to do with my file?
+'tri' & 'import' & 'custom' & 'list' & 'red' & 'box' & 'e4017' & 'file'
+  every word
+    nothing
+  one word is enough
+    0.172  upload/import-guide.docx#prepare-your-file
+    0.152  error-codes.md#e4017
+    0.131  upload/import-guide.docx#start-the-import

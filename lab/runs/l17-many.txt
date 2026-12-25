@@ -1,0 +1,24 @@
+
+72 passages
+  words place 1      meaning place 4      both place 1      E4017
+  words place 1      meaning place 1      both place 1      What does E4071 mean?
+  words place 1      meaning place 1      both place 1      E4107
+  words place 1      meaning place 1      both place 1      e4170 what now
+  words place 7      meaning place 4      both place 5      error 4018
+  words place 2      meaning place 2      both place 1      I tried to import our customer list and now there is a red b
+  words place 1      meaning place 1      both place 1      My colleague cannot open the photo from the meeting, it says
+  words place 3      meaning place 1      both place 1      Since this morning we see E4107 next to our subscription. Is
+
+8612 tokens for 400 more codes
+
+472 passages
+  words place 1      meaning not in 100   both place 1      E4017
+  words place 1      meaning not in 100   both place 1      What does E4071 mean?
+  words place 1      meaning not in 100   both place 1      E4107
+  words place 1      meaning not in 100   both place 1      e4170 what now
+  words place 7      meaning place 19     both place 4      error 4018
+  words place 2      meaning place 2      both place 1      I tried to import our customer list and now there is a red b
+  words place 1      meaning place 1      both place 1      My colleague cannot open the photo from the meeting, it says
+  words place 3      meaning place 30     both place 1      Since this morning we see E4107 next to our subscription. Is
+
+counted exactly: 387 passages are closer to "E4017" than the right one. The search for 100 returned 100
