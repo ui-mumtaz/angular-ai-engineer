@@ -1,6 +1,6 @@
 # Packaging — Lesson 20: A bounded support agent, with OpenAI and Claude
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE20-Support-Agent.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE20-Support-Agent.mp4` (18:51)
 **Thumbnail:** `lessons/L20-support-agent/thumbnail/AAE20_thumb.png` (1280×720, from `t_l20.html`)
 **Thumbnail text:** "IT PROMISED A REFUND" (the promise is from a scripted model: `lab/runs/l20-lies.txt`; the refusal is live: `lab/runs/l20-refund.txt`)
 
@@ -32,7 +32,20 @@ What you'll see, from runs on 25 December 2026 with demo data:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 142c580). Start without a key: npm run l20 -- lies
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 A promise and a status line
+0:38 Lesson 20: a bounded support agent
+1:11 Bounded: what it may do
+1:58 Five tools, and a missing one
+4:11 The rule for refunds, in code
+5:32 Live: allowed, and too late
+6:56 A good handover
+8:12 “It was already approved”
+9:35 When our code hands over
+10:58 OpenAI and Claude
+12:23 33 runs, and my own mistake
+15:14 Cost, and the Angular part
+16:43 Mistakes, interview questions, challenge
+18:11 Recap and next: reliability
 
 #AIAgents #CustomerSupport #TypeScript #OpenAI #AIEngineering
 

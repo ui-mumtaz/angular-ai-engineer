@@ -35,7 +35,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 17 | Hybrid search, filters and reranking, measured step by step | `lessons/L17-hybrid-search/` | `ff0480b` | video done |
 | 18 | Permissions in the search, checked numbers and a RAG evaluation | `lessons/L18-permissions-rag-evals/` | `dec757c` | video done |
 | 19 | What an agent is: a loop with hard limits | `lessons/L19-agent-fundamentals/` | `9bd2900` | video done |
-| 20 | A support agent that knows what it may do | `lessons/L20-support-agent/` | `142c580` | code and script done, video in production |
+| 20 | A support agent that knows what it may do | `lessons/L20-support-agent/` | `142c580` | video done |
 | 21 | Reliable agents: saved runs, budgets, retries and memory | `lessons/L21-agent-reliability/` | `92b2f4f` | code and script done, video in production |
 | 22 | MCP from the inside: hosts, clients, servers | `lessons/L22-mcp-architecture/` | `cb47bc8` | code and script done, video in production |
 | 23 | Build our own MCP server in TypeScript | `lessons/L23-mcp-server/` | `e171fd1` | code and script done, video in production |
