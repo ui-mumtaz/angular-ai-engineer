@@ -1,6 +1,6 @@
 # Packaging — Lesson 16: A knowledge assistant: upload, ask, and open every source
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE16-Knowledge-Assistant.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE16-Knowledge-Assistant.mp4` (18:59)
 **Thumbnail:** `lessons/L16-knowledge-assistant/thumbnail/AAE16_thumb.png` (1280×720, from `t_l16.html`)
 **Thumbnail text:** "REAL SOURCE, WRONG ANSWER" (real browser run: `lab/runs/l16-browser.txt`)
 
@@ -34,7 +34,23 @@ What you'll see, from runs on 25 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint c3ab67f). Start without a key: npm run l16 -- parse
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 A real source, the wrong answer
+0:34 Lesson 16: a knowledge assistant
+1:03 The path of a file
+1:37 Upload: body, name, log
+2:41 Cheap checks first
+4:01 Read strangers' files in a separate thread
+5:07 ZIP bombs and seven bad files
+6:13 A PDF is a drawing
+8:49 Word files
+9:21 Tables: could not find it
+11:02 Somebody uploads refunds.md
+12:09 The Angular page
+13:27 Sources that you can open
+15:15 Back to the wrong answer
+16:04 Database down, time, tests
+16:57 Mistakes, interview questions, challenge
+18:18 Recap and next: hybrid search
 
 #Angular #RAG #PDF #TypeScript #AIEngineering
 

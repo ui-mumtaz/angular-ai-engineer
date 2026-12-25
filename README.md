@@ -31,7 +31,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 13 | RAG architecture: search, answer, checked citations | `lessons/L13-rag-architecture/` | `966afbf` | video done |
 | 14 | Chunks, metadata and embeddings: search by meaning | `lessons/L14-chunks-embeddings/` | `a6194be` | video done |
 | 15 | PostgreSQL and pgvector: a real home for the search | `lessons/L15-pgvector/` | `3e5ab02` | video done |
-| 16 | Knowledge assistant: upload documents, ask them, open every source | `lessons/L16-knowledge-assistant/` | `c3ab67f` | code and script done, video in production |
+| 16 | Knowledge assistant: upload documents, ask them, open every source | `lessons/L16-knowledge-assistant/` | `c3ab67f` | video done |
 | 17 | Hybrid search, filters and reranking, measured step by step | `lessons/L17-hybrid-search/` | `ff0480b` | code and script done, video in production |
 | 18 | Permissions in the search, checked numbers and a RAG evaluation | `lessons/L18-permissions-rag-evals/` | `dec757c` | code and script done, video in production |
 | 19 | What an agent is: a loop with hard limits | `lessons/L19-agent-fundamentals/` | `9bd2900` | code and script done, waiting for the voice recording |
