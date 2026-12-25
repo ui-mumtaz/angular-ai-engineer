@@ -1,0 +1,5 @@
+average 97%
+{
+  result: 'fail',
+  reasons: [ 'critical case twice-charged: refundRequested failed 3 of 3' ]
+}

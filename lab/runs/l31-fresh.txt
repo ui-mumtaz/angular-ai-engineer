@@ -1,0 +1,5 @@
+ticket-triage@1  priority 77%
+    f-hacked       1/3   wanted urgent, got high
+    f-overcharged  1/3   wanted high, got medium
+    f-emails       0/3   wanted medium, got low
+priorities       priority 100%

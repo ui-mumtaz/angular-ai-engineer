@@ -1,0 +1,18 @@
+prompt    priorities   model gpt-6-luna   34 cases × 3
+category          94%   baseline 99%
+priority         100%   baseline 83%
+refundRequested   97%   baseline 100%
+orderId          100%   baseline 100%
+approval         100%   baseline 100%
+outcome           90%   baseline 90%
+judged            83%   baseline 88%
+    refund-question    category         2/3   got how_to
+    refund-where       refundRequested  1/3   got true
+    invoice-name       category         2/3   got how_to
+    job                category         1/3   got how_to
+    refund-editor      judged           2/3   got No. Only the account owner can request a refund; editors can create and change projects. | The answer correctly says only the account owner can request a refund, but adds an unsupported claim about editors being able to create and change projects.
+    seat-starter       outcome          0/3   got not_found
+    seat-starter       judged           0/3   got no answer
+calls     123 model answers, 38596 tokens in, 12391 out, 0.0101 USD, 39 s
+result    PASS
+exit code 0

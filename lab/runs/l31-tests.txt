@@ -1,0 +1,15 @@
+ok 1 - every case runs as often as we asked, and wrong values are kept
+ok 2 - never more calls at the same time than allowed
+ok 3 - two cases with the same id are a mistake in the file
+ok 4 - the gate: same scores pass, a real drop fails and says why
+ok 5 - a critical case fails the gate, also when the average is fine
+ok 6 - a broken connection is not bad quality: the gate cannot decide
+ok 7 - scores of two different lists are never compared
+ok 8 - a check that disappeared counts as zero
+ok 9 - precision and recall show the two ways to be wrong
+ok 10 - the answer that is judged is data: it cannot close its own tag
+ok 11 - the judge is only asked if code has not found a mistake before
+ok 12 - the data files are complete: known checks, known passages
+# tests 12
+# pass 12
+# fail 0

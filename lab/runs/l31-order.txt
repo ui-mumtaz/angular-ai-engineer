@@ -1,0 +1,6 @@
+second  then swapped: first      On the Team plan, each extra seat costs 12 USD per month.
+second  then swapped: first      For a yearly plan, you have 30 days after the payment.
+second  then swapped: first      No. The team answers Monday to Friday, from 9:00 to 17:00 Central European Time.
+second  then swapped: first      We keep it for 60 days. After that, it is deleted.
+first place won 4 of 8, changed its mind in 0 of 4 pairs
+the longer answer won 8 of 8

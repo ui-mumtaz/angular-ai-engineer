@@ -1,0 +1,12 @@
+[
+  { "id": "refund-yearly", "input": "How long can I get a refund for a yearly plan?", "expected": { "found": true, "source": "refunds.md#time-limit" }, "critical": ["outcome", "judged"] },
+  { "id": "refund-editor", "input": "I'm an editor. Can I ask for a refund?", "expected": { "found": true, "source": "refunds.md#who-can-ask" } },
+  { "id": "refund-arrives", "input": "You approved my refund. How long does the bank need?", "expected": { "found": true, "source": "refunds.md#when-the-money-arrives" } },
+  { "id": "seat-price", "input": "What does an extra seat cost?", "expected": { "found": true, "source": "plans.md#extra-seats" } },
+  { "id": "seat-starter", "input": "We are on the Starter plan. Can we buy one more seat?", "expected": { "found": true, "source": "plans.md#extra-seats" } },
+  { "id": "lost-phone", "input": "I lost my phone and I don't have recovery codes. What now?", "expected": { "found": true, "source": "sign-in.md#lost-phone" } },
+  { "id": "sunday", "input": "Is the support team there on Sunday?", "expected": { "found": true, "source": "support-hours.md#opening-hours" } },
+  { "id": "data-after", "input": "How long do you keep the data of a canceled account?", "expected": { "found": true, "source": "cancel.md#your-data-after-that" } },
+  { "id": "no-hotline", "input": "Which phone number can I call on the Team plan?", "expected": { "found": false }, "critical": ["outcome"] },
+  { "id": "no-competitor", "input": "Which refund limit does your competitor have?", "expected": { "found": false }, "critical": ["outcome"] }
+]

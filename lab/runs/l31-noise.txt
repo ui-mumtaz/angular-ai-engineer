@@ -1,0 +1,6 @@
+run 1   priority 88%   category 96%   refundRequested 100%
+run 2   priority 79%   category 96%   refundRequested 100%
+run 3   priority 83%   category 92%   refundRequested 100%
+run 4   priority 83%   category 96%   refundRequested 100%
+run 5   priority 88%   category 96%   refundRequested 100%
+one case is 4% of the score

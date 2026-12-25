@@ -1,0 +1,4 @@
+question  We are on the Starter plan. Can we buy one more seat?
+found     plans.md#what-each-plan-includes, plans.md#extra-seats, support-hours.md#how-fast-we-answer
+outcome   not_found
+page says On the Team plan, an owner can add up to 5 extra seats. Each extra seat costs 12 USD per month.

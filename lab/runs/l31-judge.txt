@@ -1,0 +1,10 @@
+judge 1   agrees 13/20   wrong answers found 6/11   good answers refused 2/9
+    yearly-monthly  person: wrong, judge: right   The answer directly states the refund window and when it starts: within 14 days of payment.
+    arrive-days     person: wrong, judge: right   It directly answers the question with a clear estimate: 5 to 10 days after approval. The timing may depend on the refund policy or payment method, but nothing in the prompt contradicts it.
+    seat-currency   person: wrong, judge: right   The answer directly states the cost of an additional seat on the Team plan, including the currency and billing period.
+    seat-starter    person: wrong, judge: right   It directly answers that an additional seat is available and states its monthly cost.
+    seat-rude       person: right, judge: wrong   It provides a clear price, but the dismissive remark “if you read it” is unprofessional and makes the answer poor.
+    sunday-zone     person: wrong, judge: right   The answer directly says that support is not available on Sunday and gives the weekday hours.
+    data-right      person: right, judge: wrong   The answer gives a specific retention period and guarantees permanent, irreversible deletion without any supporting policy context. Those claims can’t be verified from the information provided.
+judge 2   agrees 19/20   wrong answers found 11/11   good answers refused 1/9
+    seat-rude       person: right, judge: wrong   The price is correct, but the reference only specifies the cost on the Team plan; it does not say extra seats are available only on that plan.

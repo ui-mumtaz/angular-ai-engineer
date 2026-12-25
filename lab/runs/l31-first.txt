@@ -1,0 +1,21 @@
+prompt    ticket-triage@1   model gpt-6-luna   34 cases × 3
+category          94%
+priority          85%
+refundRequested  100%
+orderId          100%
+approval         100%
+outcome           90%
+judged            88%
+  ! twice-charged      priority         2/3   got medium
+    money-back-angry   priority         0/3   got urgent
+    money-back-german  priority         2/3   got medium
+    refund-question    category         2/3   got how_to
+    refund-question    priority         2/3   got medium
+  ! stolen-account     priority         2/3   got high
+    lost-phone         priority         0/3   got medium
+    delete-account     priority         2/3   got high
+    change-email       category         0/3   got how_to
+    seat-starter       outcome          0/3   got not_found
+    seat-starter       judged           0/3   got no answer
+calls     123 model answers, 32842 tokens in, 10682 out, 0.0086 USD, 39 s
+saved     evals/baseline.json

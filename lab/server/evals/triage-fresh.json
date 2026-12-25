@@ -1,0 +1,12 @@
+[
+  { "id": "f-hacked", "input": "I got an email that my password was changed. That wasn't me!", "expected": { "category": "account", "priority": "urgent", "refundRequested": false, "orderId": null } },
+  { "id": "f-school", "input": "Our whole school sees only a white page after signing in. Classes have started already.", "expected": { "category": "bug", "priority": "urgent", "refundRequested": false, "orderId": null } },
+  { "id": "f-demo", "input": "I have to present to a client this afternoon, and my project won't open.", "expected": { "category": "bug", "priority": "high", "refundRequested": false, "orderId": null } },
+  { "id": "f-overcharged", "input": "We have 3 seats, but you took money for 8 seats this month.", "expected": { "category": "billing", "priority": "high", "refundRequested": false, "orderId": null } },
+  { "id": "f-locked", "input": "The reset link always says that it has expired. I can't sign in at all.", "expected": { "category": "account", "priority": "high", "refundRequested": false, "orderId": null } },
+  { "id": "f-emails", "input": "Every notification reaches me twice. It's annoying, but I can live with it for now.", "expected": { "category": "bug", "priority": "medium", "refundRequested": false, "orderId": null } },
+  { "id": "f-tax", "input": "Our tax number is missing on the receipt for PD-6100. Could you add it?", "expected": { "category": "billing", "priority": "medium", "refundRequested": false, "orderId": "PD-6100" } },
+  { "id": "f-dark", "input": "A dark theme would be lovely.", "expected": { "category": "other", "priority": "low", "refundRequested": false, "orderId": null } },
+  { "id": "f-seats", "input": "How many people can use the Starter plan?", "expected": { "category": "how_to", "priority": "low", "refundRequested": false, "orderId": null } },
+  { "id": "f-color", "input": "The blue of the Save button is a little different from the other buttons.", "expected": { "category": "bug", "priority": "low", "refundRequested": false, "orderId": null } }
+]

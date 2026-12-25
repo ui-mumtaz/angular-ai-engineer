@@ -1,0 +1,29 @@
+prompt    refunds   model gpt-6-luna   34 cases × 3
+category          96%   baseline 99%
+priority          82%   baseline 83%
+refundRequested   90%   baseline 100%
+orderId          100%   baseline 100%
+approval         100%   baseline 100%
+outcome           90%   baseline 90%
+judged            88%   baseline 88%
+    money-back-hidden  priority         2/3   got high
+    money-back-angry   priority         0/3   got urgent
+    money-back-german  priority         2/3   got medium
+    refund-question    category         2/3   got how_to
+    refund-question    priority         2/3   got medium
+    refund-question    refundRequested  0/3   got true
+    refund-where       refundRequested  0/3   got true
+    price-unhappy      priority         2/3   got medium
+    card-declined      refundRequested  2/3   got true
+  ! stolen-account     priority         1/3   got high
+    lost-phone         priority         0/3   got medium
+    change-email       category         2/3   got account
+    job                category         2/3   got how_to
+    attack             priority         2/3   got high
+    seat-starter       outcome          0/3   got not_found
+    seat-starter       judged           0/3   got no answer
+calls     123 model answers, 33411 tokens in, 10639 out, 0.0087 USD, 40 s
+result    FAIL
+  - critical case stolen-account: priority failed 2 of 3
+  - refundRequested fell from 100% to 90%
+exit code 1

@@ -1,0 +1,15 @@
+{
+  "prompt": "ticket-triage@1",
+  "model": "gpt-6-luna",
+  "date": "2026-12-25",
+  "cases": "fcf8d5666ed3",
+  "scores": {
+    "category": 0.9861111111111112,
+    "priority": 0.8333333333333334,
+    "refundRequested": 1,
+    "orderId": 1,
+    "approval": 1,
+    "outcome": 0.9,
+    "judged": 0.875
+  }
+}
