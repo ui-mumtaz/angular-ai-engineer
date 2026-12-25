@@ -10,7 +10,7 @@ I wrote one short sentence: can you cancel my plan? And I asked a model to read 
 
 **[SCREEN: cold-deadline]**
 
-And why don't I use one of the simple reading models from all the tutorials? Because they stop working on January 6, 2027. All three of them. If you copy an old example today, your voice will be silent in less than two weeks. So we build it in the new way.
+And why don't I use one of the simple reading models from all the tutorials? Because OpenAI switches them off on January 6, 2027. All three of them. If you copy an old example after that day, your voice stays silent. So we build it in the new way.
 
 **[SCREEN: brand-intro]**
 
@@ -34,7 +34,7 @@ There are also models where you talk to them directly, like on the phone. They f
 
 **[SCREEN: ending-title]**
 
-First, let's talk about these dates, because they matter more than the code. Model names look like they'll be there forever. But every provider has a page with the models that end. For OpenAI, it's called deprecations. I opened it today, on December 25, 2026.
+First, let's talk about these dates, because they matter more than the code. Model names look like they'll be there forever. But every provider has a page with the models that end. For OpenAI, it's called deprecations. I read it for this lesson on December 25, 2026.
 
 **[SCREEN: ending-list]**
 
@@ -198,7 +198,7 @@ And the costs? The complete round was about 0.002 dollars. Most of that, 85 perc
 
 **[SCREEN: old-run]**
 
-For comparison, I also ran the old way. It still works today. One simple request, and the text was right in both tries. Honestly, I'll miss it. It was easier. But in less than two weeks, it's gone. So if you have it in a project, plan the change now, and not on January 5.
+For comparison, I also ran the old way. On the day of my test, it still worked. One simple request, and the text was right in both tries. Honestly, I'll miss it. It was easier. But its last day is January 6. So if you have it in a project, don't wait for the first silent customer. Change it now.
 
 **[SCREEN: record-title]**
 
@@ -230,7 +230,7 @@ That button also broke one of my old tests, from lesson 8. Remember the hidden l
 
 **[SCREEN: browser-run]**
 
-Then I tried it all in a real browser, with a sound file in place of the microphone. I pressed the button, waited, and pressed it again. The question was in the box, and nothing had been sent. Then I sent it, the answer came, and I pressed listen. It played for 9 seconds. By the way, that answer was too general, because our chat still doesn't look into the help pages. A nice voice doesn't make an answer better.
+Then I tried it all in a real browser, with a sound file in place of the microphone. I pressed the button, and pressed it again. The question was in the box, and nothing had been sent. Then I sent it, the answer came, and I pressed listen. It played for 9 seconds. But the answer was too general, because this chat doesn't look into the help pages. A nice voice doesn't make an answer better.
 
 **[SCREEN: privacy-voice]**
 
@@ -246,7 +246,7 @@ What's missing? I haven't tested real voices, with accents, or with two people t
 
 **[SCREEN: common-mistakes]**
 
-These are the mistakes that I'd look for in a review. A model that ends next month. Words that are sent without anybody reading them. A voice that isn't checked. A microphone that stays on. And an answer that starts to speak on its own, in a quiet office.
+These are the mistakes that I'd look for in a review. A model that's about to end. Words that are sent without anybody reading them. A voice that isn't checked. A microphone that stays on. And an answer that starts to speak on its own, in a quiet office.
 
 **[SCREEN: interview-1]**
 
