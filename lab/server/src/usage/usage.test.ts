@@ -1,3 +1,6 @@
+import type { UsageLedger } from './ledger.js';
+import { MeteredProvider } from './metered.provider.js';
+import { createApp } from '../http/app.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { AddressInfo } from 'node:net';
@@ -69,6 +72,23 @@ test('rate limit over HTTP: 429 with Retry-After', async () => {
   const app = express().use(rateLimit(new RateLimit({ burst: 1, perMinute: 1 }), () => 'x')).get('/', (_q, s) => { s.send('ok'); });
   const server = app.listen(0); await new Promise((r) => server.once('listening', r)); const url = `http://localhost:${(server.address() as AddressInfo).port}`;
   try { assert.equal((await fetch(url)).status, 200); const r = await fetch(url); assert.equal(r.status, 429); assert.equal(r.headers.get('retry-after'), '60'); } finally { server.close(); }
+});
+test('every route that calls a model has the limit, with one bucket for each person', async () => {
+  const app = express().use((req, res, next) => { res.locals.who = { userId: req.get('x-test-user') }; next(); }, createApp(answers('openai', () => {}), undefined, () => {}));
+  const server = app.listen(0); await new Promise((r) => server.once('listening', r)); const base = `http://localhost:${(server.address() as AddressInfo).port}`;
+  const post = async (path: string, user: string) => (await fetch(base + path, { method: 'POST', headers: { 'x-test-user': user } })).status;
+  const routes = ['/api/triage', '/api/answer', '/api/chat', '/api/knowledge/ask', '/api/documents', '/api/vision/read', '/api/voice/speak', '/api/voice/transcribe', '/api/scans', '/api/scans/1/ask'];
+  try {
+    for (let i = 0; i < 2; i++) for (const r of routes) assert.notEqual(await post(r, 'anna'), 429, r);
+    for (const r of routes) assert.equal(await post(r, 'anna'), 429, r);
+    assert.notEqual(await post('/api/answer', 'ben'), 429);
+  } finally { server.close(); }
+});
+test('the budget counts a picture, also when the text is short', async () => {
+  const reserved: number[] = [], ledger = { reserve: async (_c: unknown, _p: string, _m: string, usd: number) => { reserved.push(usd); return 1; }, settle: async () => {} } as unknown as UsageLedger;
+  const inner = { ...answers('openai', () => {}), model: 'gpt-6-luna' }, p = new MeteredProvider(inner as AiProvider, ledger, { customerId: 'cus_a', feature: 'vision' } as never);
+  await p.generateText(REQ); await p.generateText({ ...REQ, media: [{ type: 'image/png', data: new Uint8Array(1) }] });
+  assert.ok(reserved[1]! - reserved[0]! > costUsd('gpt-6-luna', { inputTokens: 10_145, outputTokens: 0 }));
 });
 
 const answers = (name: string, f: () => void) => ({ name, model: name, generateText: async () => { f(); return { text: name, finish: 'complete', provider: name, model: name }; } }) as unknown as AiProvider;

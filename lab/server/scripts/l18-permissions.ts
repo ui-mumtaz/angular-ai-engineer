@@ -41,7 +41,7 @@ async function evaluate(name: string, retriever: (who: Who, count: (u: Usage) =>
     const v = judge(c, r, mayRead(c.who)); rows.push({ who: c.who, q: c.q, v });
     console.log(`${v.leak ? 'LEAK' : v.right ? 'ok  ' : 'BAD '} ${c.who.padEnd(5)} ${c.q}${v.why.length ? `\n       ${v.why.join('; ')}\n       "${r.text}"` : ''}`);
   }
-  const need = rows.filter((x) => x.v.found !== undefined), n = (k: keyof Usage) => used.reduce((a, u) => a + u[k], 0);
+  const need = rows.filter((x) => x.v.found !== undefined), n = (k: keyof Usage) => used.reduce((a, u) => a + (u[k] ?? 0), 0);
   console.log(`\n${name}: ${rows.filter((x) => x.v.right).length} of ${rows.length} right   search found ${need.filter((x) => x.v.found).length} of ${need.length}   leaks ${rows.filter((x) => x.v.leak).length}   ${costUsd(p.model, { inputTokens: n('inputTokens'), outputTokens: n('outputTokens') }).toFixed(4)} USD`);
 }
 const safe = () => { const e = embedder(), p = provider(); return (who: Who, onUsage: (u: Usage) => void) => new HybridIndex(pool, e, { reranker: new ModelReranker(p, { onUsage, timeoutMs: 20_000 }) }).for(who); };

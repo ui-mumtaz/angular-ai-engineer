@@ -68,7 +68,7 @@ const runs: Record<string, () => Promise<void>> = {
       missed.set(name, CASES.filter((x) => at.get(x)! < 0 || at.get(x)! > 2).map((x) => `${x.q}  (${at.get(x)! < 0 ? 'not in ten' : `place ${at.get(x)! + 1}`})`));
     }
     for (const n of ['meaning', 'both', 'meaning, then reranked', 'both, then reranked']) { console.log(`\nmissed by: ${n}`); for (const m of missed.get(n)!) console.log(`  ${m}`); }
-    const mid = (a: number[]) => a.sort((x, y) => x - y)[Math.floor(a.length / 2)]!, sum = (k: keyof Usage) => used.reduce((n, u) => n + u[k], 0);
+    const mid = (a: number[]) => a.sort((x, y) => x - y)[Math.floor(a.length / 2)]!, sum = (k: keyof Usage) => used.reduce((n, u) => n + (u[k] ?? 0), 0);
     console.log(`\nword search       median ${mid(wordMs).toFixed(0)} ms`);
     console.log(`reranking         median ${Math.round(mid(ms))} ms, slowest ${Math.round(Math.max(...ms))} ms, ${used.length} calls, in ${sum('inputTokens')} out ${sum('outputTokens')} tokens, ${costUsd(c.OPENAI_MODEL, { inputTokens: sum('inputTokens'), outputTokens: sum('outputTokens') }).toFixed(4)} USD, problems: ${problems.join('; ') || 'none'}`);
   },

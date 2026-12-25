@@ -7,6 +7,7 @@ import { recent } from '../chat/recent.js';
 import { answerQuestion } from '../answer/answer.service.js';
 import { toHttp, toProviderError } from '../ai/provider-error.js';
 import type { describeConfig } from '../config.js';
+import type { Who } from '../tools/who.js';
 import { requestLog } from './request-log.js';
 import { sendStream } from './sse.js';
 import { RateLimit, rateLimit } from '../usage/rate-limit.js';
@@ -23,7 +24,8 @@ export function createApp(provider: AiProvider, config?: ReturnType<typeof descr
   const app = express();
   app.disable('x-powered-by');
   app.use(requestLog(log));
-  app.use(['/api/triage', '/api/answer', '/api/chat'], rateLimit(new RateLimit({ burst: 20, perMinute: 20 }), (req) => req.ip ?? 'unknown')); // every route that calls a model
+  const limited = rateLimit(new RateLimit({ burst: 20, perMinute: 20 }), (req) => (req.res?.locals.who as Who | undefined)?.userId ?? req.ip ?? 'unknown');
+  app.post(['/api/triage', '/api/answer', '/api/chat', '/api/knowledge/ask', '/api/documents', '/api/vision/read', '/api/voice/*door', '/api/scans', '/api/scans/:id/ask'], limited); // every route that calls a model
   app.use('/api/chat', express.json({ limit: '1mb' })); // a conversation is bigger than one ticket
   app.use(express.json({ limit: '32kb' }));
 

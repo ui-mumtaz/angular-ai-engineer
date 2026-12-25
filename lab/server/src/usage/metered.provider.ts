@@ -57,5 +57,8 @@ export class MeteredProvider implements AiProvider {
       .catch((e: Error) => console.error(`[usage] row ${id} not written: ${e.message}`)); // the customer still gets the answer; the reserved amount stays
   }
 }
-const size = (r: TextRequest) => r.instructions.length + (r.stable?.length ?? 0) + r.input.length;
+/** A picture has no characters, but it isn't free: a big one in full detail needed 10,145 tokens in lesson 25. For a PDF, we count 20 pages. */
+const PICTURE = 11_000 * 3;
+const mediaSize = (r: TextRequest) => (r.media ?? []).reduce((n, m) => n + PICTURE * (m.type === 'application/pdf' ? 20 : 1), 0);
+const size = (r: TextRequest) => r.instructions.length + (r.stable?.length ?? 0) + r.input.length + mediaSize(r);
 const failed = (err: unknown, provider: string) => { const e = toProviderError(err, provider); return { error: e.kind, providerRequestId: e.providerRequestId }; };

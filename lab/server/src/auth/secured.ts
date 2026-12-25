@@ -6,6 +6,7 @@ import { toHttp, toProviderError } from '../ai/provider-error.js';
 import { safeAnswer } from '../security/safe-answer.js';
 import type { Tool } from '../tools/tool.js';
 import type { Permission } from '../tools/who.js';
+import { RateLimit, rateLimit } from '../usage/rate-limit.js';
 import { findOrder, OrderId, ordersOf } from './orders.js';
 import { Accounts, MAX_HOURS, type SignedIn } from './sessions.js';
 
@@ -69,7 +70,8 @@ export function secured(pool: Pool, inside: Express, options: { accounts?: Accou
     res.json(order);
   });
 
-  app.post('/api/assistant', body, async (req, res) => {
+  const limited = rateLimit(new RateLimit({ burst: 20, perMinute: 20 }), (req) => whoOf(req.res!).userId); // one bucket for each person
+  app.post('/api/assistant', limited, body, async (req, res) => {
     const input = z.object({ question: z.string().trim().min(1).max(2000), requestId: z.uuid() }).strict().safeParse(req.body); // no customer id in here
     if (!input.success || !options.provider) return problem(res, 400, 'invalid', 'Body must be { question, requestId }.');
     const left = new AbortController(); res.on('close', () => left.abort());
