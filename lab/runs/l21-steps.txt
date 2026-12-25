@@ -1,0 +1,10 @@
+# 2026-12-25, gpt-6-luna, live OpenAI calls, PostgreSQL 18
+$ npm run l21 -- steps
+export, gpt-6-luna, user anna, tries 2, done, answered, 4.5 s of work, $0.00023
+  0  asked     list_exports {}  (310 in, 14 out)
+  1  observed  list_exports → ok
+  2  asked     get_export {"export_id":"EXP-301"}  (412 in, 21 out)
+  3  observed  get_export → ok
+  4  asked     get_storage {}  (479 in, 24 out)
+  5  observed  get_storage → ok
+  6  ended     answered  (561 in, 41 out)

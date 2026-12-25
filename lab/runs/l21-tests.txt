@@ -1,0 +1,24 @@
+# 2026-12-25, no key. The second file needs PostgreSQL
+$ npx tsx --test src/agent/limits.test.ts src/agent/run-store.dbtest.ts
+ok 1 - limits · tokens: with room for one more call, that call has to be the answer
+ok 2 - limits · no room at all: nothing is sent, and nothing is paid
+ok 3 - limits · money works in the same way, and a model without a price can't start with a money limit
+ok 4 - limits · three rounds with the same call and the same result: it is going in circles
+ok 5 - limits · time that was used before a crash counts
+ok 6 - retry · the provider is down twice: the third try works, and the run doesn't notice
+ok 7 - retry · after three tries it is over, and our own mistake isn't repeated at all
+ok 8 - retry · nobody waits for a customer who left
+ok 9 - retry · a reading tool gets a second chance, a changing tool never does
+ok 10 - resume · a call was open when the server crashed: reading happens again, a change does not
+ok 11 - saved run · every step is a row, and playing them again gives the same state
+ok 12 - resume · it continues where it stopped, and doesn't pay for the first steps again
+ok 13 - resume · a crash after a change, before its result was saved: it isn't done again
+ok 14 - resume · permissions are read again, and a user who is gone ends the run
+ok 15 - resume · the instructions of the first start are used, not the new ones
+ok 16 - claim · two servers, one open run: one of them gets it, and a run that is still working belongs to nobody else
+ok 17 - claim · the old server wakes up again: it can't write any more
+ok 18 - claim · a run that crashes every server is given up
+ok 19 - memory · everybody sees only their own conversations, and old ones can be forgotten
+# tests 19
+# pass 19
+# fail 0

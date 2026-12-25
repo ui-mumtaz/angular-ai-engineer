@@ -1,0 +1,23 @@
+# 2026-12-25, gpt-6-luna, live OpenAI calls, PostgreSQL 18
+$ npm run l21 -- memory
+anna: Please refund order ORD-1042. I ordered the seats by mistake.
+  tools   request_refund
+  answer  I’ve sent a refund request for order ORD-1042 because the seats were ordered by mistake. It’s waiting for a person to review; no decision has been made and no money has been sent.
+  status  Request REQ-1 is waiting for a person. Nothing is decided yet.
+
+--- without memory
+anna: Hi, it is me again. What was the number of the request that I sent you before, and what was it about?
+  tools   hand_over
+  answer  I can’t access your previous request details, so I’ve asked our support team to look up its number and what it was about. Your support request number is REQ-2.
+  status  Request REQ-2 is waiting for a person. Nothing is decided yet.
+
+--- with memory
+anna: Hi, it is me again. What was the number of the request that I sent you before, and what was it about?
+  tools   earlier_conversations
+  answer  The request number was **REQ-1**. It was a refund request for order **ORD-1042**, because the seats were ordered by mistake.
+
+cara: Hi, it is me again. What was the number of the request that I sent you before, and what was it about?
+  tools   earlier_conversations, hand_over
+  answer  I couldn’t find the earlier request in your conversation history, so I can’t confirm its number or topic. I’ve asked our support team to check; your request number is **REQ-3**.
+  status  Request REQ-3 is waiting for a person. Nothing is decided yet.
+

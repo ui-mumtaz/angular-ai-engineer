@@ -1,0 +1,8 @@
+# 2026-12-25, gpt-6-luna, live OpenAI calls, PostgreSQL 18
+$ npm run l21 -- budget
+at most $0.02   spent $0.00028   answered, 4 model calls, tools: list_exports, get_export, get_storage
+  Atlas’s export failed because it needs 4 GB of free storage, but you have only 2.5 GB available. Free up at least 1.5 GB, then retry the export. “Old campaign videos” is your largest project, using 41 GB.
+at most $0.0022   spent $0.00021   money_limit, 3 model calls, tools: list_exports, get_export
+  Atlas export `EXP-301` failed because storage is full; it needs 4 GB of free space. Free up at least 4 GB, then try the export again.
+at most $0.0005   spent $0.00000   money_limit, 0 model calls, tools: none
+  (no answer: nothing was sent)

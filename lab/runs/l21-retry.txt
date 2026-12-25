@@ -1,0 +1,8 @@
+# 2026-12-25, no model and no key (simulated answers, real PostgreSQL 18)
+$ npm run l21 -- retry
+down twice
+  try 1: unavailable, waiting 452 ms
+  try 2: unavailable, waiting 835 ms
+  answered after 3 requests
+our own mistake
+  failed after 1 request

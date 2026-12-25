@@ -1,0 +1,13 @@
+# 2026-12-25, gpt-6-luna, live OpenAI calls, PostgreSQL 18
+$ npm run l21 -- half
+server 1
+  asked     request_refund {"order_id":"ORD-1042","reason":"I ordered the seats by mist…  (625 in, 33 out)
+  the process is gone, exit code 137
+the desk now has: REQ-1 refund anna
+
+server 2
+  observed  request_refund → unknown_result
+  ended     answered  (701 in, 37 out)
+  answer    I’ve sent your refund request for order ORD-1042 to a person for review. They’ll check it; the refund hasn’t been approved or issued yet.
+  status    -
+refund requests at the desk: 1

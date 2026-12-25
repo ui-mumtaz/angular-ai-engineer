@@ -65,6 +65,12 @@ test('support · time runs out in the middle of a request: the person hears that
   const { a } = await ask([{ content: [refund('ORD-1042')] }], 'anna', { deps: { desk: slow }, limits: { ms: 100 } });
   assert.equal(a.state.stop, 'time_limit'); assert.equal(slow.requests[0].facts.maybe_done, 'request_refund');
 });
+test('support · nobody knows if the request arrived: the text of the model is not shown, and a person checks it', async () => {
+  let n = 0;
+  const lost = { requests: [] as any[], async add(r: any) { if (!n++) return new Promise<string>(() => {}); this.requests.push(r); return 'REQ-9'; } };
+  const { a } = await ask([{ content: [refund('ORD-1042')] }, { content: [says("I've sent your refund request.")] }], 'anna', { deps: { desk: lost }, limits: { toolMs: 50 } });
+  assert.equal(a.state.stop, 'answered'); assert.match(a.text, /not sure/); assert.equal(lost.requests[0].facts.maybe_done, 'request_refund'); assert.match(a.status!, /REQ-9/);
+});
 test('support · the customer left: no request appears out of nowhere', async () => {
   const { a, desk } = await ask([{ content: [says('x')] }], 'anna', { signal: AbortSignal.abort() });
   assert.equal(a.state.stop, 'canceled'); assert.equal(desk.requests.length, 0);

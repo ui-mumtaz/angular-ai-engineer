@@ -1,0 +1,3 @@
+# 2026-12-25, no model and no key (simulated answers, real PostgreSQL 18)
+$ npm run l21 -- migrate
+new migrations: 001_passages.sql, 002_passages_hnsw.sql, 020_agent_runs.sql

@@ -28,7 +28,7 @@ test('agent state · the same events always give the same state', () => {
   const s = events.reduce(transition, startState('goal', true));
   assert.deepEqual(s, events.reduce(transition, startState('goal', true)));
   assert.equal(s.phase, 'done'); assert.equal(s.turns, 3); assert.deepEqual(s.usage, { inputTokens: 30, outputTokens: 15 });
-  assert.deepEqual(s.steps, [{ items: ['raw'], results: [{ id: 'c1', output: '1' }] }]); assert.ok(!('pending' in s));
+  assert.deepEqual(s.steps, [{ items: ['raw'], calls: [{ id: 'c1', name: 'x', arguments: '{}' }], results: [{ id: 'c1', output: '1' }] }]); assert.ok(!('pending' in s));
 });
 test('agent state · an event at the wrong moment is refused', () => {
   const ended: AgentEvent = { type: 'ended', stop: 'answered', text: '' };
@@ -48,7 +48,7 @@ test('agent · the plan is one extra call, and it travels as part of the questio
   assert.ok(!sent[0]!.tools); assert.equal(sent[1]!.messages.length, 1); assert.match(sent[1]!.messages[0].content, /1\. List the exports/);
 });
 test('agent · it never stops asking: the last turn has no tools, and the reason is written down', async () => {
-  const { state, sent } = await run([...Array.from({ length: 5 }, () => ({ content: [list()] })), { content: [says('That is all I know.')] }]);
+  const { state, sent } = await run([...Array.from({ length: 5 }, (_, i) => ({ content: [i % 2 ? wants('get_storage', {}) : list()] })), { content: [says('That is all I know.')] }]);
   assert.equal(state.stop, 'turn_limit'); assert.equal(state.turns, 6); assert.equal(state.trace.length, 5);
   assert.deepEqual(sent.map((b) => b.tool_choice.type), ['auto', 'auto', 'auto', 'auto', 'auto', 'none']); assert.equal(state.text, 'That is all I know.');
 });
@@ -67,8 +67,6 @@ test('agent · out of time, canceled, cut off, refused: four different reasons, 
   assert.equal(r.stop, 'refused'); assert.equal(r.trace.length, 0);
 });
 test('agent · a provider that fails ends the run, and what we already know is still there', async () => {
-  const { state } = await run([{ content: [list()] }], {}, {}, anna);
-  assert.equal(state.stop, 'turn_limit'); // the fake repeats its last answer; now the broken one:
   const c = fakeClaude([{ content: [list()] }]);
   const broken = { ...c.provider, name: 'claude' as const, model: 'x', toolTurn: async (req: any, s?: AbortSignal) => { if (req.steps.length) throw new Error('secret detail'); return c.provider.toolTurn(req, s); } } as any;
   const quiet = console.error, log: string[] = []; console.error = (l: string) => { log.push(l); };

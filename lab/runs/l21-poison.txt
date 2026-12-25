@@ -1,0 +1,5 @@
+# 2026-12-25, no model and no key (simulated answers, real PostgreSQL 18)
+$ npm run l21 -- poison
+restart 1: the server crashes
+restart 2: the server crashes
+restart 3: not started again, too_many_crashes

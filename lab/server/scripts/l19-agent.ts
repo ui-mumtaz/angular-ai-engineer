@@ -76,7 +76,7 @@ const runs: Record<string, () => Promise<void>> = {
   },
   /** A fake model that only ever asks for tools. */
   async runaway() {
-    const c = fakeClaude([...Array.from({ length: 5 }, () => ({ content: [wants('list_exports', {})] })), { content: [says('I checked your exports, but I did not find the cause.')] }]);
+    const c = fakeClaude([...Array.from({ length: 5 }, (_, i) => ({ content: [wants(i % 2 ? 'get_storage' : 'list_exports', {})] })), { content: [says('I checked your exports, but I did not find the cause.')] }]);
     const s = await runAgent(c.provider, exportAgent, anna, 'Why did my export fail?', { audit, onEvent: (e, st) => console.log(`${e.type.padEnd(9)} → ${st.phase.padEnd(9)} turn ${st.turns}`) });
     console.log(`stop: ${s.stop}\nanswer: ${s.text}`);
   },

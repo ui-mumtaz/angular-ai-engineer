@@ -77,12 +77,21 @@ export function supportAgent({ search, desk, today }: SupportDeps): AgentSpec {
 export interface SupportAnswer { text: string; /** Written by our code, never by the model. */ status?: string; state: AgentState }
 const status = (id: string) => `Request ${id} is waiting for a person. Nothing is decided yet.`;
 
-/** One question for the support agent. If the run doesn't reach a real end, our code hands it over: the model can't forget that. */
-export async function askSupport(provider: AgentProvider, deps: SupportDeps, who: Who, question: string, o: RunOptions & Pick<AgentSpec, 'limits'> = {}): Promise<SupportAnswer> {
-  const state = await runAgent(provider, { ...supportAgent(deps), ...(o.limits && { limits: o.limits }) }, who, question, o);
+/** One question for the support agent. `run` can be replaced by one that saves every step. */
+export async function askSupport(provider: AgentProvider, deps: SupportDeps, who: Who, question: string, o: RunOptions & Pick<AgentSpec, 'limits'> & { run?: typeof runAgent } = {}): Promise<SupportAnswer> {
+  return settle(await (o.run ?? runAgent)(provider, { ...supportAgent(deps), ...(o.limits && { limits: o.limits }) }, who, question, o), deps, who);
+}
+
+/** If the run didn't reach a real end, our code hands it over: the model can't forget that. */
+export async function settle(state: AgentState, deps: Pick<SupportDeps, 'desk'>, who: Who): Promise<SupportAnswer> {
+  const unclear = state.trace.filter((t) => t.outcome === 'unknown_result').map((t) => t.name).join(', ');
+  if (unclear && state.stop !== 'canceled') { // the model was told "it may have worked", and in a real run it wrote "I've sent it". So its text isn't shown
+    const id = await deps.desk.add({ kind: 'question', customerId: who.customerId, userId: who.userId, summary: state.goal.slice(0, 500), facts: { stopped: state.stop, maybe_done: unclear } });
+    return { text: 'Something went wrong, and I am not sure if your request arrived. A person will check it. Please do not send it again.', status: status(id), state };
+  }
   if (state.stop === 'answered' || state.stop === 'canceled') return { text: state.text, state };
   if (state.handover) return { text: state.stop === 'handed_over' ? state.text : 'I could not finish my answer, but your request was sent.', status: status(state.handover), state };
   const open = state.pending?.calls.map((c) => c.name).join(', ');
-  const id = await deps.desk.add({ kind: 'question', customerId: who.customerId, userId: who.userId, summary: question.slice(0, 500), facts: { stopped: state.stop, tools: state.trace.map((t) => `${t.name}: ${t.outcome}`), ...(open && { maybe_done: open }) } });
+  const id = await deps.desk.add({ kind: 'question', customerId: who.customerId, userId: who.userId, summary: state.goal.slice(0, 500), facts: { stopped: state.stop, tools: state.trace.map((t) => `${t.name}: ${t.outcome}`), ...(open && { maybe_done: open }) } });
   return { text: 'I could not solve this on my own, so I sent it to our support team.', status: status(id), state };
 }

@@ -1,0 +1,10 @@
+# 2026-12-25, no model and no key (simulated answers, real PostgreSQL 18)
+$ npm run l21 -- circles
+  asked     list_exports {}  (10 in, 5 out)
+  observed  list_exports → ok
+  asked     list_exports {}  (10 in, 5 out)
+  observed  list_exports → ok
+  asked     list_exports {}  (10 in, 5 out)
+  observed  list_exports → ok
+  ended     no_progress  (10 in, 5 out)
+allowed were 50 calls. It ended after 4: no_progress

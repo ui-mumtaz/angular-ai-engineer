@@ -1,0 +1,4 @@
+# 2026-12-25, no model and no key (simulated answers, real PostgreSQL 18)
+$ npm run l21 -- nested
+the SDK repeats, and our loop too  9 requests, 5.3 s, failed
+only our loop repeats              3 requests, 1.1 s, failed

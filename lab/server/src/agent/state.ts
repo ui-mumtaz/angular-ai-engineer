@@ -5,14 +5,15 @@ import type { ToolTrace } from '../tools/answer-with-tools.js';
 export type Phase = 'planning' | 'thinking' | 'acting' | 'done';
 
 /** Why a run ended. Every run has exactly one. "answered" and "handed_over" mean: the model was finished. */
-export type StopReason = 'answered' | 'handed_over' | 'turn_limit' | 'call_limit' | 'time_limit' | 'canceled' | 'cut_off' | 'refused' | 'failed';
+export type StopReason = 'answered' | 'handed_over' | 'turn_limit' | 'call_limit' | 'time_limit' | 'token_limit' | 'money_limit' | 'no_progress' | 'too_many_crashes' | 'canceled' | 'cut_off' | 'refused' | 'failed';
 
-/** What can happen in a run. Plain data: an event can be printed, tested, and later saved. */
-export type AgentEvent =
+/** What can happen in a run. Plain data: an event can be printed, tested, and saved. `ms`: how long this step worked. */
+export type AgentEvent = { ms?: number } & (
   | { type: 'planned'; plan: string[]; usage?: Usage }
   | { type: 'asked'; calls: ToolCall[]; items: unknown[]; usage?: Usage }
   | { type: 'observed'; results: ToolResult[]; trace: ToolTrace[]; handover?: string }
-  | { type: 'ended'; stop: StopReason; text: string; usage?: Usage };
+  | { type: 'ended'; stop: StopReason; text: string; usage?: Usage }
+);
 
 /** Everything that we know about one run. No functions and no connections in here. */
 export interface AgentState {
@@ -20,12 +21,16 @@ export interface AgentState {
   goal: string;
   plan: string[];
   /** The finished rounds: what the model asked for, and what we observed. */
-  steps: ToolStep[];
+  steps: (ToolStep & { calls: ToolCall[] })[];
   /** The model asked for these calls, and we have no results yet. */
   pending?: { calls: ToolCall[]; items: unknown[] };
   turns: number;
   trace: ToolTrace[];
   usage: Usage;
+  /** Tokens of the last model call: the best guess for the size of the next one. */
+  last?: Usage;
+  /** Working time. The hours between a crash and the restart don't count. */
+  ms: number;
   text: string;
   /** The number of the request that a person will look at. */
   handover?: string;
@@ -33,7 +38,7 @@ export interface AgentState {
 }
 
 export const startState = (goal: string, plan = false): AgentState =>
-  ({ phase: plan ? 'planning' : 'thinking', goal, plan: [], steps: [], turns: 0, trace: [], usage: { inputTokens: 0, outputTokens: 0 }, text: '' });
+  ({ phase: plan ? 'planning' : 'thinking', goal, plan: [], steps: [], turns: 0, trace: [], usage: { inputTokens: 0, outputTokens: 0 }, ms: 0, text: '' });
 
 /** The whole map. An event that isn't listed for a phase is a bug in our code, never something to accept quietly. */
 const ALLOWED: Record<Phase, readonly AgentEvent['type'][]> = {
@@ -46,13 +51,14 @@ const ALLOWED: Record<Phase, readonly AgentEvent['type'][]> = {
 /** Old state + what happened = new state. No model, no network, no clock: the same events always give the same state. */
 export function transition(s: AgentState, e: AgentEvent): AgentState {
   if (!ALLOWED[s.phase].includes(e.type)) throw new Error(`"${e.type}" can't happen while the agent is ${s.phase}`);
-  const paid = 'usage' in e && e.usage ? { turns: s.turns + 1, usage: { inputTokens: s.usage.inputTokens + e.usage.inputTokens, outputTokens: s.usage.outputTokens + e.usage.outputTokens } } : {};
+  const time = { ms: s.ms + (e.ms ?? 0) };
+  const paid = 'usage' in e && e.usage ? { ...time, last: e.usage, turns: s.turns + 1, usage: { inputTokens: s.usage.inputTokens + e.usage.inputTokens, outputTokens: s.usage.outputTokens + e.usage.outputTokens } } : time;
   switch (e.type) {
     case 'planned': return { ...s, ...paid, phase: 'thinking', plan: e.plan };
     case 'asked': return { ...s, ...paid, phase: 'acting', pending: { calls: e.calls, items: e.items } };
     case 'observed': {
       const { pending, ...rest } = s;
-      return { ...rest, phase: 'thinking', steps: [...s.steps, { items: pending!.items, results: e.results }], trace: [...s.trace, ...e.trace], ...(e.handover && { handover: e.handover }) };
+      return { ...rest, ...time, phase: 'thinking', steps: [...s.steps, { items: pending!.items, calls: pending!.calls, results: e.results }], trace: [...s.trace, ...e.trace], ...(e.handover && { handover: e.handover }) };
     }
     case 'ended': return { ...s, ...paid, phase: 'done', stop: e.stop, text: e.text };
   }

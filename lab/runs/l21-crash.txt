@@ -1,0 +1,16 @@
+# 2026-12-25, gpt-6-luna, live OpenAI calls, PostgreSQL 18
+$ npm run l21 -- crash
+server 1
+  asked     list_exports {}  (310 in, 14 out)
+  observed  list_exports → ok
+  asked     get_export {"export_id":"EXP-301"}  (412 in, 21 out)
+  observed  get_export → ok
+  the process is gone, exit code 137
+in the database: running, 722 input tokens paid
+
+server 2
+  asked     get_storage {}  (479 in, 24 out)
+  observed  get_storage → ok
+  ended     answered  (561 in, 41 out)
+  answer    Atlas’s export failed because it needs 4 GB, but you have only 2.5 GB free. Free up at least 1.5 GB, then retry the export.
+  together  4 model calls, 1762 in, 100 out

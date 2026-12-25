@@ -1,0 +1,13 @@
+# 2026-12-25, gpt-6-luna, live OpenAI calls, PostgreSQL 18
+$ npm run l21 -- half
+server 1
+  asked     request_refund {"order_id":"ORD-1042","reason":"I ordered the seats by mist…  (625 in, 33 out)
+  the process is gone, exit code 137
+the desk now has: REQ-1 refund anna
+
+server 2
+  observed  request_refund → unknown_result
+  ended     answered  (701 in, 36 out)
+  answer    Something went wrong, and I am not sure if your request arrived. A person will check it. Please do not send it again.
+  status    Request REQ-2 is waiting for a person. Nothing is decided yet.
+refund requests at the desk: 1

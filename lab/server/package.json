@@ -10,6 +10,7 @@
     "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
     "start": "node --env-file-if-exists=.env --import tsx src/main.ts",
     "triage": "node --env-file-if-exists=.env --import tsx scripts/triage.ts",
+    "l21": "node --env-file-if-exists=.env --import tsx scripts/l21-reliable.ts",
     "l20": "node --env-file-if-exists=.env --import tsx scripts/l20-support.ts",
     "l19": "node --env-file-if-exists=.env --import tsx scripts/l19-agent.ts",
     "l18": "node --env-file-if-exists=.env --import tsx scripts/l18-permissions.ts",
@@ -30,7 +31,7 @@
     "l03": "node --env-file-if-exists=.env --import tsx scripts/l03-first-call.ts",
     "l02": "node --env-file-if-exists=.env --import tsx scripts/l02-tokens.ts",
     "test": "tsx --test \"src/**/*.test.ts\"",
-    "test:db": "tsx --test \"src/**/*.dbtest.ts\"",
+    "test:db": "tsx --test --test-concurrency=1 \"src/**/*.dbtest.ts\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

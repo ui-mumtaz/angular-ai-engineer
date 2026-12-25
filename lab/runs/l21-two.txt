@@ -1,0 +1,4 @@
+# 2026-12-25, no model and no key (simulated answers, real PostgreSQL 18)
+$ npm run l21 -- two
+server 1: I take run …0001
+server 2: nothing to do
