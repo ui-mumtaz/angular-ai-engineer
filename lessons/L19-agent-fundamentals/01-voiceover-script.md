@@ -1,6 +1,6 @@
 # Lesson 19 voiceover script — Agent fundamentals: plan, act, observe, and stop
 
-Runs: `lab/runs/l19-*` (2026-12-25). `first-run`, `investigate`, `blind`, `plan` and `simple` are live OpenAI calls (gpt-6-luna). `runaway` uses a simulated model, `map` uses no model. The exports, the storage and the services are invented demo data. Workflow and agent: Anthropic, "Building effective agents", read 2026-12-25. Price 0.10 USD input and 0.50 USD output per 1M tokens: OpenAI pricing page, checked 2026-12-25. Code: commit `43d5f18`.
+Runs: `lab/runs/l19-*` (2026-12-25). `first-run`, `investigate`, `blind`, `plan` and `simple` are live OpenAI calls (gpt-6-luna). `runaway` uses a simulated model, `map` uses no model. The exports, the storage and the services are invented demo data. Workflow and agent: Anthropic, "Building effective agents", read 2026-12-25. Price 0.10 USD input and 0.50 USD output per 1M tokens: OpenAI pricing page, checked 2026-12-25. Code: commit `9bd2900`.
 
 ## Narration script
 

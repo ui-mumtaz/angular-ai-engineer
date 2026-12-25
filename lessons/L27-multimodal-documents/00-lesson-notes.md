@@ -5,7 +5,7 @@
 | Module | M9 · Multimodal |
 | Prerequisites | Lessons 14 and 25; your own OpenAI key for the live runs |
 | Verified on | 2026-12-25 (gpt-6-luna, text-embedding-3-small, pdfjs-dist 6.5, @napi-rs/canvas 1.2) |
-| Checkpoint | `b205829` |
+| Checkpoint | `7c416a9` |
 
 ## Objectives
 1. Find the pages that really need a model. 2. Turn a scan into text and mark every hole. 3. Have a conversation where "it" is understood. 4. Show a source that a person can compare.
@@ -31,7 +31,7 @@
 | Follow-up questions | a small call before the search | "And when is it?" can't be searched |
 | Where the conversation lives | on the server | the browser can't invent older turns |
 
-## Files (commit `b205829`)
+## Files (commit `7c416a9`)
 `src/vision/document-pages.ts` (open, plan, draw) · `document.ts` (read, compare, passages) · `document-chat.ts` · `document.router.ts` (`/api/scans`) · `src/prompts/page-reading.ts` · `follow-up.ts` · `scripts/l27-scans.ts` · `scripts/l27-documents.ts` (makes the demo agreement) · `lab/media/l27/`
 
 New packages: `pdfjs-dist` (opens the PDF) and `@napi-rs/canvas` (draws a page without a browser).

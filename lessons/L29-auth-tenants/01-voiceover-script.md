@@ -1,6 +1,6 @@
 # Lesson 29 voiceover script — Sign-in, sessions and tenants: who is really asking?
 
-Runs: `lab/runs/l29-*` (2026-12-25), PostgreSQL 18.7, Node 22.23.4, on one laptop that was busy with other work. `break`, `forgot`, `owner`, `revoke`, `timing`, `hash` and `table` need no model. `ask` is a live OpenAI run (gpt-6-luna). The browser check used the built-in Chromium browser on localhost. All users are demo data. Sources, read 2026-12-25: OWASP cheat sheets (password storage, session management, authentication, cross-site request forgery), MDN on Set-Cookie, PostgreSQL 18 documentation on row security. Code: commit `885acfe`.
+Runs: `lab/runs/l29-*` (2026-12-25), PostgreSQL 18.7, Node 22.23.4, on one laptop that was busy with other work. `break`, `forgot`, `owner`, `revoke`, `timing`, `hash` and `table` need no model. `ask` is a live OpenAI run (gpt-6-luna). The browser check used the built-in Chromium browser on localhost. All users are demo data. Sources, read 2026-12-25: OWASP cheat sheets (password storage, session management, authentication, cross-site request forgery), MDN on Set-Cookie, PostgreSQL 18 documentation on row security. Code: commit `5ac0466`.
 
 ## Narration script
 

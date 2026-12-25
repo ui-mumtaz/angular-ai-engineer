@@ -5,7 +5,7 @@
 | Module | M7 · Agentic AI |
 | Prerequisites | Lessons 12, 14 and 19; your own OpenAI key for `refund`, `claims`, `both` and `cases` |
 | Verified on | 2026-12-25 (gpt-6-luna, text-embedding-3-small; Claude simulated with Anthropic SDK 1.23.0 and a fake network) |
-| Checkpoint | `3bc6b7a` |
+| Checkpoint | `142c580` |
 
 ## Objectives
 1. Draw a border around an agent. 2. Turn a business rule into code. 3. Hand over to a person with facts they can trust. 4. Test an agent with real questions.
@@ -34,7 +34,7 @@
 | Desk | small interface, list in memory | a ticket system or a table can take its place |
 | Checks of the 11 questions | first count requests, then look at the text | facts before words |
 
-## Files (commit `3bc6b7a`)
+## Files (commit `142c580`)
 `lab/server/src/agent/support-agent.ts` · `support.test.ts` · `scripts/l20-support.ts` · small additions in `run-agent.ts` and `state.ts` (`handover`) · new permissions `help:read`, `handover:create`, `refunds:request` in `src/tools/who.ts`
 
 ## Commands

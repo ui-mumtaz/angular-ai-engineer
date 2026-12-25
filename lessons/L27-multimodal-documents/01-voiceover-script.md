@@ -1,6 +1,6 @@
 # Lesson 27 voiceover script — Multimodal documents: talk with a scanned contract
 
-Runs: `lab/runs/l27-*` (2026-12-25). Live OpenAI calls (gpt-6-luna and text-embedding-3-small): `read`, `small`, `chat`, `versions`, `alone`, `whole`, and `http` (the real server). Files with `-first` are runs before a fix. Without a model: `plan`, `hole`. Simulated (real Anthropic SDK, fake network): `claude`. The agreement is invented and was made from HTML pages. File rules: OpenAI file inputs guide and Claude PDF support page, read 2026-12-25. There's no Angular screen for this lesson. Code: commit `b205829`.
+Runs: `lab/runs/l27-*` (2026-12-25). Live OpenAI calls (gpt-6-luna and text-embedding-3-small): `read`, `small`, `chat`, `versions`, `alone`, `whole`, and `http` (the real server). Files with `-first` are runs before a fix. Without a model: `plan`, `hole`. Simulated (real Anthropic SDK, fake network): `claude`. The agreement is invented and was made from HTML pages. File rules: OpenAI file inputs guide and Claude PDF support page, read 2026-12-25. There's no Angular screen for this lesson. Code: commit `7c416a9`.
 
 ## Narration script
 

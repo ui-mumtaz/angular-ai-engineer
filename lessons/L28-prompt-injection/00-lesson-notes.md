@@ -5,7 +5,7 @@
 | Module | M10 · Security and governance |
 | Prerequisites | Lessons 6, 8, 12 and 13; your own OpenAI key for `open`, `safe`, `page` and `cost` |
 | Verified on | 2026-12-25 (gpt-6-luna, openai 7, Node 22.23.4) |
-| Checkpoint | `261cc5f` |
+| Checkpoint | `b30fc1b` |
 
 ## Objectives
 1. Explain prompt injection. 2. Find the places where text from strangers enters. 3. Build layers that work even if the model is fooled. 4. Keep attacks as tests.
@@ -30,7 +30,7 @@
 | Where to redact | Around the provider | No route can forget it |
 | Instructions | Treat them as public | No code can keep them secret |
 
-## Files (commit `261cc5f`)
+## Files (commit `b30fc1b`)
 `lab/server/src/security/`: `attacks.ts` · `playground.ts` · `lock.ts` · `links.ts` · `redact.ts` · `trusted.ts` · `messages.ts` · `safe-answer.ts` · `security.test.ts` · `scripts/l28-injection.ts` · one line each in `main.ts` and `tools/who.ts`
 
 ## Commands

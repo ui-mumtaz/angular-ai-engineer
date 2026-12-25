@@ -5,7 +5,7 @@
 | Module | M8 · Model Context Protocol |
 | Prerequisites | Lessons 10 and 12; your own OpenAI key only for `ask` and `cost` |
 | Verified on | 2026-12-25 (specification revision 2026-07-28, `@modelcontextprotocol/server-filesystem` 2.5.0, Node 22.23.4, gpt-6-luna) |
-| Checkpoint | `107e18f` |
+| Checkpoint | `cb47bc8` |
 
 ## Objectives
 1. Explain host, client and server. 2. Read the messages between them. 3. Tell a tool from a resource. 4. Check a server before you connect it to a model.
@@ -29,7 +29,7 @@
 | Environment | only `PATH` and `SystemRoot` | the keys of our backend are in there |
 | Tools for the model | 2 of 18 | 411 tokens and not 2,774, and fewer wrong choices |
 
-## Files (commit `107e18f`)
+## Files (commit `cb47bc8`)
 `lab/server/src/mcp/wire.ts` · `wire.test.ts` · `scripts/l22-mcp-wire.ts` · `lab/experiments/l22-mcp/` (package, lock file, `folder/`, `outside/`)
 
 ## Commands

@@ -1,6 +1,6 @@
 # Lesson 24 voiceover script — Our backend as a careful MCP client
 
-Runs: `lab/runs/l24-*` (2026-12-25). `ask` and `poison` are live OpenAI calls with `gpt-6-luna`; all orders are demo data. All others run without a model. Our support server runs on this computer behind HTTP; the stranger's server is one that I wrote for this lesson, and it runs inside of the test program, without a network. Packages: `@modelcontextprotocol/client` and `server` 2.6.0, `node` 2.1.3. Sources, read 2026-12-25: MCP specification revision 2026-07-28 (tools, authorization, Streamable HTTP), MCP security best practices, and the documentation of the official TypeScript SDK (authorization, HTTP, connecting). Code: commit `689d368`.
+Runs: `lab/runs/l24-*` (2026-12-25). `ask` and `poison` are live OpenAI calls with `gpt-6-luna`; all orders are demo data. All others run without a model. Our support server runs on this computer behind HTTP; the stranger's server is one that I wrote for this lesson, and it runs inside of the test program, without a network. Packages: `@modelcontextprotocol/client` and `server` 2.6.0, `node` 2.1.3. Sources, read 2026-12-25: MCP specification revision 2026-07-28 (tools, authorization, Streamable HTTP), MCP security best practices, and the documentation of the official TypeScript SDK (authorization, HTTP, connecting). Code: commit `359614a`.
 
 ## Narration script
 

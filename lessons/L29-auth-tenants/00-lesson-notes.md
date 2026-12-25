@@ -5,7 +5,7 @@
 | Module | M10 · Security and governance |
 | Prerequisites | Lessons 9, 12 and 15; the course database; your own OpenAI key only for `ask` |
 | Verified on | 2026-12-25 (PostgreSQL 18.7, Node 22.23.4, Angular 22, Express 5) |
-| Checkpoint | `885acfe` |
+| Checkpoint | `5ac0466` |
 
 ## Objectives
 1. Save passwords safely. 2. Build a session that can be stopped at any moment. 3. Keep two customers apart in every query. 4. Write tests that attack your own application.
@@ -32,7 +32,7 @@
 | Customers apart | Own `where` and row-level security | The second net catches the query where somebody forgot it |
 | Not your order | 404, like an order that doesn't exist | No hint that the number is real |
 
-## Files (commit `885acfe`)
+## Files (commit `5ac0466`)
 `lab/server/db/migrations/050_accounts.sql` · `051_orders.sql` · `db/seed/demo-accounts.ts` · `src/auth/` (`password`, `sessions`, `secured`, `tenant`, `orders`, `seed`, `start`, tests) · `scripts/l29-auth.ts` · `lab/client/src/app/auth/` · `app.routes.ts`
 
 ## Commands

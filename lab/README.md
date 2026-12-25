@@ -66,13 +66,14 @@ Add-Content -Path "C:\AI\ANGULAR AI ENGINEER\lab\server\.env" -Value ("OPENAI_AP
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm start          # API on http://localhost:3100
 cd "C:\AI\ANGULAR AI ENGINEER\lab\client"; npx ng serve --port 4300   # proxies /api → 3100
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm run triage -- "I was charged twice…"
-cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm test         # 93 tests, no network, no keys
-cd "C:\AI\ANGULAR AI ENGINEER\lab\client"; npm test         # 19 chat tests; npm run test:sse for the stream reader
+cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm test         # 315 tests, no network, no keys (npm run test:db: 72 more, with the database)
+cd "C:\AI\ANGULAR AI ENGINEER\lab\client"; npm test         # 45 tests; npm run test:sse for the stream reader
 cd "C:\AI\ANGULAR AI ENGINEER\lab\server"; npm run l02 -- count   # also: inference, limit, effort, varies, budget (real calls, tiny cost)
 ```
 Switch provider: `AI_PROVIDER=claude` in `.env`; the server refuses to start without `ANTHROPIC_API_KEY`. For fixed development answers, ask for them by name: `AI_PROVIDER=claude-mock`. Optional second provider: `AI_FALLBACK=claude`.
 
 ## Verified (Node 22.23.4, Windows 11)
+- 2026-12-25: Lessons 16 to 33 together: server 315/315, database 72/72, `ng test` 45/45. The built server was used over HTTP by three signed-in demo users, with live answers: upload, ask, open a source, picture, scan, assistant.
 - 2026-12-23: Lesson 8: `ng test` 9/9 pass, before/after browser run with live answers (`runs/l08-*`). Not tested with a real screen reader.
 - 2026-12-24: Lesson 10: `tsc --noEmit` clean, server 93/93, live function calling runs with `gpt-6-luna` (`runs/l10-*`).
 - 2026-12-24: Lesson 9: server 81/81 and `ng test` 19/19 pass, live browser run with reload, retry and a stopped API (`runs/l09-*`).

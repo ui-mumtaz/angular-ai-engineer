@@ -5,7 +5,7 @@
 | Module | M6 · Advanced RAG |
 | Prerequisites | Lessons 16 and 17 (`npm run l16 -- load`, `npm run l17 -- load`); your own OpenAI key for everything except `doors` |
 | Verified on | 2026-12-25 (PostgreSQL 18.7, pgvector 1.0.0, gpt-6-luna, text-embedding-3-small) |
-| Checkpoint | `a83dbd5` (branch `texts/m06`) |
+| Checkpoint | `dec757c` (branch `texts/m06`) |
 
 ## Objectives
 1. Give every document an owner. 2. Put the permissions into the query. 3. Check the numbers in an answer. 4. Write an evaluation that tells you which part is broken.
@@ -35,7 +35,7 @@
 | Old `PgIndex.search` | only public pages | it doesn't know who is asking |
 | Forbidden source | 404, like an unknown one | a 403 says that the document exists |
 
-## Files (commit `a83dbd5`)
+## Files (commit `dec757c`)
 `lab/server/src/rag/access.ts` · `claims.ts` · `rag-eval.ts` · `hybrid.ts` · `pg-index.ts` · `src/knowledge/documents.ts` · `routes.ts` · `src/prompts/knowledge-answer.ts` (version 2) · `db/migrations/012_document_owner.sql` · `scripts/l18-permissions.ts` · `scripts/l18-cases.ts` · `lab/knowledge-private/`
 
 ## Commands

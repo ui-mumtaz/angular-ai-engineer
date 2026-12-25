@@ -5,7 +5,7 @@
 | Module | M9 · Multimodal |
 | Prerequisites | Lessons 5 and 10; your own OpenAI key for the live runs |
 | Verified on | 2026-12-25 (gpt-6-luna with image input, OpenAI SDK 7, Angular 22, Edge 159) |
-| Checkpoint | `05cd7ba` |
+| Checkpoint | `1e71657` |
 
 ## Objectives
 1. Send a picture to a model and know its price. 2. Refuse bad files before you pay. 3. Get "I can't read this" instead of an invented answer. 4. Check what the model saw with your own data.
@@ -30,7 +30,7 @@
 | Where to shrink | in the browser, 2,048 dots, high smoothing | less than a third of the tokens, no hidden data |
 | SVG and GIF | refused | not needed for screenshots; an SVG can contain a script |
 
-## Files (commit `05cd7ba`)
+## Files (commit `1e71657`)
 `src/ai/media.ts` · `src/vision/image-file.ts` · `error-codes.ts` · `screen.ts` · `tickets.ts` · `vision.router.ts` · `src/prompts/screen-reading.ts` · `client/src/app/vision/` · `scripts/l25-screenshots.ts` · `scripts/l25-pictures.ts` (makes the demo pictures with Edge) · `lab/media/l25/`
 
 ## Commands

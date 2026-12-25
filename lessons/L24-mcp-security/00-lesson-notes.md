@@ -5,7 +5,7 @@
 | Module | M8 · Model Context Protocol |
 | Prerequisites | Lessons 10, 12, 22 and 23; your own OpenAI key only for `ask` and `poison` |
 | Verified on | 2026-12-25 (`@modelcontextprotocol/client` and `server` 2.6.0, `node` 2.1.3, specification revision 2026-07-28, gpt-6-luna) |
-| Checkpoint | `689d368` |
+| Checkpoint | `359614a` |
 
 ## Objectives
 1. Put a server behind HTTP, with a token made for exactly this server. 2. Approve tools one by one, and notice changes. 3. Treat remote tools like your own. 4. Read one request in two audit logs.
@@ -33,7 +33,7 @@
 | Rights | user **and** token | a token can only take something away |
 | Connection | one for each user | never share a token |
 
-## Files (commit `689d368`)
+## Files (commit `359614a`)
 `lab/server/src/mcp/client.ts` · `approved.ts` · `http.ts` · `tokens.ts` · `tricky-server.ts` · `client.test.ts` · `scripts/l24-mcp-security.ts` · `server.ts` (request ID)
 
 ## Commands

@@ -1,6 +1,6 @@
 # Lesson 26 voiceover script — Voice: ask by speaking, and listen to the answer
 
-Runs: `lab/runs/l26-*` (2026-12-25). Live OpenAI calls: `actor`, `check`, `clips`, `hear`, `noise`, `silence`, `languages`, `whole`, `old`, and `browser` (the real app in headless Edge, with a sound file instead of a microphone). Without a model: `ending`, `ear`. All voices are made by a model; nobody was recorded. Models: gpt-transcribe, gpt-realtime-2.1-mini, gpt-6-luna. Retirement dates, prices, limits and the rule about telling people that a voice is AI-generated: OpenAI deprecations, pricing, speech-to-text, text-to-speech and realtime guides, read 2026-12-25. Code: commit `7719d20`.
+Runs: `lab/runs/l26-*` (2026-12-25). Live OpenAI calls: `actor`, `check`, `clips`, `hear`, `noise`, `silence`, `languages`, `whole`, `old`, and `browser` (the real app in headless Edge, with a sound file instead of a microphone). Without a model: `ending`, `ear`. All voices are made by a model; nobody was recorded. Models: gpt-transcribe, gpt-realtime-2.1-mini, gpt-6-luna. Retirement dates, prices, limits and the rule about telling people that a voice is AI-generated: OpenAI deprecations, pricing, speech-to-text, text-to-speech and realtime guides, read 2026-12-25. Code: commit `1bcff15`.
 
 ## Narration script
 

@@ -1,6 +1,6 @@
 # Lesson 20 voiceover script — A bounded support agent, with OpenAI and Claude
 
-Runs: `lab/runs/l20-*` (2026-12-25). `refund`, `claims`, `cases-first`, `cases` and the first half of `both` are live OpenAI calls (gpt-6-luna, text-embedding-3-small). Claude in `both`, and the models in `lies` and `stuck`, are simulated: real Anthropic SDK, fake network. No live Claude call was made. Handing over after too many failures, and people for high-risk actions: OpenAI, "A practical guide to building agents", read 2026-12-25. Orders, help pages and the support desk are demo data. Code: commit `3bc6b7a`.
+Runs: `lab/runs/l20-*` (2026-12-25). `refund`, `claims`, `cases-first`, `cases` and the first half of `both` are live OpenAI calls (gpt-6-luna, text-embedding-3-small). Claude in `both`, and the models in `lies` and `stuck`, are simulated: real Anthropic SDK, fake network. No live Claude call was made. Handing over after too many failures, and people for high-risk actions: OpenAI, "A practical guide to building agents", read 2026-12-25. Orders, help pages and the support desk are demo data. Code: commit `142c580`.
 
 ## Narration script
 

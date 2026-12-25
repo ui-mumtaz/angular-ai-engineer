@@ -1,6 +1,6 @@
 # Lesson 25 voiceover script — Image understanding: a screenshot becomes a checked ticket
 
-Runs: `lab/runs/l25-*` (2026-12-25). Live OpenAI calls (gpt-6-luna): `without`, `look`, `size`, `blur`, `forced`, `near`, `trick`, `others`, `secret`, `shrink`, `browser` (headless Edge with the real app). Without a model: `files`, `wrong`. Simulated (real Anthropic SDK, fake network): `claude`. All pictures are made from invented HTML pages. Limits and token rules: OpenAI images and vision guide, OpenAI model page of gpt-6-luna, Claude vision guide, all read 2026-12-25. The OpenAI guide doesn't list gpt-6-luna in its token table; the rule for its close relatives fits our measured numbers. Code: commit `05cd7ba`.
+Runs: `lab/runs/l25-*` (2026-12-25). Live OpenAI calls (gpt-6-luna): `without`, `look`, `size`, `blur`, `forced`, `near`, `trick`, `others`, `secret`, `shrink`, `browser` (headless Edge with the real app). Without a model: `files`, `wrong`. Simulated (real Anthropic SDK, fake network): `claude`. All pictures are made from invented HTML pages. Limits and token rules: OpenAI images and vision guide, OpenAI model page of gpt-6-luna, Claude vision guide, all read 2026-12-25. The OpenAI guide doesn't list gpt-6-luna in its token table; the rule for its close relatives fits our measured numbers. Code: commit `1e71657`.
 
 ## Narration script
 

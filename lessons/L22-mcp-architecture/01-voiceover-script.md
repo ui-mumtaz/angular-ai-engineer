@@ -1,6 +1,6 @@
 # Lesson 22 voiceover script — Model Context Protocol: what really goes over the wire
 
-Runs: `lab/runs/l22-*` (2026-12-25), the official `@modelcontextprotocol/server-filesystem` 2.5.0 on this computer with one small folder, Node 22.23.4 (the package asks for 24 or newer). `ask` and `cost` are live OpenAI calls with `gpt-6-luna`. All others run without a model. Sources, read 2026-12-25: MCP specification revision 2026-07-28 (architecture, basic, versioning, stdio, tools, resources, multi round-trip requests, changelog, deprecated), and the README of the filesystem server. Code: commit `107e18f`.
+Runs: `lab/runs/l22-*` (2026-12-25), the official `@modelcontextprotocol/server-filesystem` 2.5.0 on this computer with one small folder, Node 22.23.4 (the package asks for 24 or newer). `ask` and `cost` are live OpenAI calls with `gpt-6-luna`. All others run without a model. Sources, read 2026-12-25: MCP specification revision 2026-07-28 (architecture, basic, versioning, stdio, tools, resources, multi round-trip requests, changelog, deprecated), and the README of the filesystem server. Code: commit `cb47bc8`.
 
 ## Narration script
 

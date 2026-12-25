@@ -5,7 +5,7 @@
 | Module | M7 · Agentic AI |
 | Prerequisites | Lessons 5, 10 and 12; your own OpenAI key for `investigate`, `blind`, `plan` and `simple` |
 | Verified on | 2026-12-25 (gpt-6-luna, OpenAI SDK 7.80.0; the runaway model is simulated with the Anthropic SDK and a fake network) |
-| Checkpoint | `43d5f18` |
+| Checkpoint | `9bd2900` |
 
 ## Objectives
 1. Explain what an agent is. 2. Decide when you don't need one. 3. Build the loop as a small state machine. 4. Make every run end, with a reason.
@@ -30,7 +30,7 @@ Every call still goes through `runTool()` of lessons 10 and 12: name, permission
 | Run went badly | a state with a reason, no exception | what was done and paid for isn't lost |
 | Arithmetic | in the tool (`free_gb`) | code subtracts correctly every time |
 
-## Files (commit `43d5f18`)
+## Files (commit `9bd2900`)
 `lab/server/src/agent/state.ts` · `run-agent.ts` · `exports.ts` · `agent.test.ts` · `scripts/l19-agent.ts` · new permission `exports:read` in `src/tools/who.ts`
 
 ## Commands

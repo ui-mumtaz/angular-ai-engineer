@@ -5,7 +5,7 @@
 | Module | M7 · Agentic AI |
 | Prerequisites | Lessons 12, 15 and 20; the course database; your own OpenAI key for `crash`, `half`, `memory` and `budget` |
 | Verified on | 2026-12-25 (PostgreSQL 18, gpt-6-luna, OpenAI SDK 7.80.0, Anthropic SDK 1.23.0 with a fake network) |
-| Checkpoint | `236387c` |
+| Checkpoint | `92b2f4f` |
 
 ## Objectives
 1. Save a run, so that another server can continue it. 2. Decide what may be repeated. 3. Stop a run before it spends too much. 4. Give an agent a memory without mixing up two customers.
@@ -36,7 +36,7 @@
 | Rights | user id is saved, permissions are read again | they may have changed |
 | Memory | a tool with the last 3 finished runs | costs little if nobody needs it |
 
-## Files (commit `236387c`)
+## Files (commit `92b2f4f`)
 `lab/server/db/migrations/020_agent_runs.sql` · `src/agent/run-store.ts` · `retry.ts` · `memory.ts` · `run-agent.ts` · `state.ts` · `support-agent.ts` (`settle`) · `limits.test.ts` · `run-store.dbtest.ts` · `scripts/l21-reliable.ts` · new permission `history:read`
 
 ## Commands

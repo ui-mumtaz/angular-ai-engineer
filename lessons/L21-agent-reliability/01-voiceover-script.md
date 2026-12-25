@@ -1,6 +1,6 @@
 # Lesson 21 voiceover script — Reliable agents: saved runs, crashes, budgets and memory
 
-Runs: `lab/runs/l21-*` (2026-12-25), PostgreSQL 18, one laptop that was also busy with other work. `crash`, `half-first`, `half`, `memory` and `budget` are live OpenAI calls (gpt-6-luna). `two`, `poison`, `circles`, `nested` and `retry` use simulated answers or a fake network, and need no key. The dying server is a real second process that ends without a goodbye. Price 0.10 USD input and 0.50 USD output per 1M tokens: OpenAI pricing page, checked 2026-12-25. Code: commit `236387c`.
+Runs: `lab/runs/l21-*` (2026-12-25), PostgreSQL 18, one laptop that was also busy with other work. `crash`, `half-first`, `half`, `memory` and `budget` are live OpenAI calls (gpt-6-luna). `two`, `poison`, `circles`, `nested` and `retry` use simulated answers or a fake network, and need no key. The dying server is a real second process that ends without a goodbye. Price 0.10 USD input and 0.50 USD output per 1M tokens: OpenAI pricing page, checked 2026-12-25. Code: commit `92b2f4f`.
 
 ## Narration script
 

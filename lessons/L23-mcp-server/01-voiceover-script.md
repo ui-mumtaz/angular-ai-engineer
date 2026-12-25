@@ -1,6 +1,6 @@
 # Lesson 23 voiceover script — Our own MCP server in TypeScript
 
-Runs: `lab/runs/l23-*` (2026-12-25), all of them without a model and without a key: our server as a real program on this computer, asked by our own client, by the official client, and by the official MCP Inspector 2.20.0. Packages: `@modelcontextprotocol/server` and `@modelcontextprotocol/client` 2.6.0, Node 22.23.4. Sources, read 2026-12-25: documentation of the official TypeScript SDK v2 (tools, resources, errors, stdio, testing), MCP specification revision 2026-07-28 (tools, stdio, authorization, changelog). Code: commit `59d5bb4`.
+Runs: `lab/runs/l23-*` (2026-12-25), all of them without a model and without a key: our server as a real program on this computer, asked by our own client, by the official client, and by the official MCP Inspector 2.20.0. Packages: `@modelcontextprotocol/server` and `@modelcontextprotocol/client` 2.6.0, Node 22.23.4. Sources, read 2026-12-25: documentation of the official TypeScript SDK v2 (tools, resources, errors, stdio, testing), MCP specification revision 2026-07-28 (tools, stdio, authorization, changelog). Code: commit `e171fd1`.
 
 ## Narration script
 

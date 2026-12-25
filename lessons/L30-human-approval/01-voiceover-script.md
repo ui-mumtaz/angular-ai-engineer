@@ -1,6 +1,6 @@
 # Lesson 30 voiceover script — Human approval: a person decides, and the refund runs exactly once
 
-Runs: `lab/runs/l30-*` (2026-12-25), PostgreSQL 18.7, Angular 22. `ask` is a live OpenAI run (gpt-6-luna). `way`, `race`, `crash`, `nokey`, `rights` and `own` need no model. The browser check used the built-in Chromium browser on localhost. The payment provider is simulated: a refund is a row in our own demo database, and no money moves. Code: commit `fbd126b`.
+Runs: `lab/runs/l30-*` (2026-12-25), PostgreSQL 18.7, Angular 22. `ask` is a live OpenAI run (gpt-6-luna). `way`, `race`, `crash`, `nokey`, `rights` and `own` need no model. The browser check used the built-in Chromium browser on localhost. The payment provider is simulated: a refund is a row in our own demo database, and no money moves. Code: commit `ec1f1d6`.
 
 ## Narration script
 

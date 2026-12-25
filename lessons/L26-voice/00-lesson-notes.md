@@ -5,7 +5,7 @@
 | Module | M9 · Multimodal |
 | Prerequisites | Lessons 4, 8 and 25; your own OpenAI key for the live runs |
 | Verified on | 2026-12-25 (gpt-transcribe, gpt-realtime-2.1-mini, gpt-6-luna, OpenAI SDK 7, Angular 22, Edge 159) |
-| Checkpoint | `7719d20` |
+| Checkpoint | `1bcff15` |
 
 ## Objectives
 1. Turn speech into text, with names that only you know. 2. Read an answer aloud, and check the words. 3. Record a question in Angular with respect for the user. 4. Find models that end before they stop.
@@ -30,7 +30,7 @@
 | Play at once or check first | check first | the full text must be known before anybody hears it |
 | Read every answer aloud | no, only on a click | about 85 percent of the price of a round is the voice |
 
-## Files (commit `7719d20`)
+## Files (commit `1bcff15`)
 `src/voice/models.ts` · `audio-file.ts` · `transcribe.ts` · `spoken-codes.ts` · `speak.ts` · `speakable.ts` · `voice.router.ts` · `client/src/app/voice/` · `scripts/l26-voice.ts` · `lab/media/l26/`
 
 ## Commands

@@ -5,7 +5,7 @@
 | Module | M6 · Advanced RAG |
 | Prerequisites | Lessons 15 and 16 (`npm run l16 -- load` first); your own OpenAI key for everything except `sentence` and `down` |
 | Verified on | 2026-12-25 (PostgreSQL 18.7, pgvector 1.0.0, text-embedding-3-small, gpt-6-luna) |
-| Checkpoint | `e0f79fe` (branch `texts/m06`) |
+| Checkpoint | `ff0480b` (branch `texts/m06`) |
 
 ## Objectives
 1. Use the word search in PostgreSQL. 2. Put two result lists together in a fair way. 3. Filter by metadata inside of the query. 4. Add a reranker, and know what it costs.
@@ -56,7 +56,7 @@ In the first three (in first place), 16 documents, 72 passages:
 | Reranker | our normal small model, 10 passages, only numbers back | no additional provider; it can't add or remove a passage |
 | If a step fails | go on without it, and write a log line | a weaker answer is better than none, but somebody has to know |
 
-## Files (commit `e0f79fe`)
+## Files (commit `ff0480b`)
 `lab/server/src/rag/hybrid.ts` · `hybrid-rerank.ts` · `src/prompts/passage-rerank.ts` · `db/migrations/011_passages_words.sql` · `scripts/l17-hybrid.ts` · `scripts/l17-questions.ts` · `lab/knowledge-more/` · `src/knowledge/start.ts` uses the new search
 
 ## Commands

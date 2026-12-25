@@ -1,6 +1,6 @@
 # Lesson 28 voiceover script — Prompt injection: attacks that really ran, and defenses in layers
 
-Runs: `lab/runs/l28-*` (2026-12-25). `open`, `safe`, `page` and `cost` are live OpenAI calls (gpt-6-luna), five tries for each attack. `fooled` uses a scripted model that always obeys. `filter`, `redact`, `links`, `wire` and `regex` need no model. All attacks run only against our own lab with demo data. Sources, read 2026-12-25: OpenAI, "Designing AI agents to resist prompt injection" (2026-03-11); Cloud Security Alliance on the OWASP Top 10 for LLM Applications 2026 (2026-10-21). Code: commit `261cc5f`.
+Runs: `lab/runs/l28-*` (2026-12-25). `open`, `safe`, `page` and `cost` are live OpenAI calls (gpt-6-luna), five tries for each attack. `fooled` uses a scripted model that always obeys. `filter`, `redact`, `links`, `wire` and `regex` need no model. All attacks run only against our own lab with demo data. Sources, read 2026-12-25: OpenAI, "Designing AI agents to resist prompt injection" (2026-03-11); Cloud Security Alliance on the OWASP Top 10 for LLM Applications 2026 (2026-10-21). Code: commit `b30fc1b`.
 
 ## Narration script
 

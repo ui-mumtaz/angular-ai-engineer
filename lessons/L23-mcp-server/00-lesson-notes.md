@@ -5,7 +5,7 @@
 | Module | M8 · Model Context Protocol |
 | Prerequisites | Lessons 10, 12, 13 and 22; no key |
 | Verified on | 2026-12-25 (`@modelcontextprotocol/server` and `client` 2.6.0, Inspector 2.20.0, specification revision 2026-07-28, Node 22.23.4) |
-| Checkpoint | `59d5bb4` |
+| Checkpoint | `e171fd1` |
 
 ## Objectives
 1. Turn existing functions into MCP tools. 2. Offer documents as resources. 3. Return errors that help the model and don't tell secrets. 4. Test a server without a network and without a model.
@@ -31,7 +31,7 @@
 | Page names | looked up in the list of loaded pages | never build a file path from a name that came from outside |
 | Logs | stderr | stdout is the cable of the protocol |
 
-## Files (commit `59d5bb4`)
+## Files (commit `e171fd1`)
 `lab/server/src/mcp/server.ts` · `stdio.ts` · `server.test.ts` · `scripts/l23-mcp-server.ts`
 
 ## Commands

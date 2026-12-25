@@ -73,7 +73,24 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 | 13 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE13-*.mp4 |
 | 14 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at a6194be; scenes built; voice recorded by the author, word check running |
 | 15 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at 3e5ab02; scenes, notes and package built; waiting for the voice recording |
-| 16–33 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | not started |
+| 16 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at c3ab67f; reading text sent 2026-12-25, waiting for the recording |
+| 17 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at ff0480b; reading text sent 2026-12-25, waiting for the recording |
+| 18 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at dec757c; reading text sent 2026-12-25, waiting for the recording |
+| 19 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 9bd2900; reading text sent 2026-12-25, waiting for the recording |
+| 20 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 142c580; reading text sent 2026-12-25, waiting for the recording |
+| 21 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 92b2f4f; reading text sent 2026-12-25, waiting for the recording |
+| 22 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at cb47bc8; reading text sent 2026-12-25, waiting for the recording |
+| 23 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at e171fd1; reading text sent 2026-12-25, waiting for the recording |
+| 24 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 359614a; reading text sent 2026-12-25, waiting for the recording |
+| 25 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 1e71657; reading text sent 2026-12-25, waiting for the recording |
+| 26 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 1bcff15; reading text sent 2026-12-25, waiting for the recording |
+| 27 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 7c416a9; reading text sent 2026-12-25, waiting for the recording |
+| 28 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at b30fc1b; reading text sent 2026-12-25, waiting for the recording |
+| 29 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 5ac0466; reading text sent 2026-12-25, waiting for the recording |
+| 30 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at ec1f1d6; reading text sent 2026-12-25, waiting for the recording |
+| 31 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 5c79f83; reading text sent 2026-12-25, waiting for the recording |
+| 32 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at dcba501; reading text sent 2026-12-25, waiting for the recording |
+| 33 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at caeac83; reading text sent 2026-12-25, waiting for the recording |
 | 34–36 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | blocked: PulseDesk repo |
 
 ### Decisions log

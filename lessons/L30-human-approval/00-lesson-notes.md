@@ -5,7 +5,7 @@
 | Module | M10 · Security and governance |
 | Prerequisites | Lessons 12, 15, 28 and 29; the course database; your own OpenAI key only for `ask` |
 | Verified on | 2026-12-25 (PostgreSQL 18.7, Node 22.23.4, Angular 22) |
-| Checkpoint | `fbd126b` |
+| Checkpoint | `ec1f1d6` |
 
 ## Objectives
 1. Decide which actions need a person. 2. Let a model prepare such an action without any way to approve it. 3. Run it exactly once, even after a crash. 4. Show the whole story in Angular.
@@ -32,7 +32,7 @@
 | What the person approves | The browser sends the amount from the screen | Nobody approves a number they haven't seen |
 | History | Only `insert`, and a trigger | Also the owner can't change a line by accident |
 
-## Files (commit `fbd126b`)
+## Files (commit `ec1f1d6`)
 `lab/server/db/migrations/052_approvals.sql` · `src/approvals/` (`approvals`, `payments`, `tool`, `routes`, tests) · `src/auth/start.ts` · `scripts/l30-approvals.ts` · `lab/client/src/app/approvals/`
 
 ## Commands
