@@ -1,7 +1,18 @@
 # Scenes for Lesson 25 "Pictures as input: a screenshot becomes a checked ticket".
 # Runs: lab/runs/l25-* (2026-12-25), invented pictures; Claude simulated. Code: commit 1e71657 (trimmed).
 exec(open("common.py", encoding="utf-8").read())
-LEAD = {}
+LEAD = {  # large heading while the first item is still to come
+    "cold-invented": "So I asked a model for the error code",
+    "request": "Almost the same request as before",
+    "look-run": "Let’s run it with a sharp screenshot",
+    "forced-run": "A prompt like in many tutorials",
+    "honest-run": "Then I used our version",
+    "wrong-run": "I put in a wrong digit on purpose",
+    "note-run": "Another source of mistakes: the customer",
+    "not-error": "What if there’s no error in it at all?",
+    "private-run": "Three private things in my test picture",
+    "detail-low": "A setting called detail",
+}
 
 SC("cold-ticket", "Live · lab/runs/l25-without.txt", AM, [("user", "It doesn't work. See the picture.", "It doesn't work see"), ("bot", "bug · medium", "a bug medium priority"), ("bad", "nobody looked at the picture", "And nobody looked at")])
 LG("cold-invented", "Live · lab/runs/l25-forced.txt (shortened) · the truth: E3086", [("err", "E_CONN", "In three tries I"), ("err", "E1008", None), ("err", "E1006", None), ("out", "", None), ("sel", "it didn't say: I can't read this", "It didn't say I"), ("gold", "it just made something up", "It just made something")])

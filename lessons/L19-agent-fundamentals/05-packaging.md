@@ -1,6 +1,6 @@
 # Packaging — Lesson 19: Agent fundamentals: plan, act, observe, and stop
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE19-Agent-Fundamentals.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE19-Agent-Fundamentals.mp4` (19:16)
 **Thumbnail:** `lessons/L19-agent-fundamentals/thumbnail/AAE19_thumb.png` (1280×720, from `t_l19.html`)
 **Thumbnail text:** "AN AGENT IS A LOOP" (real runs: `lab/runs/l19-*`)
 
@@ -33,7 +33,20 @@ What you'll see, from runs on 25 December 2026 with demo data:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 9bd2900). Start without a key: npm run l19 -- map
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 One question, two paths
+0:34 Lesson 19: agent fundamentals
+1:05 What is an agent?
+2:11 When you need one, and when not
+3:43 Four tools and a loop
+4:50 Two live runs
+6:18 The run as a state machine
+8:29 The code, and the trust boundary
+9:52 Does a plan help? 10 runs each
+12:36 What the agent does not see
+13:43 Four limits
+15:43 Events for the screen, and tests
+17:10 Mistakes, interview questions, challenge
+18:36 Recap and next: a support agent
 
 #AIAgents #AgenticAI #TypeScript #OpenAI #AIEngineering
 

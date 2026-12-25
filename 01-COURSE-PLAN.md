@@ -76,13 +76,13 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 | 16 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE16-*.mp4 |
 | 17 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE17-*.mp4 |
 | 18 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE18-*.mp4 |
-| 19 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at 9bd2900; voice recorded 2026-12-25, word check passed, render queued |
+| 19 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE19-*.mp4 |
 | 20 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at 142c580; voice recorded 2026-12-25, word check passed, render queued |
 | 21 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at 92b2f4f; voice recorded 2026-12-25, word check passed, render queued |
 | 22 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at cb47bc8; voice recorded 2026-12-25, word check passed, render queued |
-| 23 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at e171fd1; voice recorded 2026-12-25, word check running |
-| 24 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 359614a; voice recorded 2026-12-25, word check running |
-| 25 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 1e71657; voice recorded 2026-12-25, word check running |
+| 23 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at e171fd1; voice recorded 2026-12-25, word check passed, render queued |
+| 24 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at 359614a; voice recorded 2026-12-25, word check passed, render queued |
+| 25 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at 1e71657; voice recorded 2026-12-25, word check passed, render queued |
 | 26 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 1bcff15; reading text sent 2026-12-25, waiting for the recording |
 | 27 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 7c416a9; reading text sent 2026-12-25, waiting for the recording |
 | 28 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at b30fc1b; reading text sent 2026-12-25, waiting for the recording |

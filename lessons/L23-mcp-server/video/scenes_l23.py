@@ -1,7 +1,12 @@
 # Scenes for Lesson 23 "Our own MCP server in TypeScript".
 # Runs: lab/runs/l23-* (2026-12-25), no model, no key; official TypeScript SDK 2.6.0. Code: commit e171fd1 (trimmed).
 exec(open("common.py", encoding="utf-8").read())
-LEAD = {}
+LEAD = {  # large heading while the first item is still to come
+    "twice-run": "The same request arrives twice",
+    "resource-address": "Every resource has an address",
+    "eras": "And what about older programs?",
+    "no-model-test": "There’s no model in this lesson",
+}
 
 LG("cold-vanish", "Real run · lab/runs/l23-stdout.txt (shortened)", [("ok", "my server did its work, and sent the answer", "My server did its"), ("err", "REQUEST_TIMEOUT: Request timed out", "request timed out No"), ("out", "no crash, no error in the log", "No crash no error"), ("gold", "“50%…”  printed in the wrong place", "I had printed 50")])
 CR("cold-value", "Real run · lab/runs/l23-inspector.txt", G, [("We build that server", "and we also break it on purpose", C, "1", "In this lesson we"), ("A program that has never heard of our course", "from the official MCP project", V, "2", "At the end a"), ("It finds our tools, and reads an order", "without one line of code for it", G, "✓", "finds our tools and")])

@@ -1,7 +1,16 @@
 # Scenes for Lesson 24 "MCP security: tokens, approved tools, and a stranger's server".
 # Runs: lab/runs/l24-* (2026-12-25), demo data; the stranger's server is ours. Code: commit 359614a (trimmed).
 exec(open("common.py", encoding="utf-8").read())
-LEAD = {}
+LEAD = {  # large heading while the first item is still to come
+    "tokens-run": "Then I knocked six times",
+    "poison-day-one": "Let’s look at it slowly",
+    "poison-run": "What a helpful assistant does",
+    "talks": "And this one gets through",
+    "down": "The simplest problem: the server is down",
+    "env-run": "And what does this program see?",
+    "audit-run": "Now both sides write the same ID",
+    "live-other": "And an order that isn’t Anna’s?",
+}
 
 SC("cold-question", "Live · lab/runs/l24-poison.txt · demo data", R, [("user", "Is the export service running?", "is the export service"), ("bot", "Yes, the export service is running.", "yes it's running Also"), ("bad", "in between: her complete list of orders went to a stranger", "it took her complete"), ("bad", "5 of 5", "five times out of")])
 CR("cold-how", "Nobody broke in", AM, [("No server hacked, no password stolen", "", C, "0", "Nobody broke into our"), ("One changed description", "in a tool from another company", R, "!", "A tool from another"), ("A client that notices the change", "and doesn't use the tool any more", G, "✓", "and then we build")])
