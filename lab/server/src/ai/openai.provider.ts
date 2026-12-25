@@ -2,6 +2,7 @@ import OpenAI from 'openai';
 import { zodResponsesFunction, zodTextFormat } from 'openai/helpers/zod';
 import type { z } from 'zod';
 import type { AiProvider, ClientOptions, Finish, ModelEvent, StreamRequest, StructuredRequest, StructuredResult, TextRequest, TextResult, ToolProvider, ToolTurn, ToolTurnRequest } from './contract.js';
+import { openAiInput } from './media.js';
 import { ProviderError, toProviderError } from './provider-error.js';
 import { readStructured } from './structured.js';
 
@@ -36,7 +37,7 @@ export class OpenAiProvider implements AiProvider, ToolProvider {
   private async send(req: TextRequest, signal?: AbortSignal, format?: OpenAI.Responses.ResponseFormatTextConfig): Promise<TextResult> {
     try {
       const r = await this.client.responses.create(
-        { model: this.model, instructions: req.instructions, input: req.input, max_output_tokens: req.maxOutputTokens, store: STORE, text: format && { format } },
+        { model: this.model, instructions: req.instructions, input: openAiInput(req), max_output_tokens: req.maxOutputTokens, store: STORE, text: format && { format } },
         { signal },
       );
       if (r.status === 'failed') throw new ProviderError('unavailable', this.name, undefined, r._request_id ?? undefined);

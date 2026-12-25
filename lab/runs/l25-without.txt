@@ -1,0 +1,9 @@
+{
+ "category": "bug",
+ "priority": "medium",
+ "summary": "The customer reports that the product does not work and refers to an attached picture.",
+ "customerSentiment": "frustrated",
+ "refundRequested": false,
+ "needsHumanApproval": false,
+ "orderId": null
+}

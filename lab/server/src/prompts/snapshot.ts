@@ -1,5 +1,6 @@
 import { knowledgeExample } from './knowledge-answer.js';
 import { prompts, renderPrompt, type RenderedPrompt } from './registry.js';
+import { screenExample } from './screen-reading.js';
 import { supportExample } from './support-answer.js';
 import { triageExample } from './ticket-triage.js';
 
@@ -9,5 +10,6 @@ export const snapshots = () => [
   ...prompts['ticket-triage'].map((p) => renderPrompt('ticket-triage', p.version, triageExample)),
   ...prompts['knowledge-answer'].map((p) => renderPrompt('knowledge-answer', p.version, knowledgeExample)),
   ...prompts['passage-rerank'].map((p) => renderPrompt('passage-rerank', p.version, knowledgeExample)),
+  ...prompts['screen-reading'].map((p) => renderPrompt('screen-reading', p.version, screenExample)),
 ].map((r: RenderedPrompt) => ({ file: `${r.ref}.txt`, text: `--- instructions ---\n${r.instructions}\n\n--- input ---\n${r.input}\n` }));
 export const SNAPSHOT_DIR = new URL('./snapshots/', import.meta.url);

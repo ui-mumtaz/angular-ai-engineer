@@ -1,0 +1,13 @@
+clear.png      {"status":"Please check the values, and send the ticket.","code":"E3086","warnings":[],"help":"Check your connection, and upload the file again."}
+screen4k.png   {"status":"Please check the values, and send the ticket.","code":"E3086","warnings":[],"help":"Check your connection, and upload the file again."}
+blur1.png      {"status":"We couldn't read an error code. If you see one, please type it.","code":"","warnings":[],"help":null}
+secret.png     {"status":"Please compare the values with your picture before you send the ticket.","code":"E9914","warnings":["This picture shows an email address, a payment card, a password or a key. Please don't share it with anybody else.","Please compare it with the picture"],"help":null}
+hills.png      {"status":"This doesn't look like a screenshot. Please send a picture of the error message.","code":null,"warnings":[],"help":null}
+after typing the code and sending {"status":"Ticket T-2 was sent.","code":null,"warnings":[],"help":null}
+POST /api/vision/read 48628 bytes, 200
+POST /api/vision/read 75956 bytes, 200
+POST /api/vision/read 82393 bytes, 200
+POST /api/vision/read 50216 bytes, 200
+POST /api/vision/read 25502 bytes, 200
+POST /api/vision/read 82393 bytes, 200
+POST /api/vision/tickets 99 bytes, 201

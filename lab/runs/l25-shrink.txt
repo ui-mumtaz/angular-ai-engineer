@@ -1,0 +1,13 @@
+A 3840x2160 screenshot, made smaller in the browser (canvas) before it is sent. The truth is E3086.
+longest side 2048, smoothing low   try 1  2048x1152   69148 bytes  code not read
+longest side 2048, smoothing low   try 2  2048x1152   69148 bytes  code E3086, sure: false
+longest side 2048, smoothing low   try 3  2048x1152   69148 bytes  code E3086, sure: false
+longest side 2048, smoothing high  try 1  2048x1152   75956 bytes  code E3086, sure: true
+longest side 2048, smoothing high  try 2  2048x1152   75956 bytes  code E3086, sure: true
+longest side 2048, smoothing high  try 3  2048x1152   75956 bytes  code E3086, sure: true
+longest side 2560, smoothing high  try 1  2560x1440  109601 bytes  code E3086, sure: true
+longest side 2560, smoothing high  try 2  2560x1440  109601 bytes  code E3086, sure: true
+longest side 2560, smoothing high  try 3  2560x1440  109601 bytes  code E3086, sure: true
+longest side 3840, smoothing high  try 1  3840x2160  191937 bytes  code E3086, sure: true
+longest side 3840, smoothing high  try 2  3840x2160  191937 bytes  code E3086, sure: true
+longest side 3840, smoothing high  try 3  3840x2160  191937 bytes  code E3086, sure: true

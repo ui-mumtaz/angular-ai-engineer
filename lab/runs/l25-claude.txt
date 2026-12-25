@@ -1,0 +1,4 @@
+{"type":"image","source":{"type":"base64","media_type":"image/png","data":"… 31164 characters"}}
+{"type":"text","text":"<note></note>"}
+answer (simulated)  E3086
+visual tokens by the documented rule: 1334

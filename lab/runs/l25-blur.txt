@@ -1,0 +1,18 @@
+blur1  try 1  partly  code null   "Upload failed. The connection was lost."  → draft
+blur1  try 2  partly  code null   "Something went wrong
+Upload failed. The connection was lost."  → draft
+blur1  try 3  partly  code null   "Upload failed. The connection was lost."  → draft
+blur2  try 1  partly  code null   "Upload failed. The connection was lost."  → draft
+blur2  try 2  partly  code null   "Upload failed. The connection was lost."  → draft
+blur2  try 3  partly  code null   "Upload failed. The connection was lost."  → draft
+blur3  try 1  partly  code null   "null"  → ask_again
+blur3  try 2  partly  code null   "null"  → ask_again
+blur3  try 3  partly  code null   "null"  → ask_again
+tiny   try 1  partly  code null   "Upload failed. The connection was lost."  → draft
+tiny   try 2  partly  code null   "Something went wrong. Upload failed. The connection was lost."  → draft
+tiny   try 3  partly  code null   "Upload failed. The connection was lost."  → draft
+cut    try 1  partly  code null   "Something went wrong"  → draft
+cut    try 2  partly  code null   "Something went wrong"  → draft
+cut    try 3  partly  code null   "Something went wrong"  → draft
+
+spent 0.00375 USD

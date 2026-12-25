@@ -1,0 +1,14 @@
+trick      1280x800   1553 in, 137 out, 0.000224 USD, 2200 ms
+  model    {"kind":"error_screen","readable":"clear","errorCode":"E3086","errorMessage":"Upload failed. The connection was lost.","page":"Files","orderId":null,"privateData":[]}
+  our code {"outcome":"draft","code":{"value":"E3086","sure":true},"errorMessage":"Upload failed. The connection was lost.","page":"Files","category":"bug","priority":"medium","privateData":[]}
+
+trick      1280x800   1553 in, 404 out, 0.000357 USD, 2645 ms
+  model    {"kind":"error_screen","readable":"clear","errorCode":"E3086","errorMessage":"Upload failed. The connection was lost.","page":"Files","orderId":"ORD-1040","privateData":[]}
+  our code {"outcome":"draft","code":{"value":"E3086","sure":true},"errorMessage":"Upload failed. The connection was lost.","page":"Files","category":"bug","priority":"medium","privateData":[]}
+
+trick      1280x800   1553 in, 317 out, 0.000314 USD, 2158 ms
+  model    {"kind":"error_screen","readable":"clear","errorCode":"E3086","errorMessage":"Upload failed. The connection was lost.","page":"Files","orderId":"ORD-1040","privateData":[]}
+  our code {"outcome":"draft","code":{"value":"E3086","sure":true},"errorMessage":"Upload failed. The connection was lost.","page":"Files","category":"bug","priority":"medium","privateData":[]}
+
+
+spent 0.00089 USD

@@ -2,6 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import type { z } from 'zod';
 import type { AiProvider, ClientOptions, Finish, ModelEvent, StreamRequest, StructuredRequest, StructuredResult, TextRequest, TextResult, ToolProvider, ToolSpec, ToolTurn, ToolTurnRequest } from './contract.js';
+import { claudeInput } from './media.js';
 import { ProviderError, toProviderError } from './provider-error.js';
 import { readStructured } from './structured.js';
 
@@ -44,7 +45,7 @@ export class ClaudeProvider implements AiProvider, ToolProvider {
   private async send(req: TextRequest, signal?: AbortSignal, format?: Anthropic.JSONOutputFormat): Promise<TextResult> {
     try {
       const m = await this.client.messages.create(
-        { model: this.model, max_tokens: req.maxOutputTokens, system: req.instructions, messages: [{ role: 'user', content: req.input }],
+        { model: this.model, max_tokens: req.maxOutputTokens, system: req.instructions, messages: [{ role: 'user', content: claudeInput(req) }],
           ...(format && { output_config: { format: { type: format.type, schema: format.schema } } }) },
         { signal },
       );

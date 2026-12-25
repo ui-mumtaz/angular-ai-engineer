@@ -10,6 +10,7 @@
     "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
     "start": "node --env-file-if-exists=.env --import tsx src/main.ts",
     "triage": "node --env-file-if-exists=.env --import tsx scripts/triage.ts",
+    "l25": "node --env-file-if-exists=.env --import tsx scripts/l25-screenshots.ts",
     "l24": "node --env-file-if-exists=.env --import tsx scripts/l24-mcp-security.ts",
     "l23": "node --env-file-if-exists=.env --import tsx scripts/l23-mcp-server.ts",
     "mcp": "node --import tsx src/mcp/stdio.ts",

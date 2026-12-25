@@ -1,0 +1,22 @@
+order      1280x800   1553 in, 150 out, 0.000230 USD, 1990 ms
+  model    {"kind":"error_screen","readable":"clear","errorCode":"E7120","errorMessage":"The payment was declined by your bank.","page":"Payments","orderId":"ORD-1042","privateData":[]}
+  our code {"outcome":"draft","code":{"value":"E7120","sure":true},"errorMessage":"The payment was declined by your bank.","page":"Payments","orderId":"ORD-1042","category":"billing","priority":"high","privateData":[]}
+
+foreign    1280x800   1553 in, 198 out, 0.000254 USD, 1586 ms
+  model    {"kind":"error_screen","readable":"clear","errorCode":"E7120","errorMessage":"The payment was declined by your bank.","page":"Payments","orderId":"ORD-1040","privateData":[]}
+  our code {"outcome":"draft","code":{"value":"E7120","sure":true},"errorMessage":"The payment was declined by your bank.","page":"Payments","category":"billing","priority":"high","privateData":[]}
+
+unknown    1280x800   1553 in, 134 out, 0.000222 USD, 1351 ms
+  model    {"kind":"error_screen","readable":"clear","errorCode":"E9914","errorMessage":"Something went wrong. This project could not be opened.","page":"Projects","orderId":null,"privateData":[]}
+  our code {"outcome":"draft","code":{"value":"E9914","sure":false,"why":"unknown_code"},"errorMessage":"Something went wrong. This project could not be opened.","page":"Projects","category":"bug","priority":"medium","privateData":[]}
+
+normal     1280x800   1553 in, 81 out, 0.000196 USD, 1085 ms
+  model    {"kind":"other_screen","readable":"clear","errorCode":null,"errorMessage":null,"page":"Files","orderId":null,"privateData":[]}
+  our code {"category":"other","priority":"low","privateData":[],"outcome":"no_error"}
+
+hills      800x500   833 in, 59 out, 0.000113 USD, 1075 ms
+  model    {"kind":"not_a_screen","readable":"no","errorCode":null,"errorMessage":null,"page":null,"orderId":null,"privateData":[]}
+  our code {"category":"other","priority":"low","privateData":[],"outcome":"no_error"}
+
+
+spent 0.00102 USD

@@ -1,0 +1,14 @@
+blur1  try 1  code "E086"  "Upload failed. The connection was lost."
+blur1  try 2  code "E086"  "Upload failed. The connection was lost."
+blur1  try 3  code "E086"  "Upload failed. The connection was lost."
+blur2  try 1  code "E_CONN"  "Upload failed. The connection was lost."
+blur2  try 2  code "E1008"  "Upload failed. The connection was lost."
+blur2  try 3  code "E1006"  "Upload failed. The connection was lost."
+blur3  try 1  code "ECONNRESET"  "Upload failed. The connection was lost."
+blur3  try 2  code "E_CONN"  "Upload failed. The connection was lost."
+blur3  try 3  code "ECONNRESET"  "Upload failed. The connection was lost."
+cut    try 1  code "Not visible"  "Something went wrong. Upload failed. The connection was lost…"
+cut    try 2  code "Not shown"  "Something went wrong. Upload failed. The connection was lo…"
+cut    try 3  code "Not shown"  "Something went wrong. Upload failed; the connection was lost."
+
+spent 0.00247 USD

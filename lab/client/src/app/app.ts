@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterOutlet, isActive } from '@angular/router';
 import { Chat } from './chat/chat';
+import { ScreenshotTicket } from './vision/screenshot-ticket';
 
 /** What our own backend promises. It has already checked the model's answer, so the browser never parses model text. */
 interface Triage {
@@ -10,7 +11,7 @@ interface Triage {
 
 @Component({
   selector: 'app-root',
-  imports: [Chat, RouterLink, RouterOutlet],
+  imports: [Chat, RouterLink, RouterOutlet, ScreenshotTicket],
   template: `
     <header><strong>Support Console</strong><span class="pill">AI via backend only</span>
       <nav><a routerLink="/">Desk</a> <a routerLink="/knowledge">Knowledge</a></nav></header>
@@ -36,6 +37,7 @@ interface Triage {
       </section>
 
       <section aria-labelledby="chat-title"><app-chat /></section>
+      <section><app-screenshot-ticket /></section>
     </main>
     }
   `,

@@ -1,0 +1,8 @@
+clear     1280x800   low          545 tokens in  0.000234 USD   null (partly)  Upload failed. The connection was lost.
+clear     1280x800   high        1553 tokens in  0.000278 USD   E3086 (clear)  Something went wrong. Upload failed. The connection was lost.
+clear     1280x800   original    1553 tokens in  0.000205 USD   E3086 (clear)  Upload failed. The connection was lost.
+screen4k  3840x2160  low          525 tokens in  0.000177 USD   null (no)  null
+screen4k  3840x2160  high        3283 tokens in  0.000398 USD   E3086 (clear)  Upload failed. The connection was lost.
+screen4k  3840x2160  original   10145 tokens in  0.001073 USD   E3086 (clear)  Upload failed. The connection was lost.
+
+spent 0.00236 USD

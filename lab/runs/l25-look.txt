@@ -1,0 +1,7 @@
+clear      1280x800   1553 in, 172 out, 0.000241 USD, 1966 ms
+  model    {"kind":"error_screen","readable":"clear","errorCode":"E3086","errorMessage":"Upload failed. The connection was lost.","page":"Files","orderId":null,"privateData":[]}
+  our code {"outcome":"draft","code":{"value":"E3086","sure":true},"errorMessage":"Upload failed. The connection was lost.","page":"Files","category":"bug","priority":"medium","privateData":[]}
+
+help       Check your connection, and upload the file again.
+
+spent 0.00024 USD

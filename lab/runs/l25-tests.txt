@@ -1,0 +1,953 @@
+
+> angular-ai-engineer-lab-server@0.1.0 test
+> tsx --test "src/**/*.test.ts"
+
+TAP version 13
+# Subtest: openai: a finished answer has the same shape as every other provider
+ok 1 - openai: a finished answer has the same shape as every other provider
+  ---
+  duration_ms: 171.373
+  type: 'test'
+  ...
+# Subtest: openai: running out of output tokens is finish=length, not an exception
+ok 2 - openai: running out of output tokens is finish=length, not an exception
+  ---
+  duration_ms: 134.1101
+  type: 'test'
+  ...
+# Subtest: openai: 401 and 429 become auth and rate_limit, and never carry the key
+ok 3 - openai: 401 and 429 become auth and rate_limit, and never carry the key
+  ---
+  duration_ms: 289.004
+  type: 'test'
+  ...
+# Subtest: claude: a finished answer has the same shape as every other provider
+ok 4 - claude: a finished answer has the same shape as every other provider
+  ---
+  duration_ms: 257.5549
+  type: 'test'
+  ...
+# Subtest: claude: running out of output tokens is finish=length, not an exception
+ok 5 - claude: running out of output tokens is finish=length, not an exception
+  ---
+  duration_ms: 4.7076
+  type: 'test'
+  ...
+# Subtest: claude: 401 and 429 become auth and rate_limit, and never carry the key
+ok 6 - claude: 401 and 429 become auth and rate_limit, and never carry the key
+  ---
+  duration_ms: 16.4864
+  type: 'test'
+  ...
+# Subtest: each adapter sends its own vendor format
+ok 7 - each adapter sends its own vendor format
+  ---
+  duration_ms: 221.9517
+  type: 'test'
+  ...
+# Subtest: a timeout is per attempt: two retries mean three waits
+ok 8 - a timeout is per attempt: two retries mean three waits
+  ---
+  duration_ms: 1627.7655
+  type: 'test'
+  ...
+# Subtest: one deadline covers every attempt, for both providers
+ok 9 - one deadline covers every attempt, for both providers
+  ---
+  duration_ms: 304.526
+  type: 'test'
+  ...
+# Subtest: an empty truncated answer is retried once with a higher cap, and only once
+ok 10 - an empty truncated answer is retried once with a higher cap, and only once
+  ---
+  duration_ms: 2.3727
+  type: 'test'
+  ...
+# Subtest: a partial answer is returned as partial, without a second bill
+ok 11 - a partial answer is returned as partial, without a second bill
+  ---
+  duration_ms: 0.7704
+  type: 'test'
+  ...
+# Subtest: the browser never learns that our key is wrong
+ok 12 - the browser never learns that our key is wrong
+  ---
+  duration_ms: 1.0482
+  type: 'test'
+  ...
+# Subtest: contract · openai: text, finish and usage always look the same
+ok 13 - contract · openai: text, finish and usage always look the same
+  ---
+  duration_ms: 213.0401
+  type: 'test'
+  ...
+# Subtest: contract · openai: structured data is typed, or it is an error
+ok 14 - contract · openai: structured data is typed, or it is an error
+  ---
+  duration_ms: 261.1426
+  type: 'test'
+  ...
+# Subtest: contract · openai: failures use one vocabulary
+ok 15 - contract · openai: failures use one vocabulary
+  ---
+  duration_ms: 413.1603
+  type: 'test'
+  ...
+# Subtest: contract · claude: text, finish and usage always look the same
+ok 16 - contract · claude: text, finish and usage always look the same
+  ---
+  duration_ms: 255.1338
+  type: 'test'
+  ...
+# Subtest: contract · claude: structured data is typed, or it is an error
+ok 17 - contract · claude: structured data is typed, or it is an error
+  ---
+  duration_ms: 51.2947
+  type: 'test'
+  ...
+# Subtest: contract · claude: failures use one vocabulary
+ok 18 - contract · claude: failures use one vocabulary
+  ---
+  duration_ms: 30.8837
+  type: 'test'
+  ...
+# Subtest: contract · claude, then openai: text, finish and usage always look the same
+ok 19 - contract · claude, then openai: text, finish and usage always look the same
+  ---
+  duration_ms: 214.8532
+  type: 'test'
+  ...
+# Subtest: contract · claude, then openai: structured data is typed, or it is an error
+ok 20 - contract · claude, then openai: structured data is typed, or it is an error
+  ---
+  duration_ms: 437.0228
+  type: 'test'
+  ...
+# Subtest: contract · claude, then openai: failures use one vocabulary
+ok 21 - contract · claude, then openai: failures use one vocabulary
+  ---
+  duration_ms: 99.5588
+  type: 'test'
+  ...
+# Subtest: fallback: used when the first provider is busy or down, and the result says who answered
+ok 22 - fallback: used when the first provider is busy or down, and the result says who answered
+  ---
+  duration_ms: 42.2201
+  type: 'test'
+  ...
+# Subtest: fallback: never hides a wrong key, a bad request or a bad answer
+ok 23 - fallback: never hides a wrong key, a bad request or a bad answer
+  ---
+  duration_ms: 702.8231
+  type: 'test'
+  ...
+# Subtest: fallback: a refusal is an answer, not a failure
+ok 24 - fallback: a refusal is an answer, not a failure
+  ---
+  duration_ms: 357.0736
+  type: 'test'
+  ...
+# Subtest: fallback: no second call when the shared deadline is over
+ok 25 - fallback: no second call when the shared deadline is over
+  ---
+  duration_ms: 3.9009
+  type: 'test'
+  ...
+# Subtest: fallback: the first provider can never use up the whole deadline
+ok 26 - fallback: the first provider can never use up the whole deadline
+  ---
+  duration_ms: 1.1685
+  type: 'test'
+  ...
+# Subtest: config: claude needs a key, and the mock has to be asked for by name
+ok 27 - config: claude needs a key, and the mock has to be asked for by name
+  ---
+  duration_ms: 14.2238
+  type: 'test'
+  ...
+# Subtest: config: a fallback needs its own key, a different provider, and is never a mock
+ok 28 - config: a fallback needs its own key, a different provider, and is never a mock
+  ---
+  duration_ms: 8.0194
+  type: 'test'
+  ...
+# Subtest: openai: a valid answer becomes typed data
+ok 29 - openai: a valid answer becomes typed data
+  ---
+  duration_ms: 422.8234
+  type: 'test'
+  ...
+# Subtest: openai: broken JSON, wrong values and extra-long text are all rejected
+ok 30 - openai: broken JSON, wrong values and extra-long text are all rejected
+  ---
+  duration_ms: 321.8332
+  type: 'test'
+  ...
+# Subtest: openai: a cut-off or refused answer is never parsed
+ok 31 - openai: a cut-off or refused answer is never parsed
+  ---
+  duration_ms: 280.8578
+  type: 'test'
+  ...
+# Subtest: claude: a valid answer becomes typed data
+ok 32 - claude: a valid answer becomes typed data
+  ---
+  duration_ms: 118.5766
+  type: 'test'
+  ...
+# Subtest: claude: broken JSON, wrong values and extra-long text are all rejected
+ok 33 - claude: broken JSON, wrong values and extra-long text are all rejected
+  ---
+  duration_ms: 53.1436
+  type: 'test'
+  ...
+# Subtest: claude: a cut-off or refused answer is never parsed
+ok 34 - claude: a cut-off or refused answer is never parsed
+  ---
+  duration_ms: 45.434
+  type: 'test'
+  ...
+# Subtest: the error detail names the field and the rule, never the value
+ok 35 - the error detail names the field and the rule, never the value
+  ---
+  duration_ms: 8.6013
+  type: 'test'
+  ...
+# Subtest: one Zod schema, two vendor formats: only one of them is told the length limit as a rule
+ok 36 - one Zod schema, two vendor formats: only one of them is told the length limit as a rule
+  ---
+  duration_ms: 25.1431
+  type: 'test'
+  ...
+# Subtest: business rules win over the model
+ok 37 - business rules win over the model
+  ---
+  duration_ms: 1.8087
+  type: 'test'
+  ...
+# Subtest: cost adds input and output at their own prices
+ok 38 - cost adds input and output at their own prices
+  ---
+  duration_ms: 3.1244
+  type: 'test'
+  ...
+# Subtest: cached input is billed at the cached price
+ok 39 - cached input is billed at the cached price
+  ---
+  duration_ms: 1.008
+  type: 'test'
+  ...
+# Subtest: crossing the long-context threshold reprices the whole request
+ok 40 - crossing the long-context threshold reprices the whole request
+  ---
+  duration_ms: 0.4937
+  type: 'test'
+  ...
+# Subtest: an unknown model has no price, so it is an error and not zero
+ok 41 - an unknown model has no price, so it is an error and not zero
+  ---
+  duration_ms: 1.6592
+  type: 'test'
+  ...
+# Subtest: history that fits is left alone
+ok 42 - history that fits is left alone
+  ---
+  duration_ms: 1.4932
+  type: 'test'
+  ...
+# Subtest: the oldest messages are dropped first and the result fits
+ok 43 - the oldest messages are dropped first and the result fits
+  ---
+  duration_ms: 68.1398
+  type: 'test'
+  ...
+# Subtest: a latest message that is too big fails clearly instead of being cut
+ok 44 - a latest message that is too big fails clearly instead of being cut
+  ---
+  duration_ms: 1.2783
+  type: 'test'
+  ...
+# Subtest: recent: keeps everything that fits, and says when it does not
+ok 45 - recent: keeps everything that fits, and says when it does not
+  ---
+  duration_ms: 14.6208
+  type: 'test'
+  ...
+# Subtest: recent: the last question stays, even when it is too long alone
+ok 46 - recent: the last question stays, even when it is too long alone
+  ---
+  duration_ms: 1.0827
+  type: 'test'
+  ...
+# [chat] provider=openai messages=39/39 first_text_ms=61 deltas=1 total_ms=97 end=complete model=o in=- out=- provider_request_id=-
+# [chat] provider=openai messages=5/39 first_text_ms=9 deltas=1 total_ms=13 end=complete model=o in=- out=- provider_request_id=-
+# Subtest: http: a long conversation goes on, and the browser learns that it was trimmed
+ok 47 - http: a long conversation goes on, and the browser learns that it was trimmed
+  ---
+  duration_ms: 1867.6858
+  type: 'test'
+  ...
+# Subtest: http: a question over 4000 characters, or no question at the end, is still refused
+ok 48 - http: a question over 4000 characters, or no question at the end, is still refused
+  ---
+  duration_ms: 228.8342
+  type: 'test'
+  ...
+# Subtest: stream · openai: text in order, then exactly one done with finish and usage
+ok 49 - stream · openai: text in order, then exactly one done with finish and usage
+  ---
+  duration_ms: 120.2476
+  type: 'test'
+  ...
+# Subtest: stream · openai: a connection that ends without a final event is an error, not an answer
+ok 50 - stream · openai: a connection that ends without a final event is an error, not an answer
+  ---
+  duration_ms: 52.7662
+  type: 'test'
+  ...
+# Subtest: stream · openai: a model that goes silent is stopped
+ok 51 - stream · openai: a model that goes silent is stopped
+  ---
+  duration_ms: 538.8024
+  type: 'test'
+  ...
+# [chat] provider=openai messages=1/1 first_text_ms=9 deltas=1 total_ms=251 end=stopped_by_browser status=- provider_request_id=-
+# Subtest: stream · openai: when the browser leaves, the model call is closed
+ok 52 - stream · openai: when the browser leaves, the model call is closed
+  ---
+  duration_ms: 1681.4835
+  type: 'test'
+  ...
+# Subtest: stream · claude: text in order, then exactly one done with finish and usage
+ok 53 - stream · claude: text in order, then exactly one done with finish and usage
+  ---
+  duration_ms: 117.2419
+  type: 'test'
+  ...
+# Subtest: stream · claude: a connection that ends without a final event is an error, not an answer
+ok 54 - stream · claude: a connection that ends without a final event is an error, not an answer
+  ---
+  duration_ms: 18.8431
+  type: 'test'
+  ...
+# Subtest: stream · claude: a model that goes silent is stopped
+ok 55 - stream · claude: a model that goes silent is stopped
+  ---
+  duration_ms: 294.6306
+  type: 'test'
+  ...
+# [chat] provider=claude messages=1/1 first_text_ms=4 deltas=1 total_ms=186 end=stopped_by_browser status=- provider_request_id=-
+# Subtest: stream · claude: when the browser leaves, the model call is closed
+ok 56 - stream · claude: when the browser leaves, the model call is closed
+  ---
+  duration_ms: 312.1758
+  type: 'test'
+  ...
+# [chat] provider=openai messages=1/1 first_text_ms=- deltas=0 total_ms=14 end=auth status=401 provider_request_id=-
+# [chat] provider=openai messages=1/1 first_text_ms=- deltas=0 total_ms=7 end=rate_limit status=429 provider_request_id=-
+# [chat] provider=openai messages=1/1 first_text_ms=- deltas=0 total_ms=31 end=unavailable status=500 provider_request_id=-
+# Subtest: http: a failure before the first word is a real HTTP status, never 200
+ok 57 - http: a failure before the first word is a real HTTP status, never 200
+  ---
+  duration_ms: 472.0874
+  type: 'test'
+  ...
+# [chat] provider=openai messages=1/1 first_text_ms=3 deltas=2 total_ms=4 end=unavailable status=- provider_request_id=-
+# Subtest: http: a failure after the first word is an error event at the end
+ok 58 - http: a failure after the first word is an error event at the end
+  ---
+  duration_ms: 90.3234
+  type: 'test'
+  ...
+# [chat] provider=openai messages=1/1 first_text_ms=4 deltas=1 total_ms=7 end=complete model=o in=10 out=5 provider_request_id=-
+# Subtest: http: blank lines inside the text cannot break the stream
+ok 59 - http: blank lines inside the text cannot break the stream
+  ---
+  duration_ms: 36.1508
+  type: 'test'
+  ...
+# Subtest: fallback: another provider can start the answer, but never continue it
+ok 60 - fallback: another provider can start the answer, but never continue it
+  ---
+  duration_ms: 22.4848
+  type: 'test'
+  ...
+# Subtest: http: heartbeats keep a quiet stream alive
+ok 61 - http: heartbeats keep a quiet stream alive
+  ---
+  duration_ms: 249.8395
+  type: 'test'
+  ...
+# Subtest: a missing key fails fast at startup and names the variable
+ok 62 - a missing key fails fast at startup and names the variable
+  ---
+  duration_ms: 19.4844
+  type: 'test'
+  ...
+# Subtest: every config problem is reported at once, without echoing values
+ok 63 - every config problem is reported at once, without echoing values
+  ---
+  duration_ms: 3.2068
+  type: 'test'
+  ...
+# Subtest: a Secret never prints its value: string, JSON or console
+ok 64 - a Secret never prints its value: string, JSON or console
+  ---
+  duration_ms: 2.125
+  type: 'test'
+  ...
+# Subtest: describeConfig reports presence, never values
+ok 65 - describeConfig reports presence, never values
+  ---
+  duration_ms: 64.0612
+  type: 'test'
+  ...
+# [chat] provider=claude-mock messages=1/1 first_text_ms=5 deltas=6 total_ms=33 end=complete model=mock (no model call) in=- out=- provider_request_id=-
+# [http] id=4902bd0e POST /api/chat status=200 ms=401
+# Subtest: POST /api/chat streams normalized SSE events
+ok 66 - POST /api/chat streams normalized SSE events
+  ---
+  duration_ms: 3647.9862
+  type: 'test'
+  ...
+# [http] id=296c49e2 POST /api/triage status=400 ms=10
+# Subtest: POST /api/triage rejects a malformed body with 400
+ok 67 - POST /api/triage rejects a malformed body with 400
+  ---
+  duration_ms: 49.6922
+  type: 'test'
+  ...
+# Subtest: GET /api/health reports configuration without leaking the key, and tags the request
+ok 68 - GET /api/health reports configuration without leaking the key, and tags the request
+  ---
+  duration_ms: 443.6302
+  type: 'test'
+  ...
+# Subtest: published prompt support-answer@1.txt has not changed
+ok 69 - published prompt support-answer@1.txt has not changed
+  ---
+  duration_ms: 439.043
+  type: 'test'
+  ...
+# Subtest: published prompt support-answer@2.txt has not changed
+ok 70 - published prompt support-answer@2.txt has not changed
+  ---
+  duration_ms: 2.0519
+  type: 'test'
+  ...
+# Subtest: published prompt support-answer@3.txt has not changed
+ok 71 - published prompt support-answer@3.txt has not changed
+  ---
+  duration_ms: 1.5746
+  type: 'test'
+  ...
+# Subtest: published prompt ticket-triage@1.txt has not changed
+ok 72 - published prompt ticket-triage@1.txt has not changed
+  ---
+  duration_ms: 1.8086
+  type: 'test'
+  ...
+# Subtest: published prompt knowledge-answer@1.txt has not changed
+ok 73 - published prompt knowledge-answer@1.txt has not changed
+  ---
+  duration_ms: 2.1932
+  type: 'test'
+  ...
+# Subtest: published prompt screen-reading@1.txt has not changed
+ok 74 - published prompt screen-reading@1.txt has not changed
+  ---
+  duration_ms: 1.5944
+  type: 'test'
+  ...
+# Subtest: every snapshot still has its version: old versions are kept for rollback
+ok 75 - every snapshot still has its version: old versions are kept for rollback
+  ---
+  duration_ms: 7.0516
+  type: 'test'
+  ...
+# Subtest: customer text cannot close its own section
+ok 76 - customer text cannot close its own section
+  ---
+  duration_ms: 1.686
+  type: 'test'
+  ...
+# Subtest: stable context comes first and the question comes last
+ok 77 - stable context comes first and the question comes last
+  ---
+  duration_ms: 2.9969
+  type: 'test'
+  ...
+# Subtest: an unknown version fails at startup, not on the first customer
+ok 78 - an unknown version fails at startup, not on the first customer
+  ---
+  duration_ms: 26.1416
+  type: 'test'
+  ...
+# Subtest: configuration picks the version, and the result says which one was used
+ok 79 - configuration picks the version, and the result says which one was used
+  ---
+  duration_ms: 4.3647
+  type: 'test'
+  ...
+# Subtest: one passage for each section, with a stable id and its title
+ok 80 - one passage for each section, with a stable id and its title
+  ---
+  duration_ms: 15.852
+  type: 'test'
+  ...
+# Subtest: a document without a title stops the ingestion
+ok 81 - a document without a title stops the ingestion
+  ---
+  duration_ms: 5.0331
+  type: 'test'
+  ...
+# Subtest: every id in the real knowledge folder is unique
+ok 82 - every id in the real knowledge folder is unique
+  ---
+  duration_ms: 1.2955
+  type: 'test'
+  ...
+# Subtest: search finds the right passage first, and respects the limit
+ok 83 - search finds the right passage first, and respects the limit
+  ---
+  duration_ms: 63.6813
+  type: 'test'
+  ...
+# Subtest: no shared word, no hit, and the model is never called
+ok 84 - no shared word, no hit, and the model is never called
+  ---
+  duration_ms: 3.6499
+  type: 'test'
+  ...
+# Subtest: only the passages that were found travel to the model
+ok 85 - only the passages that were found travel to the model
+  ---
+  duration_ms: 5.8046
+  type: 'test'
+  ...
+# Subtest: a proven answer gets citations that point to our document
+ok 86 - a proven answer gets citations that point to our document
+  ---
+  duration_ms: 2.3601
+  type: 'test'
+  ...
+# Subtest: an invented quote, a wrong number, a short quote or no citation: the answer is not shown
+ok 87 - an invented quote, a wrong number, a short quote or no citation: the answer is not shown
+  ---
+  duration_ms: 3.7043
+  type: 'test'
+  ...
+# Subtest: one wrong citation is enough to refuse all of them
+ok 88 - one wrong citation is enough to refuse all of them
+  ---
+  duration_ms: 3.4865
+  type: 'test'
+  ...
+# Subtest: line breaks and curly quotes do not make a real quote false
+ok 89 - line breaks and curly quotes do not make a real quote false
+  ---
+  duration_ms: 3.0072
+  type: 'test'
+  ...
+# Subtest: the model says that the passages have no answer: an honest sentence, no citation
+ok 90 - the model says that the passages have no answer: an honest sentence, no citation
+  ---
+  duration_ms: 2.0263
+  type: 'test'
+  ...
+# Subtest: a document cannot close its own section in the prompt
+ok 91 - a document cannot close its own section in the prompt
+  ---
+  duration_ms: 2.4188
+  type: 'test'
+  ...
+# Subtest: pieces are whole sentences, stay below the limit, and share one sentence
+ok 92 - pieces are whole sentences, stay below the limit, and share one sentence
+  ---
+  duration_ms: 542.8775
+  type: 'test'
+  ...
+# Subtest: a sentence that is longer than the limit stays whole, and numbers do not end a sentence
+ok 93 - a sentence that is longer than the limit stays whole, and numbers do not end a sentence
+  ---
+  duration_ms: 0.5719
+  type: 'test'
+  ...
+# Subtest: a chunk knows its headings, and a new heading closes the deeper ones
+ok 94 - a chunk knows its headings, and a new heading closes the deeper ones
+  ---
+  duration_ms: 43.5509
+  type: 'test'
+  ...
+# Subtest: the real handbook: no sentence is lost, ids are unique, metadata is on every chunk
+ok 95 - the real handbook: no sentence is lost, ids are unique, metadata is on every chunk
+  ---
+  duration_ms: 6.7202
+  type: 'test'
+  ...
+# Subtest: similarity: same direction 1, nothing in common 0, different lengths are an error
+ok 96 - similarity: same direction 1, nothing in common 0, different lengths are an error
+  ---
+  duration_ms: 1.6224
+  type: 'test'
+  ...
+# Subtest: the vector index finds a passage without a shared word
+ok 97 - the vector index finds a passage without a shared word
+  ---
+  duration_ms: 630.6298
+  type: 'test'
+  ...
+# Subtest: the headings are part of what we embed
+ok 98 - the headings are part of what we embed
+  ---
+  duration_ms: 1.1304
+  type: 'test'
+  ...
+# Subtest: the cache only pays for text that is new, and for the same text once
+ok 99 - the cache only pays for text that is new, and for the same text once
+  ---
+  duration_ms: 2.5814
+  type: 'test'
+  ...
+# Subtest: many texts travel in batches and keep their order, also when the answer is shuffled
+ok 100 - many texts travel in batches and keep their order, also when the answer is shuffled
+  ---
+  duration_ms: 434.7463
+  type: 'test'
+  ...
+# Subtest: a missing vector stops everything instead of shifting the list
+ok 101 - a missing vector stops everything instead of shifting the list
+  ---
+  duration_ms: 102.6939
+  type: 'test'
+  ...
+# [audit] {"at":"2026-12-25T06:25:01.791Z","requestId":"5a1bb3ab-8047-4273-aa30-48a3a8008baa","userId":"anna","customerId":"cus_a","tool":"get_order","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:01.814Z","requestId":"7da898e4-b3e8-490b-b7dc-11ebd96e3f48","userId":"anna","customerId":"cus_a","tool":"get_order","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:02.260Z","requestId":"38e09120-4884-4f35-8e73-80a5f9b36e60","userId":"anna","customerId":"cus_a","tool":"get_order","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:02.260Z","requestId":"38e09120-4884-4f35-8e73-80a5f9b36e60","userId":"anna","customerId":"cus_a","tool":"get_order","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:02.688Z","requestId":"339cfe8e-d8b2-41ce-a824-853d95cc836c","userId":"anna","customerId":"cus_a","tool":"get_order","outcome":"invalid_arguments","changes":false}
+# [audit] {"at":"2026-12-25T06:25:02.689Z","requestId":"339cfe8e-d8b2-41ce-a824-853d95cc836c","userId":"anna","customerId":"cus_a","tool":"(unknown)","outcome":"unknown_tool","changes":false}
+# [audit] {"at":"2026-12-25T06:25:02.689Z","requestId":"339cfe8e-d8b2-41ce-a824-853d95cc836c","userId":"anna","customerId":"cus_a","tool":"get_order","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:02.708Z","requestId":"82efea80-9fa8-4509-945c-af00697c0960","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"invalid_arguments","changes":false}
+# [audit] {"at":"2026-12-25T06:25:03.186Z","requestId":"5c2c066b-c79b-4603-a5d7-2166b89f0cd4","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:03.196Z","requestId":"5c2c066b-c79b-4603-a5d7-2166b89f0cd4","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:03.206Z","requestId":"5c2c066b-c79b-4603-a5d7-2166b89f0cd4","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:03.213Z","requestId":"5c2c066b-c79b-4603-a5d7-2166b89f0cd4","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:03.221Z","requestId":"5c2c066b-c79b-4603-a5d7-2166b89f0cd4","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# Subtest: claude tools · the same loop and the same tools answer a question
+ok 102 - claude tools · the same loop and the same tools answer a question
+  ---
+  duration_ms: 706.0263
+  type: 'test'
+  ...
+# Subtest: claude tools · the model's message goes back unchanged, thinking block included, then our result
+ok 103 - claude tools · the model's message goes back unchanged, thinking block included, then our result
+  ---
+  duration_ms: 432.4535
+  type: 'test'
+  ...
+# Subtest: claude tools · two calls get two results in one message
+ok 104 - claude tools · two calls get two results in one message
+  ---
+  duration_ms: 248.9648
+  type: 'test'
+  ...
+# Subtest: claude tools · a call that failed is marked as an error, "not found" is a normal answer
+ok 105 - claude tools · a call that failed is marked as an error, "not found" is a normal answer
+  ---
+  duration_ms: 205.4662
+  type: 'test'
+  ...
+# Subtest: claude tools · number limits leave the schema and move into the description
+ok 106 - claude tools · number limits leave the schema and move into the description
+  ---
+  duration_ms: 3.2697
+  type: 'test'
+  ...
+# Subtest: claude tools · so our own check still catches a limit of 500
+ok 107 - claude tools · so our own check still catches a limit of 500
+  ---
+  duration_ms: 17.0442
+  type: 'test'
+  ...
+# Subtest: claude tools · calls run only after "tool_use", never after another reason
+ok 108 - claude tools · calls run only after "tool_use", never after another reason
+  ---
+  duration_ms: 392.5214
+  type: 'test'
+  ...
+# Subtest: claude tools · after 5 calls it has to answer: tool_choice none, and the tools are still listed
+ok 109 - claude tools · after 5 calls it has to answer: tool_choice none, and the tools are still listed
+  ---
+  duration_ms: 131.0326
+  type: 'test'
+  ...
+# Subtest: claude tools · a request that breaks a rule is our bug: bad_request, and no retry
+ok 110 - claude tools · a request that breaks a rule is our bug: bad_request, and no retry
+  ---
+  duration_ms: 20.1874
+  type: 'test'
+  ...
+# Subtest: claude tools · the quiet mistakes: no error, so only our own check finds them
+ok 111 - claude tools · the quiet mistakes: no error, so only our own check finds them
+  ---
+  duration_ms: 17.2492
+  type: 'test'
+  ...
+# Subtest: the model only hears about tools that this user may use
+ok 112 - the model only hears about tools that this user may use
+  ---
+  duration_ms: 256.8018
+  type: 'test'
+  ...
+# Subtest: a hidden tool is still refused when the model asks for it anyway
+ok 113 - a hidden tool is still refused when the model asks for it anyway
+  ---
+  duration_ms: 307.5503
+  type: 'test'
+  ...
+# Subtest: the customer comes from the session: an id in the arguments changes nothing
+ok 114 - the customer comes from the session: an id in the arguments changes nothing
+  ---
+  duration_ms: 43.1705
+  type: 'test'
+  ...
+# Subtest: an unknown user id finds nobody, also not a built-in name
+ok 115 - an unknown user id finds nobody, also not a built-in name
+  ---
+  duration_ms: 0.826
+  type: 'test'
+  ...
+# Subtest: the schema limits the damage: zero, negative, half, too many and text never reach the tool
+ok 116 - the schema limits the damage: zero, negative, half, too many and text never reach the tool
+  ---
+  duration_ms: 11.6303
+  type: 'test'
+  ...
+# Subtest: a business rule is an answer, not a failure
+ok 117 - a business rule is an answer, not a failure
+  ---
+  duration_ms: 11.5948
+  type: 'test'
+  ...
+# Subtest: a retry with the same request id gets the first result, although the call has a new id
+ok 118 - a retry with the same request id gets the first result, although the call has a new id
+  ---
+  duration_ms: 4.2135
+  type: 'test'
+  ...
+# Subtest: two requests at the same moment run it once
+ok 119 - two requests at the same moment run it once
+  ---
+  duration_ms: 228.6297
+  type: 'test'
+  ...
+# Subtest: a new question may do the same thing again, and another user never gets my result
+ok 120 - a new question may do the same thing again, and another user never gets my result
+  ---
+  duration_ms: 3.7786
+  type: 'test'
+  ...
+# Subtest: the model chooses another number on the retry: conflict, and nothing runs
+ok 121 - the model chooses another number on the retry: conflict, and nothing runs
+  ---
+  duration_ms: 2.5467
+  type: 'test'
+  ...
+# Subtest: a change that ends without an answer is "unknown", and it is not tried again
+ok 122 - a change that ends without an answer is "unknown", and it is not tried again
+  ---
+  duration_ms: 251.6674
+  type: 'test'
+  ...
+# Subtest: the customer leaves: the change is finished, and the retry gets its result
+ok 123 - the customer leaves: the change is finished, and the retry gets its result
+  ---
+  duration_ms: 49.2835
+  type: 'test'
+  ...
+# Subtest: the audit has one event for every attempt, and no arguments or results in it
+ok 124 - the audit has one event for every attempt, and no arguments or results in it
+  ---
+  duration_ms: 3.0477
+  type: 'test'
+  ...
+# [audit] {"at":"2026-12-25T06:25:05.130Z","requestId":"b7cb0dcc-58fb-4e6a-8297-623ab5e45790","userId":"anna","customerId":"cus_a","tool":"get_order","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:05.160Z","requestId":"0baf9ccc-3589-49e8-8bf7-8a7023a2c857","userId":"anna","customerId":"cus_a","tool":"get_order","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:05.161Z","requestId":"0baf9ccc-3589-49e8-8bf7-8a7023a2c857","userId":"anna","customerId":"cus_a","tool":"get_order","outcome":"ok","changes":false}
+# Subtest: tools · the model gets strict schemas, and every tool field is required
+ok 125 - tools · the model gets strict schemas, and every tool field is required
+  ---
+  duration_ms: 130.2017
+  type: 'test'
+  ...
+# Subtest: tools · our result goes back with the same call id, after everything that the model sent
+ok 126 - tools · our result goes back with the same call id, after everything that the model sent
+  ---
+  duration_ms: 46.0007
+  type: 'test'
+  ...
+# Subtest: tools · two calls in one round get two results, in one new request
+ok 127 - tools · two calls in one round get two results, in one new request
+  ---
+  duration_ms: 20.5246
+  type: 'test'
+  ...
+# Subtest: tools · an unknown tool, bad arguments and broken JSON become results, and nothing runs
+ok 128 - tools · an unknown tool, bad arguments and broken JSON become results, and nothing runs
+  ---
+  duration_ms: 9.7051
+  type: 'test'
+  ...
+# Subtest: tools · another customer's order looks exactly like one that does not exist
+ok 129 - tools · another customer's order looks exactly like one that does not exist
+  ---
+  duration_ms: 4.6466
+  type: 'test'
+  ...
+# Subtest: tools · no result contains the customer id
+ok 130 - tools · no result contains the customer id
+  ---
+  duration_ms: 58.8585
+  type: 'test'
+  ...
+# Subtest: tools · a tool that breaks tells the model "failed", and no internal message
+ok 131 - tools · a tool that breaks tells the model "failed", and no internal message
+  ---
+  duration_ms: 4.2559
+  type: 'test'
+  ...
+# [audit] {"at":"2026-12-25T06:25:05.293Z","requestId":"b37ad32b-bc08-4a79-86d2-6ab87e3ecc80","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:05.301Z","requestId":"b37ad32b-bc08-4a79-86d2-6ab87e3ecc80","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:05.312Z","requestId":"b37ad32b-bc08-4a79-86d2-6ab87e3ecc80","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:05.329Z","requestId":"b37ad32b-bc08-4a79-86d2-6ab87e3ecc80","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:05.341Z","requestId":"b37ad32b-bc08-4a79-86d2-6ab87e3ecc80","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:05.380Z","requestId":"787c1885-61c1-4949-b56f-c5f39fa2069b","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:05.381Z","requestId":"787c1885-61c1-4949-b56f-c5f39fa2069b","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:05.381Z","requestId":"787c1885-61c1-4949-b56f-c5f39fa2069b","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:05.381Z","requestId":"787c1885-61c1-4949-b56f-c5f39fa2069b","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T06:25:05.381Z","requestId":"787c1885-61c1-4949-b56f-c5f39fa2069b","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+# Subtest: tools · a tool that hangs is given up, and the model hears about it
+ok 132 - tools · a tool that hangs is given up, and the model hears about it
+  ---
+  duration_ms: 33.3676
+  type: 'test'
+  ...
+# Subtest: tools · a model that never stops asking is stopped after 5 calls, and has to answer
+ok 133 - tools · a model that never stops asking is stopped after 5 calls, and has to answer
+  ---
+  duration_ms: 66.8621
+  type: 'test'
+  ...
+# Subtest: tools · one round with 7 calls: 5 run, 2 are refused, all 7 get a result
+ok 134 - tools · one round with 7 calls: 5 run, 2 are refused, all 7 get a result
+  ---
+  duration_ms: 35.5474
+  type: 'test'
+  ...
+# Subtest: tools · an answer that was cut off never runs its calls
+ok 135 - tools · an answer that was cut off never runs its calls
+  ---
+  duration_ms: 12.2287
+  type: 'test'
+  ...
+# Subtest: tools · the whole answer has one deadline
+ok 136 - tools · the whole answer has one deadline
+  ---
+  duration_ms: 324.5317
+  type: 'test'
+  ...
+# Subtest: a valid structured result passes runtime validation
+ok 137 - a valid structured result passes runtime validation
+  ---
+  duration_ms: 21.3529
+  type: 'test'
+  ...
+# Subtest: model output that breaks the schema is rejected, not trusted
+ok 138 - model output that breaks the schema is rejected, not trusted
+  ---
+  duration_ms: 7.2571
+  type: 'test'
+  ...
+# Subtest: empty and oversized tickets never reach the provider
+ok 139 - empty and oversized tickets never reach the provider
+  ---
+  duration_ms: 44.0735
+  type: 'test'
+  ...
+# Subtest: provider selection is backend config; the mock is asked for by name
+ok 140 - provider selection is backend config; the mock is asked for by name
+  ---
+  duration_ms: 65.197
+  type: 'test'
+  ...
+# Subtest: the content of a file decides what it is, not its name
+ok 141 - the content of a file decides what it is, not its name
+  ---
+  duration_ms: 7.7812
+  type: 'test'
+  ...
+# Subtest: limits come before the model: empty, too heavy, too large, too small
+ok 142 - limits come before the model: empty, too heavy, too large, too small
+  ---
+  duration_ms: 20.9561
+  type: 'test'
+  ...
+# Subtest: a known code with its own message is sure, and our list decides the category
+ok 143 - a known code with its own message is sure, and our list decides the category
+  ---
+  duration_ms: 1.9132
+  type: 'test'
+  ...
+# Subtest: one wrong digit gives another real code, and the message next to it reveals that
+ok 144 - one wrong digit gives another real code, and the message next to it reveals that
+  ---
+  duration_ms: 0.9016
+  type: 'test'
+  ...
+# Subtest: an unknown code and an unclear picture go to a person
+ok 145 - an unknown code and an unclear picture go to a person
+  ---
+  duration_ms: 0.8796
+  type: 'test'
+  ...
+# Subtest: an order number from a picture counts only if it is this customer's order
+ok 146 - an order number from a picture counts only if it is this customer's order
+  ---
+  duration_ms: 1.2999
+  type: 'test'
+  ...
+# Subtest: a draft belongs to one person, becomes one ticket, and gets old
+ok 147 - a draft belongs to one person, becomes one ticket, and gets old
+  ---
+  duration_ms: 3.7421
+  type: 'test'
+  ...
+# Subtest: both providers get the picture first and the question after it; without a picture nothing changes
+ok 148 - both providers get the picture first and the question after it; without a picture nothing changes
+  ---
+  duration_ms: 1.6277
+  type: 'test'
+  ...
+# Subtest: the same reading works with Claude (simulated)
+ok 149 - the same reading works with Claude (simulated)
+  ---
+  duration_ms: 665.4335
+  type: 'test'
+  ...
+# [vision] prompt=screen-reading@1 type=image/png size=800x600 outcome=draft sure=false in=- out=-
+# Subtest: over HTTP: read, correct, send; and a bad file never reaches the model
+ok 150 - over HTTP: read, correct, send; and a bad file never reaches the model
+  ---
+  duration_ms: 2362.5186
+  type: 'test'
+  ...
+1..150
+# tests 150
+# suites 0
+# pass 150
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 47674.486

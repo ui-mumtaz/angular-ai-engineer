@@ -22,14 +22,23 @@ export type ModelEvent =
  */
 export type Finish = 'complete' | 'length' | 'blocked' | 'unknown';
 
+/** A picture or a PDF that travels with the text. Our own code checks it first: see `vision/image-file.ts`. */
+export interface Media {
+  type: 'image/png' | 'image/jpeg' | 'image/webp' | 'application/pdf';
+  data: Uint8Array;
+  /** How closely the model should look. Not every provider has this setting. */
+  detail?: 'low' | 'high' | 'original';
+}
+
 export interface TextRequest {
   instructions: string;
   input: string;
+  media?: readonly Media[];
   /** Safety cap for everything the model generates, including reasoning. */
   maxOutputTokens: number;
 }
 
-export interface StreamRequest extends Omit<TextRequest, 'input'> {
+export interface StreamRequest extends Omit<TextRequest, 'input' | 'media'> {
   messages: ChatMessage[];
 }
 

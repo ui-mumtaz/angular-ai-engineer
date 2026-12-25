@@ -1,0 +1,6 @@
+clear.png                        ok, image/png, 1280x800
+program.png (really a program)   refused: not_an_image
+drawing.svg                      refused: not_an_image
+empty.png                        refused: empty
+photo of 12 MB                   refused: too_big
+says 40000x40000                 refused: too_many_pixels
