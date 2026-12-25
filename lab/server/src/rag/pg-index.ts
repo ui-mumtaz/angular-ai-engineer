@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { Pool } from 'pg';
+import type { Pool, PoolClient } from 'pg';
 import { inTransaction } from '../db/db.js';
 import type { Embedder } from './embed.js';
 import type { Passage } from './ingest.js';
@@ -14,8 +14,8 @@ type Stored = Passage & { path?: string[]; meta?: Record<string, string> };
 export class PgIndex implements Retriever {
   constructor(private readonly pool: Pool, private readonly embedder: Embedder) {}
 
-  /** Replaces one document completely, or not at all. An unchanged document costs one small query and no tokens. */
-  async save(file: string, passages: readonly Stored[]): Promise<{ changed: boolean; tokens: number }> {
+  /** Replaces one document completely, or not at all. An unchanged document costs one small query and no tokens. `also` runs inside the same transaction. */
+  async save(file: string, passages: readonly Stored[], also?: (c: PoolClient) => Promise<void>): Promise<{ changed: boolean; tokens: number }> {
     if (!passages.length) throw new Error(`${file}: no passages. Use remove() to delete a document`);
     const fingerprint = createHash('sha256').update(JSON.stringify([this.embedder.model, passages.map((p) => [p.id, textFor(p), p.meta ?? {}])])).digest('hex');
     const known = await this.pool.query('select 1 from documents where file = $1 and fingerprint = $2', [file, fingerprint]);
@@ -28,6 +28,7 @@ export class PgIndex implements Retriever {
         await c.query('insert into passages (id, file, position, title, section, body, meta, model, embedding) values ($1, $2, $3, $4, $5, $6, $7, $8, $9)',
           [p.id, file, i, p.title, p.section, p.text, p.meta ?? {}, this.embedder.model, toSql(vectors[i]!)]);
       }
+      await also?.(c);
     });
     return { changed: true, tokens };
   }

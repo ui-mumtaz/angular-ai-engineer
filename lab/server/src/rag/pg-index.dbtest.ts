@@ -23,7 +23,7 @@ before(async () => {
   await admin.query(`drop database if exists ${NAME} with (force)`); await admin.query(`create database ${NAME}`); await admin.end();
   const url = new URL(process.env.DATABASE_URL ?? 'postgres://course:localdev@127.0.0.1:5433/course'); url.pathname = `/${NAME}`;
   pool = connect(url.href);
-  assert.deepEqual(await migrate(pool), ['001_passages.sql', '002_passages_hnsw.sql']);
+  assert.deepEqual((await migrate(pool)).slice(0, 2), ['001_passages.sql', '002_passages_hnsw.sql']); // later lessons add more
 });
 beforeEach(async () => { await pool.query('truncate documents cascade'); });
 after(async () => { await pool?.end(); });

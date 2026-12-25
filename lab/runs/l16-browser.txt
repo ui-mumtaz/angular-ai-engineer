@@ -1,0 +1,18 @@
+Browser run, 2026-12-25: ng serve on 4360, API on 3160, database course_m6, live OpenAI. Texts copied from the page.
+
+1. API not started yet, scanned-note.pdf chosen
+   alert     The server can't be reached. Please try again.
+2. scanned-note.pdf          server log: POST /api/documents status=422 ms=19569 (busy laptop)
+3. service-agreement.pdf chosen. While it was still being read, the question was asked:
+   question  How much time do we have if you change the contract?
+   answer    A bigger plan starts immediately; a smaller plan starts with your next payment.
+   source    Plans and seats: Change the plan  "A bigger plan starts immediately. A smaller plan starts with the next payment."
+   -> the quote is real, the check passed, and it answers another question. The right document was not there yet.
+4. status    Service agreement for the Team plan: 10 passages are ready.   (POST status=201 ms=24384, busy laptop)
+   the same question again
+   answer    You'll receive 60 days' notice of a contract change. If you don't agree, the old version remains valid until the end of the current year.
+   source    Service agreement for the Team plan: 8. Changes  "We can change this agreement with a notice of 60 days."
+   source    Service agreement for the Team plan: 8. Changes  "If the customer does not agree, the old version stays valid until the end of the current year."
+5. click on the first source
+   opened    8. Changes · page 3, one passage before it, marked: "We can change this agreement with a notice of 60 days."
+   focus     on the title of the source

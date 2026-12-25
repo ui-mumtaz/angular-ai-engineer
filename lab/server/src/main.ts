@@ -1,6 +1,7 @@
 import { ConfigError, describeConfig, loadConfig } from './config.js';
 import { selectProvider } from './ai/select-provider.js';
 import { createApp } from './http/app.js';
+import { startKnowledge } from './knowledge/start.js';
 
 let config;
 try {
@@ -11,6 +12,6 @@ try {
 }
 const provider = selectProvider(config);
 console.log('[config]', JSON.stringify(describeConfig(config)));
-createApp(provider, describeConfig(config), undefined, config.SUPPORT_ANSWER_PROMPT).listen(config.PORT, () => {
+createApp(provider, describeConfig(config), undefined, config.SUPPORT_ANSWER_PROMPT, await startKnowledge(config, provider)).listen(config.PORT, () => {
   console.log(`API on http://localhost:${config.PORT}  provider=${provider.name}  model=${provider.model}`);
 });

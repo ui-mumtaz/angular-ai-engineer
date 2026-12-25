@@ -1,0 +1,8 @@
+scanned-note.pdf  no_text  We found no text in this file. Is it a scan? Then it contains only pictures of text.  (3549 ms)
+program.pdf       type     The content of this file doesn't fit its name.  (0 ms)
+photo.jpg         type     Please choose a Markdown, PDF or Word file (.md, .pdf, .docx).  (0 ms)
+cut-off.pdf       broken   We can't read this PDF. It may be damaged.  (11715 ms)
+bomb.docx         too_long This Word file is too big when it is unpacked.  (6171 ms)
+empty.md          empty    This file is empty.  (1 ms)
+old-encoding.md   broken   This isn't a text file in UTF-8. Please save it again with this encoding.  (15688 ms)
+limits: 5 MB, 50 MB unpacked, 200 pages, 500 passages, 30 s

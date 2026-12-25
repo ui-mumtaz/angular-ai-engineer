@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterOutlet, isActive } from '@angular/router';
 import { Chat } from './chat/chat';
 
 /** What our own backend promises. It has already checked the model's answer, so the browser never parses model text. */
@@ -9,9 +10,12 @@ interface Triage {
 
 @Component({
   selector: 'app-root',
-  imports: [Chat],
+  imports: [Chat, RouterLink, RouterOutlet],
   template: `
-    <header><strong>Support Console</strong><span class="pill">AI via backend only</span></header>
+    <header><strong>Support Console</strong><span class="pill">AI via backend only</span>
+      <nav><a routerLink="/">Desk</a> <a routerLink="/knowledge">Knowledge</a></nav></header>
+    <router-outlet />
+    @if (desk()) {
     <main>
       <section aria-labelledby="t">
         <h2 id="t">Ticket triage</h2>
@@ -33,11 +37,13 @@ interface Triage {
 
       <section aria-labelledby="chat-title"><app-chat /></section>
     </main>
+    }
   `,
   styles: `
     :host { display:block; font-family: Inter, system-ui, sans-serif; background:#0b1020; color:#e5ecff; min-height:100vh; }
     header { display:flex; gap:12px; align-items:center; padding:14px 24px; border-bottom:1px solid #1e2a4a; }
     .pill { font-size:12px; color:#22d3ee; border:1px solid #22d3ee55; border-radius:99px; padding:2px 10px; }
+    nav a { color:#e5ecff; margin-right:12px; }
     main { display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:24px; }
     section { background:#111a33; border:1px solid #1e2a4a; border-radius:12px; padding:18px; }
     h2 { margin:0 0 12px; font-size:16px; color:#a78bfa; }
@@ -49,6 +55,7 @@ interface Triage {
   `,
 })
 export class App {
+  protected readonly desk = isActive('/', inject(Router), { paths: 'exact' });
   protected readonly ticket = signal('');
   protected readonly triaging = signal(false);
   protected readonly result = signal<Triage | null>(null);

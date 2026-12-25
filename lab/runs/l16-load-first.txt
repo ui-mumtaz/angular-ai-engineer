@@ -1,0 +1,5 @@
+new migrations: 001_passages.sql, 002_passages_hnsw.sql, 010_document_details.sql
+own pages   11 documents, 1709 tokens
+upload      Service agreement for the Team plan: 10 passages, changed true, 795 tokens, 20924 ms
+upload      Import guide: 5 passages, changed true, 287 tokens, 6344 ms
+upload      Import guide: 5 passages, changed false, 0 tokens, 5732 ms

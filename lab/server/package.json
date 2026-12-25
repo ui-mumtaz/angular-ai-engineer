@@ -4,12 +4,13 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.13"
   },
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
     "start": "node --env-file-if-exists=.env --import tsx src/main.ts",
     "triage": "node --env-file-if-exists=.env --import tsx scripts/triage.ts",
+    "l16": "node --env-file-if-exists=.env --import tsx scripts/l16-upload.ts",
     "l15": "node --env-file-if-exists=.env --import tsx scripts/l15-pgvector.ts",
     "l14": "node --env-file-if-exists=.env --import tsx scripts/l14-meaning.ts",
     "l13": "node --env-file-if-exists=.env --import tsx scripts/l13-rag.ts",
@@ -25,13 +26,15 @@
     "l03": "node --env-file-if-exists=.env --import tsx scripts/l03-first-call.ts",
     "l02": "node --env-file-if-exists=.env --import tsx scripts/l02-tokens.ts",
     "test": "tsx --test \"src/**/*.test.ts\"",
-    "test:db": "tsx --test src/rag/pg-index.dbtest.ts",
+    "test:db": "tsx --test \"src/**/*.dbtest.ts\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
     "express": "^5.3.0",
+    "mammoth": "^1.13.1",
     "openai": "^7.80.0",
+    "pdfjs-dist": "^6.5.438",
     "pg": "^8.23.1",
     "zod": "^4.6.7"
   },

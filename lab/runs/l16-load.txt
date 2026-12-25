@@ -1,0 +1,5 @@
+new migrations: none
+own pages   11 documents, 0 tokens
+upload      Service agreement for the Team plan: 10 passages, changed false, 0 tokens, 9992 ms
+upload      Import guide: 9 passages, changed true, 417 tokens, 4703 ms
+upload      Import guide: 9 passages, changed false, 0 tokens, 9106 ms

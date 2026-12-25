@@ -1,0 +1,14 @@
+How do I have to write the date in my import file?
+  0.50  columns-that-we-understand/due
+  0.49  prepare-your-file
+  0.48  start-the-import
+  0.42  intro
+  0.41  undo-an-import
+  0.39  columns-that-we-understand
+Which columns can my import file have?
+  0.62  prepare-your-file
+  0.52  columns-that-we-understand
+  0.51  start-the-import
+  0.47  columns-that-we-understand/due
+  0.45  columns-that-we-understand/title
+  0.45  intro

@@ -1,0 +1,25 @@
+question  The application was down for half a day last month. Do we get money back?
+found     upload/service-agreement.pdf#1-availability, upload/service-agreement.pdf#3-credits, refunds.md#time-limit
+outcome   answered  in 499 out 400  3072 ms
+answer    The agreement offers invoice credits, not cash refunds. A half-day outage may qualify if monthly availability fell below 99.5% (10% credit) or below 98% (25% credit). Ask support within 30 days after the month ends, including the date and approximate time.
+source    Service agreement for the Team plan: 3. Credits  "If the availability is below 99.5 percent in one month, the customer can ask for a credit of 10 percent of the monthly price."
+source    Service agreement for the Team plan: 3. Credits  "Below 98 percent, the credit is 25 percent."
+source    Service agreement for the Team plan: 3. Credits  "The customer has to ask for the credit within 30 days after the end of the month in which the problem happened."
+source    Service agreement for the Team plan: 3. Credits  "A short email to the support team is enough, and it should contain the date and the approximate time."
+
+question  How do I have to write the date in my import file?
+found     upload/import-guide.docx#prepare-your-file, upload/import-guide.docx#start-the-import, upload/import-guide.docx#intro
+outcome   not_found  in 380 out 42  1840 ms
+answer    I couldn't find that in our help pages. Would you like to ask a person?
+
+question  How much time do we have if you change the contract?
+found     upload/service-agreement.pdf#8-changes, upload/service-agreement.pdf#6-duration-and-cancellation, refunds.md#time-limit
+outcome   answered  in 392 out 174  1809 ms
+answer    We give 60 days’ notice of a contract change. If you don’t agree, the old version stays valid until the end of the current year.
+source    Service agreement for the Team plan: 8. Changes  "We can change this agreement with a notice of 60 days. The new version is sent to all owners by email. If the customer does not agree, the old version stays valid until the end of the current year."
+
+question  Who won the football game yesterday?
+found     security-handbook.md#activity-log, support-hours.md#how-fast-we-answer, security-handbook.md#if-something-goes-wrong/report-a-problem
+outcome   not_found  in 421 out 19  1446 ms
+answer    I couldn't find that in our help pages. Would you like to ask a person?
+

@@ -12,7 +12,8 @@ export function requestLog(log: (line: string) => void = console.log): RequestHa
     const started = performance.now();
     res.setHeader('x-request-id', id);
     res.on('finish', () => {
-      log(`[http] id=${id} ${req.method} ${req.path} status=${res.statusCode} ms=${Math.round(performance.now() - started)}`);
+      const path = req.baseUrl + (typeof req.route?.path === 'string' ? req.route.path : req.path); // "/passages/:id" and not the id: it contains the name of a file
+      log(`[http] id=${id} ${req.method} ${path} status=${res.statusCode} ms=${Math.round(performance.now() - started)}`);
     });
     next();
   };

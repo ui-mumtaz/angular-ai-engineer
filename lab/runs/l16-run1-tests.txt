@@ -1,0 +1,11 @@
+npm test
+# tests 154
+# pass 154
+# fail 0
+npm run test:db
+# tests 14
+# pass 14
+# fail 0
+client: npm test
+ Test Files  3 passed (3)
+      Tests  25 passed (25)

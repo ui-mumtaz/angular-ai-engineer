@@ -1,0 +1,27 @@
+question  The application was down for half a day last month. Do we get money back?
+found     upload/service-agreement.pdf#1-availability, upload/service-agreement.pdf#3-credits, refunds.md#time-limit
+outcome   answered  in 499 out 324  4273 ms
+answer    A half-day outage may qualify for a 10% or 25% credit, depending on the measured monthly availability and whether the outage counts under the agreement. It would be deducted from your next invoice, not paid out in cash; request it within 30 days after the month ended.
+source    Service agreement for the Team plan: 1. Availability  "The application is available for at least 99.5 percent of each calendar month."
+source    Service agreement for the Team plan: 3. Credits  "If the availability is below 99.5 percent in one month, the customer can ask for a credit of 10 percent of the monthly price."
+source    Service agreement for the Team plan: 3. Credits  "A credit is subtracted from the next invoice. It is never paid out in cash."
+source    Service agreement for the Team plan: 3. Credits  "The customer has to ask for the credit within 30 days after the end of the month in which the problem happened."
+
+question  How do I have to write the date in my import file?
+found     upload/import-guide.docx#columns-that-we-understand/due, upload/import-guide.docx#prepare-your-file, upload/import-guide.docx#start-the-import
+outcome   answered  in 380 out 87  2346 ms
+answer    Write the date in year-month-day format, for example, 2026-12-31.
+source    Import guide: due  "Date in the form year-month-day; Example: 2026-12-31."
+
+question  How much time do we have if you change the contract?
+found     upload/service-agreement.pdf#8-changes, upload/service-agreement.pdf#6-duration-and-cancellation, refunds.md#time-limit
+outcome   answered  in 392 out 142  1572 ms
+answer    You’ll be given 60 days’ notice of a contract change. If you don’t agree, the old version stays valid until the end of the current year.
+source    Service agreement for the Team plan: 8. Changes  "We can change this agreement with a notice of 60 days."
+source    Service agreement for the Team plan: 8. Changes  "If the customer does not agree, the old version stays valid until the end of the current year."
+
+question  Who won the football game yesterday?
+found     security-handbook.md#activity-log, support-hours.md#how-fast-we-answer, security-handbook.md#if-something-goes-wrong/report-a-problem
+outcome   not_found  in 421 out 19  1238 ms
+answer    I couldn't find that in our help pages. Would you like to ask a person?
+

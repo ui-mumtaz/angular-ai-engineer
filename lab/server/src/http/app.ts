@@ -1,4 +1,4 @@
-import express from 'express';
+import express, { type Router } from 'express';
 import { z } from 'zod';
 import type { AiProvider } from '../ai/contract.js';
 import { triageTicket } from '../triage/triage.service.js';
@@ -18,7 +18,7 @@ const ChatBody = z.object({
 
 const startedAt = Date.now();
 
-export function createApp(provider: AiProvider, config?: ReturnType<typeof describeConfig>, log?: (line: string) => void, promptVersion?: number) {
+export function createApp(provider: AiProvider, config?: ReturnType<typeof describeConfig>, log?: (line: string) => void, promptVersion?: number, knowledge?: Router) {
   const app = express();
   app.disable('x-powered-by');
   app.use(requestLog(log));
@@ -88,6 +88,8 @@ export function createApp(provider: AiProvider, config?: ReturnType<typeof descr
     // Metadata only: never log message content or keys.
     console.log(`[chat] provider=${provider.name} messages=${messages.length}/${body.data.messages.length} first_text_ms=${firstMs ?? '-'} deltas=${deltas} total_ms=${ms()} ${end}`);
   });
+
+  if (knowledge) app.use('/api', knowledge);
 
   return app;
 }

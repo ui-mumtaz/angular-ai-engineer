@@ -1,0 +1,13 @@
+[config] {"provider":"openai","fallback":"none","openai":{"key":"set","model":"gpt-6-luna"},"anthropic":{"key":"missing","model":"claude-haiku-5-5"},"prompt":"support-answer@3","port":3160}
+API on http://localhost:3160  provider=openai  model=gpt-6-luna
+[http] id=17b5f8f5 GET /api/documents status=200 ms=141
+[http] id=ad7a82ba POST /api/documents status=422 ms=19569
+[ask] outcome=answered passages=3 citations=1 in=326 out=286
+[http] id=0f8021ba POST /api/knowledge/ask status=200 ms=4274
+[http] id=9a5433de GET /api/passages/:id status=200 ms=6
+[upload] kind=pdf bytes=54010 passages=10 changed=true tokens=795
+[http] id=aedabc57 POST /api/documents status=201 ms=24384
+[http] id=9b7cdb4a GET /api/documents status=200 ms=18
+[ask] outcome=answered passages=3 citations=2 in=392 out=154
+[http] id=d9924d88 POST /api/knowledge/ask status=200 ms=2093
+[http] id=d82d868c GET /api/passages/:id status=200 ms=37
