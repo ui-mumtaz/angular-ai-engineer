@@ -5,7 +5,7 @@
 | Module | M6 · Advanced RAG |
 | Prerequisites | Lessons 16 and 17 (`npm run l16 -- load`, `npm run l17 -- load`); your own OpenAI key for everything except `doors` |
 | Verified on | 2026-12-25 (PostgreSQL 18.7, pgvector 1.0.0, gpt-6-luna, text-embedding-3-small) |
-| Checkpoint | `dec757c` (branch `texts/m06`) |
+| Checkpoint | `dec757c` |
 
 ## Objectives
 1. Give every document an owner. 2. Put the permissions into the query. 3. Check the numbers in an answer. 4. Write an evaluation that tells you which part is broken.

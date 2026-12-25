@@ -5,7 +5,7 @@
 | Module | M6 · Advanced RAG |
 | Prerequisites | Lesson 15 (the database is running); Node 22.13 or newer; your own OpenAI key for `load`, `table`, `ask` and the page |
 | Verified on | 2026-12-25 (Node 22.23.4, PostgreSQL 18.7, pdfjs-dist 6.5.438, mammoth 1.13.1, Angular 22.3, gpt-6-luna, text-embedding-3-small) |
-| Checkpoint | `c3ab67f` (branch `texts/m06`) |
+| Checkpoint | `c3ab67f` |
 
 ## Objectives
 1. Accept a file from a stranger without trusting it. 2. Get clean text out of a PDF and a Word file. 3. Build the page in Angular. 4. Show a source that a person can really check.

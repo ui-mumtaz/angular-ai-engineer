@@ -1,6 +1,6 @@
 # Packaging — Lesson 14: Chunks, metadata and embeddings: search by meaning
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE14-Chunks-Embeddings.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE14-Chunks-Embeddings.mp4` (19:13)
 **Thumbnail:** `lessons/L14-chunks-embeddings/thumbnail/AAE14_thumb.png` (1280×720, from `t_l14.html`)
 **Thumbnail text:** "SEARCH BY MEANING"
 
@@ -34,7 +34,25 @@ What you'll see, from live runs on 24 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint a6194be). Start with: npm run l14 -- chunks
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 The page was there, the search missed it
+0:31 Lesson 14: chunks and embeddings
+0:59 A map of meaning
+2:01 Comparing sentences
+2:36 The opposite is close, too
+3:29 The code
+4:51 From 3 to 11 out of 12
+6:42 It always finds something
+7:43 Cutting long documents
+8:42 Headings, then sentences
+10:00 Metadata
+11:07 Four ways to cut, measured
+12:45 What did not help
+13:16 Cost and cache
+14:39 One model, one map
+15:46 What the word search still does
+16:39 The whole path
+17:15 Mistakes, interview questions, challenge
+18:32 Recap and next: PostgreSQL
 
 #Embeddings #RAG #TypeScript #Angular #AIEngineering
 

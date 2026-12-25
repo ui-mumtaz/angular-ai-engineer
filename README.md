@@ -29,7 +29,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 11 | Claude tool use and provider-specific behavior | `lessons/L11-claude-tools/` | `3ce6d8f` | video done |
 | 12 | Secure tools: permissions, safe repeats, audit log | `lessons/L12-secure-tools/` | `5820d6a` | video done |
 | 13 | RAG architecture: search, answer, checked citations | `lessons/L13-rag-architecture/` | `966afbf` | video done |
-| 14 | Chunks, metadata and embeddings: search by meaning | `lessons/L14-chunks-embeddings/` | `a6194be` | code and script done, video in production |
+| 14 | Chunks, metadata and embeddings: search by meaning | `lessons/L14-chunks-embeddings/` | `a6194be` | video done |
 | 15 | PostgreSQL and pgvector: a real home for the search | `lessons/L15-pgvector/` | `3e5ab02` | code and script done, video in production |
 | 16 | Knowledge assistant: upload documents, ask them, open every source | `lessons/L16-knowledge-assistant/` | `c3ab67f` | code and script done, waiting for the voice recording |
 | 17 | Hybrid search, filters and reranking, measured step by step | `lessons/L17-hybrid-search/` | `ff0480b` | code and script done, waiting for the voice recording |

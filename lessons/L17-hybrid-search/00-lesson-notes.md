@@ -5,7 +5,7 @@
 | Module | M6 · Advanced RAG |
 | Prerequisites | Lessons 15 and 16 (`npm run l16 -- load` first); your own OpenAI key for everything except `sentence` and `down` |
 | Verified on | 2026-12-25 (PostgreSQL 18.7, pgvector 1.0.0, text-embedding-3-small, gpt-6-luna) |
-| Checkpoint | `ff0480b` (branch `texts/m06`) |
+| Checkpoint | `ff0480b` |
 
 ## Objectives
 1. Use the word search in PostgreSQL. 2. Put two result lists together in a fair way. 3. Filter by metadata inside of the query. 4. Add a reranker, and know what it costs.
