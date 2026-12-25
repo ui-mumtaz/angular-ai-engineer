@@ -1,0 +1,56 @@
+read_file                  reads   
+read_text_file             reads   
+read_media_file            reads   
+read_multiple_files        reads   
+write_file                 changes can destroy
+append_file                changes 
+edit_file                  changes can destroy
+create_directory           changes 
+list_directory             reads   
+list_directory_with_sizes  reads   
+directory_tree             reads   
+move_file                  changes can destroy
+copy_file                  changes 
+delete_file                changes can destroy
+delete_directory           changes can destroy
+search_files               reads   
+get_file_info              reads   
+list_allowed_directories   reads   
+18 tools, 22403 characters
+{
+ "name": "list_directory",
+ "title": "List Directory",
+ "description": "List the files and directories directly inside a path, each marked [FILE] or [DIR]. Use it to see what a directory contains; when you also need each entry's size or want entries sorted by size, use list_directory_with_sizes instead, and for a recursive view use directory_tree. Returns one line per entry. A symlink is marked [DIR] when it leads to a directory within the allowed directories, [FILE] otherwise. Only works within allowed directories.",
+ "inputSchema": {
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+   "path": {
+    "type": "string",
+    "description": "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+   }
+  },
+  "required": [
+   "path"
+  ]
+ },
+ "annotations": {
+  "readOnlyHint": true,
+  "idempotentHint": true,
+  "destructiveHint": false,
+  "openWorldHint": false
+ },
+ "outputSchema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+   "content": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "content"
+  ],
+  "additionalProperties": false
+ }
+}

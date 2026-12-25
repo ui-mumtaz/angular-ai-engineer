@@ -1,0 +1,6 @@
+round 1  the model asks for list_directory {"path":"…/folder"}
+         the server answers "[FILE] refunds.md\n[FILE] support-hours.md"
+round 2  the model asks for read_text_file {"path":"…/folder/refunds.md"}
+         the server answers "# Refunds\n\nA charge can be refunded within 14 days. For yearly plans, the limit is 30 days.\nOnly the owner of an account can ask for a refund.\n"
+round 3  the model answers: You can request a refund for a yearly plan within 30 days of the charge.
+tokens   1712 in all rounds

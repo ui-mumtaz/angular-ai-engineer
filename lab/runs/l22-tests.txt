@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: every request says which protocol version it speaks
+ok 1 - every request says which protocol version it speaks
+  ---
+  duration_ms: 552.3776
+  type: 'test'
+  ...
+# Subtest: answers find their question by id, also in the wrong order
+ok 2 - answers find their question by id, also in the wrong order
+  ---
+  duration_ms: 565.1543
+  type: 'test'
+  ...
+# Subtest: a line that is not a message is noise, and the next message still arrives
+ok 3 - a line that is not a message is noise, and the next message still arrives
+  ---
+  duration_ms: 404.0234
+  type: 'test'
+  ...
+# Subtest: silence ends with a clear error
+ok 4 - silence ends with a clear error
+  ---
+  duration_ms: 395.7194
+  type: 'test'
+  ...
+# Subtest: a server that dies fails the open question at once, and every later one
+ok 5 - a server that dies fails the open question at once, and every later one
+  ---
+  duration_ms: 309.4321
+  type: 'test'
+  ...
+# Subtest: the server does not get our environment
+ok 6 - the server does not get our environment
+  ---
+  duration_ms: 461.5634
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3209.353

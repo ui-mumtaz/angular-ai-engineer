@@ -1,0 +1,9 @@
+→ {"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2099-01-01","io.modelcontextprotocol/clientInfo":{"name":"by-hand","version":"1.0.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
+# Secure MCP Filesystem Server running on stdio
+# Effective allowed directories (from the command line):
+#   …/folder
+# Transport error: UnsupportedProtocolVersionError [ProtocolError]: Unsupported protocol version: 2099-01-01
+#   code: -32022,
+#   data: { supported: [ '2026-07-28' ], requested: '2099-01-01' }
+# }
+← {"jsonrpc":"2.0","id":1,"error":{"code":-32022,"message":"Unsupported protocol version: 2099-01-01","data":{"supported":["2026-07-28"],"requested":"2099-01-01"}}}

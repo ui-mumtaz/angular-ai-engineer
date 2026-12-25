@@ -1,0 +1,10 @@
+read_text_file {"path":"…/outside/salary-note.txt"}
+   isError=true  Access denied - path outside allowed directories: …/outside/salary-note.txt not in …/folder
+read_text_file {"path":"…/folder/../outside/salary-note.txt"}
+   isError=true  Access denied - path outside allowed directories: …/outside/salary-note.txt not in …/folder
+list_directory {"path":"…/"}
+   isError=true  Access denied - path outside allowed directories: … not in …/folder
+read_text_file {"file":"refunds.md"}
+   isError=true  Input validation error: Invalid arguments for tool read_text_file: path: Invalid input: expected string, received undefined
+read_minds {}
+   protocol error -32602: Tool read_minds not found

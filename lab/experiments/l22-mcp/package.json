@@ -1,0 +1,8 @@
+{
+  "name": "l22-inspect-a-real-mcp-server",
+  "private": true,
+  "description": "Somebody else's program, in its own folder with its own lock file. The only thing it may touch is ./folder.",
+  "dependencies": {
+    "@modelcontextprotocol/server-filesystem": "2.5.0"
+  }
+}

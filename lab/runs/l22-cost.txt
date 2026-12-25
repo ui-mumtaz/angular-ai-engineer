@@ -1,0 +1,4 @@
+no tools        0 tools  18 input tokens
+reading tools  10 tools  1612 input tokens
+two tools       2 tools  411 input tokens
+all tools      18 tools  2774 input tokens

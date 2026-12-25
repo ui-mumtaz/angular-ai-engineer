@@ -1,0 +1,5 @@
+→ {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"by-hand","version":"1.0.0"}}}
+# Secure MCP Filesystem Server running on stdio
+# Effective allowed directories (from the command line):
+#   …/folder
+← {"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{"listChanged":true},"resources":{"listChanged":true}},"serverInfo":{"name":"secure-filesystem-server","version":"2.5.0"}},"jsonrpc":"2.0","id":1}
