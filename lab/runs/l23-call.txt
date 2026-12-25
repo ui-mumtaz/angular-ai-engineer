@@ -1,0 +1,10 @@
+# [mcp] support-data is ready for anna
+# [audit] {"at":"2026-12-25T05:58:49.214Z","requestId":"b305be41-325e-44b8-8c14-d79e4bc8cde4","userId":"anna","customerId":"cus_a","tool":"list_orders","outcome":"ok","changes":false}
+list_orders {"limit":2}
+   {"orders":[{"id":"ORD-1042","item":"5 extra seats","status":"processing","total":"60.00 USD","date":"2026-12-22"},{"id":"ORD-1038","item":"Team plan, 1 year","status":"active","total":"480.00 USD","date":"2026-11-03"}]}
+# [audit] {"at":"2026-12-25T05:58:49.333Z","requestId":"a48a7606-fa37-48a6-ba0f-be23cf221b80","userId":"anna","customerId":"cus_a","tool":"get_order","outcome":"ok","changes":false}
+get_order {"order_id":"ORD-1042"}
+   {"id":"ORD-1042","item":"5 extra seats","status":"processing","total":"60.00 USD","date":"2026-12-22"}
+# [audit] {"at":"2026-12-25T05:58:49.386Z","requestId":"20c7fd9f-5032-436f-badf-5fad2510947a","userId":"anna","customerId":"cus_a","tool":"search_help","outcome":"ok","changes":false}
+search_help {"question":"refund for a yearly plan"}
+   {"passages":[{"uri":"help://refunds","title":"Refunds","section":"Time limit","text":"A charge can be refunded within 14 days of the payment. For yearly plans, the limit is 30 days."},{"uri":"help://refunds","title":"Refunds","section":"Who can ask","text":"Only the owner of an account can request a refund. Other members can see

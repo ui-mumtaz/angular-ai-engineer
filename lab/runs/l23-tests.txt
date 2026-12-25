@@ -1,0 +1,71 @@
+TAP version 13
+# [tool] broken failed: Error
+# Subtest: the list has our tools, with the schema that we wrote in Zod
+ok 1 - the list has our tools, with the schema that we wrote in Zod
+  ---
+  duration_ms: 162.6117
+  type: 'test'
+  ...
+# Subtest: a tool that changes something is not on this server, and it cannot be called
+ok 2 - a tool that changes something is not on this server, and it cannot be called
+  ---
+  duration_ms: 35.8778
+  type: 'test'
+  ...
+# Subtest: a user without the permission does not see the tools
+ok 3 - a user without the permission does not see the tools
+  ---
+  duration_ms: 6.3575
+  type: 'test'
+  ...
+# Subtest: every user gets their own orders, and an id in the arguments changes nothing
+ok 4 - every user gets their own orders, and an id in the arguments changes nothing
+  ---
+  duration_ms: 34.4416
+  type: 'test'
+  ...
+# Subtest: a wrong argument is an answer for the model, and it never reaches our tool or our audit log
+ok 5 - a wrong argument is an answer for the model, and it never reaches our tool or our audit log
+  ---
+  duration_ms: 12.3597
+  type: 'test'
+  ...
+# Subtest: an internal error message stays inside
+ok 6 - an internal error message stays inside
+  ---
+  duration_ms: 6.0636
+  type: 'test'
+  ...
+# Subtest: a tool that hangs gives up
+ok 7 - a tool that hangs gives up
+  ---
+  duration_ms: 62.808
+  type: 'test'
+  ...
+# Subtest: the search returns data that fits its own schema, with an address that can be opened
+ok 8 - the search returns data that fits its own schema, with an address that can be opened
+  ---
+  duration_ms: 47.4197
+  type: 'test'
+  ...
+# Subtest: a page that we do not have is an error, also when it looks like a path
+ok 9 - a page that we do not have is an error, also when it looks like a path
+  ---
+  duration_ms: 39.9226
+  type: 'test'
+  ...
+# Subtest: as a real program: it starts, answers, and only the protocol is on stdout
+ok 10 - as a real program: it starts, answers, and only the protocol is on stdout
+  ---
+  duration_ms: 1351.7252
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3478.6721

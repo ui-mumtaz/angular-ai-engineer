@@ -1,0 +1,3 @@
+# [mcp] support-data is ready for anna
+# [audit] {"at":"2026-12-25T05:59:51.622Z","requestId":"21476c2d-cf35-45ec-9ee2-4b35f0071b73","userId":"anna","customerId":"cus_a","tool":"get_order","outcome":"ok","changes":false}
+# [audit] {"at":"2026-12-25T05:59:51.769Z","requestId":"76161032-6d96-45ad-a181-72f11bff03b1","userId":"anna","customerId":"cus_a","tool":"search_help","outcome":"ok","changes":false}

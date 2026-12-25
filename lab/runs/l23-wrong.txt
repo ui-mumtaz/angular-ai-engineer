@@ -1,0 +1,8 @@
+# [mcp] support-data is ready for anna
+get_order {"order_id":"1042"}
+   isError=true  Input validation error: Invalid arguments for tool get_order: order_id: Invalid string: must match pattern /^ORD-\d{4}$/
+# [audit] {"at":"2026-12-25T05:58:55.566Z","requestId":"59da49da-36dd-4814-801c-84b85c188561","userId":"anna","customerId":"cus_a","tool":"get_order","outcome":"ok","changes":false}
+get_order {"order_id":"ORD-9999"}
+   isError=false  {"error":"order_not_found"}
+delete_order {"order_id":"ORD-1042"}
+   protocol error -32602: Tool delete_order not found

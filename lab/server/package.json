@@ -10,6 +10,8 @@
     "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
     "start": "node --env-file-if-exists=.env --import tsx src/main.ts",
     "triage": "node --env-file-if-exists=.env --import tsx scripts/triage.ts",
+    "l23": "node --env-file-if-exists=.env --import tsx scripts/l23-mcp-server.ts",
+    "mcp": "node --import tsx src/mcp/stdio.ts",
     "l22": "node --env-file-if-exists=.env --import tsx scripts/l22-mcp-wire.ts",
     "l21": "node --env-file-if-exists=.env --import tsx scripts/l21-reliable.ts",
     "l20": "node --env-file-if-exists=.env --import tsx scripts/l20-support.ts",
@@ -37,6 +39,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
+    "@modelcontextprotocol/server": "^2.6.0",
     "express": "^5.3.0",
     "mammoth": "^1.13.1",
     "openai": "^7.80.0",
@@ -45,6 +48,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
     "@types/express": "^5.0.6",
     "@types/node": "^22.20.8",
     "@types/pg": "^8.23.1",

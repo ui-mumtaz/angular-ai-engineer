@@ -1,0 +1,4 @@
+# [mcp] support-data is ready for anna
+legacy  2025-11-25  3 tools
+# [mcp] support-data is ready for anna
+modern  2026-07-28  3 tools

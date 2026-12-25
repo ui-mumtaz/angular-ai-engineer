@@ -1,0 +1,12 @@
+$ mcp-inspector --cli ... --method tools/list --format json   (names only)
+get_order, list_orders, search_help
+
+$ mcp-inspector --cli ... --method tools/call --tool-name get_order --tool-arg order_id=ORD-1042
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"id\":\"ORD-1042\",\"item\":\"5 extra seats\",\"status\":\"processing\",\"total\":\"60.00 USD\",\"date\":\"2026-12-22\"}"
+    }
+  ]
+}

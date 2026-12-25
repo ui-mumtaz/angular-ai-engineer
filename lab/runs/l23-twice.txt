@@ -1,0 +1,3 @@
+message 1  {"order_id":"ORD-1043","seats_added":2,"seats_now":22,"total":"24.00 USD"}
+message 2  {"order_id":"ORD-1044","seats_added":2,"seats_now":24,"total":"24.00 USD"}
+wanted 22 seats, got 24

@@ -1,0 +1,9 @@
+by hand:
+? debug: somebody called hello
+← {"result":{"content":[{"type":"text","text":"hello"}],"resultType":"complete","_meta":{"io.modelcontextprotocol/serverInfo":{"name":"noisy","version":
+
+the official client:
+hello
+
+the same without a line break at the end:
+REQUEST_TIMEOUT: Request timed out

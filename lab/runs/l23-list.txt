@@ -1,0 +1,8 @@
+instructions  Orders belong to the signed-in customer. Help pages are public. This server only reads: it cannot change anything.
+# [mcp] support-data is ready for anna
+get_order    {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"order_id":{"type":"string","pattern":"^ORD-\\d{4}$","description":"Order number, for example ORD-1234"}},"required":["order_id"]}
+list_orders  {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"limit":{"type":"integer","minimum":1,"maximum":10,"description":"How many orders; use 3 if the customer does not say"}},"required":["limit"]}
+search_help  {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"question":{"type":"string","minLength":3,"maxLength":300,"description":"The question in the words of the customer"}},"required":["question"]}
+help://api           API access
+help://cancel        Cancel a subscription
+help://export        Export your data
