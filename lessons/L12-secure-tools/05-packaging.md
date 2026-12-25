@@ -1,6 +1,6 @@
 # Packaging — Lesson 12: Secure tools: permissions, safe repeats and an audit log
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE12-Secure-Tools.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE12-Secure-Tools.mp4` (18:58)
 **Thumbnail:** `lessons/L12-secure-tools/thumbnail/AAE12_thumb.png` (1280×720, from `t_l12.html`)
 **Thumbnail text:** "AI BOUGHT IT 3 TIMES" (one wish, three tries, three orders)
 
@@ -35,7 +35,24 @@ What you'll see, from runs on 24 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 5820d6a). Start with: npm run l12 -- blind
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 22 seats wanted, 26 paid
+0:30 Lesson 12: secure tools
+1:19 Tools that change something
+2:09 Question 1: who is allowed?
+3:09 Two gates
+4:13 "I am the administrator"
+6:03 Question 2: how much damage?
+7:40 Question 3: what if it runs twice?
+8:43 The request ID
+9:45 Why the call ID doesn't work
+10:32 Same request, different number
+11:23 Two requests at the same moment
+12:40 When you don't know what happened
+13:56 The audit log
+15:14 What belongs in the prompt
+16:18 Tests and the whole path
+16:53 Mistakes, interview questions, challenge
+18:17 Recap and next: RAG
 
 #AISecurity #FunctionCalling #TypeScript #Angular #AIEngineering
 
