@@ -34,13 +34,13 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 16 | Knowledge assistant: upload documents, ask them, open every source | `lessons/L16-knowledge-assistant/` | `c3ab67f` | video done |
 | 17 | Hybrid search, filters and reranking, measured step by step | `lessons/L17-hybrid-search/` | `ff0480b` | code and script done, video in production |
 | 18 | Permissions in the search, checked numbers and a RAG evaluation | `lessons/L18-permissions-rag-evals/` | `dec757c` | code and script done, video in production |
-| 19 | What an agent is: a loop with hard limits | `lessons/L19-agent-fundamentals/` | `9bd2900` | code and script done, waiting for the voice recording |
-| 20 | A support agent that knows what it may do | `lessons/L20-support-agent/` | `142c580` | code and script done, waiting for the voice recording |
-| 21 | Reliable agents: saved runs, budgets, retries and memory | `lessons/L21-agent-reliability/` | `92b2f4f` | code and script done, waiting for the voice recording |
-| 22 | MCP from the inside: hosts, clients, servers | `lessons/L22-mcp-architecture/` | `cb47bc8` | code and script done, waiting for the voice recording |
-| 23 | Build our own MCP server in TypeScript | `lessons/L23-mcp-server/` | `e171fd1` | code and script done, waiting for the voice recording |
-| 24 | Connect to MCP servers safely | `lessons/L24-mcp-security/` | `359614a` | code and script done, waiting for the voice recording |
-| 25 | Image understanding: from a screenshot to a checked ticket | `lessons/L25-image-understanding/` | `1e71657` | code and script done, waiting for the voice recording |
+| 19 | What an agent is: a loop with hard limits | `lessons/L19-agent-fundamentals/` | `9bd2900` | code and script done, video in production |
+| 20 | A support agent that knows what it may do | `lessons/L20-support-agent/` | `142c580` | code and script done, video in production |
+| 21 | Reliable agents: saved runs, budgets, retries and memory | `lessons/L21-agent-reliability/` | `92b2f4f` | code and script done, video in production |
+| 22 | MCP from the inside: hosts, clients, servers | `lessons/L22-mcp-architecture/` | `cb47bc8` | code and script done, video in production |
+| 23 | Build our own MCP server in TypeScript | `lessons/L23-mcp-server/` | `e171fd1` | code and script done, video in production |
+| 24 | Connect to MCP servers safely | `lessons/L24-mcp-security/` | `359614a` | code and script done, video in production |
+| 25 | Image understanding: from a screenshot to a checked ticket | `lessons/L25-image-understanding/` | `1e71657` | code and script done, video in production |
 | 26 | Voice: ask by speaking, listen to the answer | `lessons/L26-voice/` | `1bcff15` | code and script done, waiting for the voice recording |
 | 27 | Scanned documents, and a conversation about them | `lessons/L27-multimodal-documents/` | `7c416a9` | code and script done, waiting for the voice recording |
 | 28 | Prompt injection and data leaks | `lessons/L28-prompt-injection/` | `b30fc1b` | code and script done, waiting for the voice recording |
