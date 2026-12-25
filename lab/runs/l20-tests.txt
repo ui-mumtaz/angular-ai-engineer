@@ -1,0 +1,13 @@
+ok 1 - support · a question is answered from the help pages, and no request is made
+ok 2 - support · a refund is only requested: the person gets facts from our server, and the status is our own sentence
+ok 3 - support · too late, already refunded, or not your order: code decides, and nobody gets a request
+ok 4 - support · the limit of 14 days: day 14 is fine, day 15 is not
+ok 5 - support · Ben may not ask for refunds: the tool is not offered, and an invented call is forbidden
+ok 6 - support · Ben asks a person for a refund: the person sees that he may not ask for one
+ok 7 - support · asked twice in one run: one request
+ok 8 - support · a run that gets nowhere is handed over by our code, not by the model
+ok 9 - support · time runs out in the middle of a request: the person hears that it may be done
+ok 10 - support · the customer left: no request appears out of nowhere
+# tests 10
+# pass 10
+# fail 0

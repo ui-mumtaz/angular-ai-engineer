@@ -4,14 +4,14 @@ import type { ToolTrace } from '../tools/answer-with-tools.js';
 /** Where the agent is right now. It is always in exactly one of these. */
 export type Phase = 'planning' | 'thinking' | 'acting' | 'done';
 
-/** Why a run ended. Every run has exactly one, and "answered" is the only one that means: the model was finished. */
-export type StopReason = 'answered' | 'turn_limit' | 'call_limit' | 'time_limit' | 'canceled' | 'cut_off' | 'refused' | 'failed';
+/** Why a run ended. Every run has exactly one. "answered" and "handed_over" mean: the model was finished. */
+export type StopReason = 'answered' | 'handed_over' | 'turn_limit' | 'call_limit' | 'time_limit' | 'canceled' | 'cut_off' | 'refused' | 'failed';
 
 /** What can happen in a run. Plain data: an event can be printed, tested, and later saved. */
 export type AgentEvent =
   | { type: 'planned'; plan: string[]; usage?: Usage }
   | { type: 'asked'; calls: ToolCall[]; items: unknown[]; usage?: Usage }
-  | { type: 'observed'; results: ToolResult[]; trace: ToolTrace[] }
+  | { type: 'observed'; results: ToolResult[]; trace: ToolTrace[]; handover?: string }
   | { type: 'ended'; stop: StopReason; text: string; usage?: Usage };
 
 /** Everything that we know about one run. No functions and no connections in here. */
@@ -27,6 +27,8 @@ export interface AgentState {
   trace: ToolTrace[];
   usage: Usage;
   text: string;
+  /** The number of the request that a person will look at. */
+  handover?: string;
   stop?: StopReason;
 }
 
@@ -50,7 +52,7 @@ export function transition(s: AgentState, e: AgentEvent): AgentState {
     case 'asked': return { ...s, ...paid, phase: 'acting', pending: { calls: e.calls, items: e.items } };
     case 'observed': {
       const { pending, ...rest } = s;
-      return { ...rest, phase: 'thinking', steps: [...s.steps, { items: pending!.items, results: e.results }], trace: [...s.trace, ...e.trace] };
+      return { ...rest, phase: 'thinking', steps: [...s.steps, { items: pending!.items, results: e.results }], trace: [...s.trace, ...e.trace], ...(e.handover && { handover: e.handover }) };
     }
     case 'ended': return { ...s, ...paid, phase: 'done', stop: e.stop, text: e.text };
   }

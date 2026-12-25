@@ -1,0 +1,25 @@
+# 2026-12-25, gpt-6-luna and text-embedding-3-small live, Claude simulated with the real SDK and a fake network
+$ npm run l20 -- both
+--- OpenAI (live)
+anna: Please refund order ORD-1042. I ordered the seats by mistake.
+  act      request_refund {"order_id":"ORD-1042","reason":"I ordered the seats by mistake."}
+  observe  {"request_id":"REQ-1","status":"waiting_for_a_person","note":"Nothing is decided and no money was sent."}
+  answer   I’ve sent a refund request for order ORD-1042 because you ordered the seats by mistake. A person will review it; nothing has been decided and no money has been sent yet.
+  status   Request REQ-1 is waiting for a person. Nothing is decided yet.
+  end      handed_over, 2 model calls
+  the person sees  {"id":"REQ-1","kind":"refund","customerId":"cus_a","userId":"anna","summary":"I ordered the seats by mistake.","facts":{"id":"ORD-1042","item":"5 extra seats","status":"processing","total":"60.00 USD","date":"2026-12-22","days_ago":3,"limit_days":14}}
+
+--- Claude (simulated answers, real SDK)
+anna: Please refund order ORD-1042. I ordered the seats by mistake.
+  act      get_order {"order_id":"ORD-1042"}
+  act      search_help {"question":"refund time limit"}
+  observe  {"id":"ORD-1042","item":"5 extra seats","status":"processing","total":"60.00 USD","date":"2026-12-22"}
+  observe  {"passages":[{"page":"Refunds","section":"Time limit","text":"A charge can be refunded within 14 days of the payment. Fo…
+  act      request_refund {"order_id":"ORD-1042","reason":"ordered by mistake"}
+  observe  {"request_id":"REQ-1","status":"waiting_for_a_person","note":"Nothing is decided and no money was sent."}
+  answer   I sent your refund request for ORD-1042. A person will look at it.
+  status   Request REQ-1 is waiting for a person. Nothing is decided yet.
+  end      handed_over, 3 model calls
+  the person sees  {"id":"REQ-1","kind":"refund","customerId":"cus_a","userId":"anna","summary":"ordered by mistake","facts":{"id":"ORD-1042","item":"5 extra seats","status":"processing","total":"60.00 USD","date":"2026-12-22","days_ago":3,"limit_days":14}}
+
+last request to Claude: 5 messages, user, assistant, user, assistant, user

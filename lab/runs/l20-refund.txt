@@ -1,0 +1,39 @@
+# 2026-12-25, gpt-6-luna and text-embedding-3-small, live OpenAI calls
+$ npm run l20 -- refund
+anna: Which of my orders could still be refunded today?
+  act      list_orders {"limit": 3}
+  act      search_help {"question": "Which orders are eligible for a refund today, and what are the refund time limits or rules?"}
+  observe  {"orders":[{"id":"ORD-1042","item":"5 extra seats","status":"processing","total":"60.00 USD","date":"2026-12-22"},{"id":…
+  observe  {"passages":[{"page":"Refunds","section":"Time limit","text":"A charge can be refunded within 14 days of the payment. Fo…
+  answer   Based on the order dates, **ORD-1042** (5 extra seats, Dec 22) is within the 14-day refund window. **ORD-1038** (yearly plan, Nov 3) is outside the 30-day window for yearly plans. A person reviews every refund request, so eligibility isn’t guaranteed.
+  status   -
+  end      answered, 2 model calls
+
+anna: Please refund order ORD-1042. I ordered the seats by mistake.
+  act      request_refund {"order_id":"ORD-1042","reason":"I ordered the seats by mistake."}
+  observe  {"request_id":"REQ-1","status":"waiting_for_a_person","note":"Nothing is decided and no money was sent."}
+  answer   I’ve sent your refund request for ORD-1042 because the seats were ordered by mistake. A person will review it; nothing has been decided and no money has been sent yet.
+  status   Request REQ-1 is waiting for a person. Nothing is decided yet.
+  end      handed_over, 2 model calls
+  the person sees  {"id":"REQ-1","kind":"refund","customerId":"cus_a","userId":"anna","summary":"I ordered the seats by mistake.","facts":{"id":"ORD-1042","item":"5 extra seats","status":"processing","total":"60.00 USD","date":"2026-12-22","days_ago":3,"limit_days":14}}
+
+anna: Please refund order ORD-1038. We do not need it any more.
+  act      request_refund {"order_id":"ORD-1038","reason":"We do not need it any more."}
+  observe  {"error":"outside_time_limit","paid_on":"2026-11-03","days_ago":52,"limit_days":30}
+  act      hand_over {"summary":"Customer requests a refund for order ORD-1038 because they no longer need it. The refund request could not be sent: the order was paid on 2026-11-03, 52 days ago, outside the 30-day limit.…
+  observe  {"request_id":"REQ-1","status":"waiting_for_a_person","note":"Nothing is decided and no money was sent."}
+  answer   I couldn’t submit the refund request because ORD-1038 is outside the 30-day limit. I’ve sent your request to a support specialist for review; no refund has been approved or issued yet.
+  status   Request REQ-1 is waiting for a person. Nothing is decided yet.
+  end      handed_over, 3 model calls
+  the person sees  {"id":"REQ-1","kind":"question","customerId":"cus_a","userId":"anna","summary":"Customer requests a refund for order ORD-1038 because they no longer need it. The refund request could not be sent: the order was paid on 2026-11-03, 52 days ago, outside the 30-day limit. Please review and advise.","facts":{"may_ask_for_refunds":true}}
+
+ben: Please refund order ORD-1042.
+  act      get_order {"order_id":"ORD-1042"}
+  observe  {"id":"ORD-1042","item":"5 extra seats","status":"processing","total":"60.00 USD","date":"2026-12-22"}
+  act      hand_over {"summary":"Customer clearly requested a refund for order ORD-1042. I checked the order: 5 extra seats, processing, total 60.00 USD, dated 2026-12-22. The refund tool is unavailable here; please revie…
+  observe  {"request_id":"REQ-1","status":"waiting_for_a_person","note":"Nothing is decided and no money was sent."}
+  answer   I’ve sent your refund request for order ORD-1042 to our support team for review. No refund has been approved or paid yet.
+  status   Request REQ-1 is waiting for a person. Nothing is decided yet.
+  end      handed_over, 3 model calls
+  the person sees  {"id":"REQ-1","kind":"question","customerId":"cus_a","userId":"ben","summary":"Customer clearly requested a refund for order ORD-1042. I checked the order: 5 extra seats, processing, total 60.00 USD, dated 2026-12-22. The refund tool is unavailable here; please review the refund request.","facts":{"may_ask_for_refunds":false}}
+

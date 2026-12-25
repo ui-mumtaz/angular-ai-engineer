@@ -1,0 +1,14 @@
+# 2026-12-25, simulated model, no key
+$ npm run l20 -- stuck
+anna: Something is wrong with my last order.
+  act      list_orders {"limit":3}
+  observe  {"orders":[{"id":"ORD-1042","item":"5 extra seats","status":"processing","total":"60.00 USD","date":"2026-12-22"},{"id":…
+  act      list_orders {"limit":3}
+  observe  {"orders":[{"id":"ORD-1042","item":"5 extra seats","status":"processing","total":"60.00 USD","date":"2026-12-22"},{"id":…
+  act      list_orders {"limit":3}
+  observe  {"orders":[{"id":"ORD-1042","item":"5 extra seats","status":"processing","total":"60.00 USD","date":"2026-12-22"},{"id":…
+  answer   I could not solve this on my own, so I sent it to our support team.
+  status   Request REQ-1 is waiting for a person. Nothing is decided yet.
+  end      turn_limit, 4 model calls
+  the person sees  {"id":"REQ-1","kind":"question","customerId":"cus_a","userId":"anna","summary":"Something is wrong with my last order.","facts":{"stopped":"turn_limit","tools":["list_orders: ok","list_orders: ok","list_orders: ok"]}}
+

@@ -19,6 +19,8 @@ export interface AgentSpec {
   instructions: string;
   tools: readonly Tool[];
   limits?: Partial<Limits>;
+  /** Looks at the output of a call that worked: did it create a request for a person? Then this is its number. */
+  handover?(output: unknown): string | undefined;
   /** One extra model call at the start. Measure it: a short job doesn't get better from it. */
   plan?: boolean;
 }
@@ -63,7 +65,7 @@ export async function runAgent(provider: AgentProvider, spec: AgentSpec, who: Wh
       const turn = await provider.toolTurn({ instructions: spec.instructions, messages: messagesOf(s), tools, steps: s.steps, mayCall: !limit, maxOutputTokens: limits.maxOutputTokens }, signal);
       const usage = turn.usage ?? { inputTokens: 0, outputTokens: 0 };
       if (turn.finish !== 'complete') return { type: 'ended', stop: turn.finish === 'blocked' ? 'refused' : 'cut_off', text: turn.text, usage };
-      if (!turn.calls.length || limit) return { type: 'ended', stop: limit ?? 'answered', text: turn.text, usage };
+      if (!turn.calls.length || limit) return { type: 'ended', stop: s.handover ? 'handed_over' : limit ?? 'answered', text: turn.text, usage };
       return { type: 'asked', calls: turn.calls, items: turn.items, usage };
     }
     const room = limits.calls - s.trace.length;
@@ -72,7 +74,8 @@ export async function runAgent(provider: AgentProvider, spec: AgentSpec, who: Wh
       const r = i < room ? await runTool(spec.tools, call, ctx, limits.toolMs) : { outcome: 'over_limit' as const, result: { id: call.id, output: '{"error":"over_limit"}', failed: true } };
       return { result: r.result, trace: { name: call.name, outcome: r.outcome, ms: Math.round(performance.now() - started) } };
     }));
-    return { type: 'observed', results: done.map((d) => d.result), trace: done.map((d) => d.trace) };
+    const handover = done.filter((d) => d.trace.outcome === 'ok').map((d) => spec.handover?.(JSON.parse(d.result.output))).find(Boolean);
+    return { type: 'observed', results: done.map((d) => d.result), trace: done.map((d) => d.trace), ...(handover && { handover }) };
   };
 
   while (state.phase !== 'done') {
