@@ -1,0 +1,2 @@
+gpt-4o-mini-tts  stops on 2027-01-06   2655 ms, 100844 bytes   heard: Can you cancel my plan?
+gpt-4o-mini-tts  stops on 2027-01-06   1477 ms, 321644 bytes   heard: A charge can be refunded within 14 days of the payment. For yearly plans, the limit is 30 days.

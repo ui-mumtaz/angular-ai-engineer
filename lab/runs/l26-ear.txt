@@ -1,0 +1,9 @@
+screen
+**How to export**
+- Open [Settings](https://example.com/settings)
+- Choose *Data*
+
+More: https://example.com/help/export?lang=en#start
+
+ear
+How to export. Open Settings. Choose Data. More: the link on your screen

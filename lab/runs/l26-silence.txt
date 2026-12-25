@@ -1,0 +1,6 @@
+silence      no hints  ""  languages []
+silence      hints     ""  languages []
+quiet noise  no hints  ""  languages []
+quiet noise  hints     ""  languages []
+loud noise   no hints  ""  languages []
+loud noise   hints     ""  languages []

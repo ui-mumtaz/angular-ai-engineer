@@ -1,0 +1,12 @@
+yearly  no hints    966 ms  How long can I get a refund for a yearly plan?
+yearly  hints       716 ms  How long can I get a refund for a yearly plan?
+seats   no hints    638 ms  I need 15 seats, not 50.
+seats   hints       616 ms  I need 15 seats, not 50.
+dont    no hints    550 ms  Please don't cancel my plan.
+dont    hints       663 ms  Please don't cancel my plan.
+codes   no hints    850 ms  My order is O R D one zero four two, and I see the error E three zero eight six.
+codes   hints       651 ms  My order is O R D one zero four two, and I see the error E three zero eight six.
+other   no hints   1943 ms  My order is O R D one zero three eight.
+other   hints       640 ms  My order is O R D one zero three eight.
+names   no hints    615 ms  Does Zemtrada Sync work with Kivo boards?
+names   hints       752 ms  Does Zentrada Sync work with Kivo Boards?

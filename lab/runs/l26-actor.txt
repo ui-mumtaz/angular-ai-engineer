@@ -1,0 +1,8 @@
+friendly instruction  try 1  same words: false  6.8 s   "You’d like to cancel your plan, right? I can help you think through what to do next, but I can’t directly process cancellations myself."
+friendly instruction  try 2  same words: true   1.6 s   "Can you cancel my plan?"
+friendly instruction  try 3  same words: true   1.6 s   "Can you cancel my plan?"
+our instruction       try 1  same words: true   1.7 s   "Can you cancel my plan?"
+our instruction       try 2  same words: true   1.9 s   "Can you cancel my plan?"
+our instruction       try 3  same words: true   1.9 s   "Can you cancel my plan?"
+
+about 0.0074 USD

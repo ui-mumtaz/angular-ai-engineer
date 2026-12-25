@@ -1,0 +1,9 @@
+yearly   2.7 s  How long can I get a refund for a yearly plan?
+seats    2.8 s  I need fifteen seats, not fifty.
+dont     1.6 s  Please don't cancel my plan.
+codes: not the same words, skipped: "My order is O R D dash 1042, and I see the error E3086."
+names    3.4 s  Does Zentrada Sync work with Kivo Boards?
+german   2.5 s  Wie lange kann ich mein Geld zurückbekommen?
+hindi    2.6 s  मुझे अपना पैसा वापस कब मिलेगा?
+
+about 0.0103 USD

@@ -1,0 +1,9 @@
+button    Speak
+recording Stop recording | We are listening.
+text box  How long can I get a refund for a yearly plan? | Please check the text, and then send it.
+messages  0 (nothing was sent yet)
+answer    Refund windows for yearly plans vary by product and region. Check your plan’s refund policy or share which service you mean, and I can help find the exact window.
+voice     Stop the voice | playing, length 9.2 s
+ended     Listen (AI voice)
+POST /api/voice/transcribe  audio/webm;codecs=opus 13950 bytes, status 200, 959 ms, answer 57 bytes
+POST /api/voice/speak  json 173 bytes, status 200, 3364 ms, answer 439244 bytes

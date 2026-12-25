@@ -1,0 +1,6 @@
+german  no hints      Wie lange kann ich mein Geld zurückbekommen?   ["de"]
+german  only English  Wie lange kann ich mein Geld zurückbekommen?   ["en"]
+german  all three     Wie lange kann ich mein Geld zurückbekommen?   ["en"]
+hindi   no hints      मुझे अपना पैसा वापस कब मिलेगा?   ["hi"]
+hindi   only English  मुझे अपना पैसा वापस कब मिलेगा?   ["en"]
+hindi   all three     मुझे अपना पैसा वापस कब मिलेगा?   ["en"]

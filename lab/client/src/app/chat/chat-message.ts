@@ -1,8 +1,10 @@
 import { Component, computed, input, output } from '@angular/core';
+import { ListenButton } from '../voice/listen-button';
 import { Message, canRetry } from './message';
 
 @Component({
   selector: 'app-chat-message',
+  imports: [ListenButton],
   template: `
     @let m = message();
     <h3>{{ m.role === 'user' ? 'You' : 'Assistant' }}</h3>
@@ -12,6 +14,7 @@ import { Message, canRetry } from './message';
       @if (m.state === 'writing') { <span class="caret" aria-hidden="true">▍</span> }
       @if (m.note) { <p class="note">{{ m.note }}</p> }
       @if (m.trimmed) { <p class="hint">This conversation is long. The assistant no longer sees its oldest messages.</p> }
+      @if (m.state === 'complete') { <app-listen-button [text]="m.text" /> }
       @if (last() && retryable()) { <button type="button" (click)="retry.emit()">Try again</button> }
     }
   `,

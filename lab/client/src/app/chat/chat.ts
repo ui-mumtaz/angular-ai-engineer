@@ -1,10 +1,11 @@
 import { Component, ElementRef, afterRenderEffect, computed, inject, signal, viewChild } from '@angular/core';
 import { ChatMessageView } from './chat-message';
+import { VoiceButton } from '../voice/voice-button';
 import { ChatStore } from './chat.store';
 
 @Component({
   selector: 'app-chat',
-  imports: [ChatMessageView],
+  imports: [ChatMessageView, VoiceButton],
   providers: [ChatStore],
   template: `
     <div class="row top"><h2 id="chat-title">Assistant</h2><button type="button" class="new" (click)="clear()">New chat</button></div>
@@ -22,6 +23,7 @@ import { ChatStore } from './chat.store';
       <div class="row">
         <button type="submit" [attr.aria-disabled]="store.busy() || !draft().trim() || tooLong()">Send</button>
         <button type="button" class="stop" [attr.aria-disabled]="!store.busy()" (click)="store.stop()">Stop</button>
+        <app-voice-button (text)="heard($event)" />
         <small id="keys">Enter sends, Shift+Enter makes a new line, Escape stops.</small>
       </div>
     </form>
@@ -63,6 +65,12 @@ export class Chat {
     this.follow = true;
     this.draft.set('');
     this.store.send(text);
+  }
+
+  /** Spoken words land in the box, after what is already there. The customer reads them, and then decides. */
+  protected heard(text: string) {
+    this.draft.update((d) => (d.trim() ? `${d.trim()} ${text}` : text));
+    this.box().nativeElement.focus();
   }
 
   /** The button disappears after the click, so we move the focus before it can get lost. */

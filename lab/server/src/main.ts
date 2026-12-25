@@ -4,6 +4,9 @@ import { createApp } from './http/app.js';
 import { startKnowledge } from './knowledge/start.js';
 import { findUser } from './tools/who.js';
 import { visionRouter } from './vision/vision.router.js';
+import { RealtimeSpeaker, openAiLine } from './voice/speak.js';
+import { OpenAiTranscriber, VOICE_HINTS } from './voice/transcribe.js';
+import { voiceRouter } from './voice/voice.router.js';
 
 let config;
 try {
@@ -18,6 +21,7 @@ const provider = selectProvider(config);
 console.log('[config]', JSON.stringify(describeConfig(config)));
 const app = createApp(provider, describeConfig(config), undefined, config.SUPPORT_ANSWER_PROMPT, await startKnowledge(config, provider));
 app.use('/api/vision', visionRouter(provider, demoUser));
+if (config.OPENAI_API_KEY) app.use('/api/voice', voiceRouter(new OpenAiTranscriber(config.OPENAI_API_KEY.reveal(), VOICE_HINTS), new RealtimeSpeaker(openAiLine(config.OPENAI_API_KEY.reveal()))));
 app.listen(config.PORT, () => {
   console.log(`API on http://localhost:${config.PORT}  provider=${provider.name}  model=${provider.model}`);
 });

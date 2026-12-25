@@ -1,0 +1,10 @@
+yearly   2.8 s  How long can I get a refund for a yearly plan?
+seats    2.9 s  I need fifteen seats, not fifty.
+dont     2.3 s  Please don't cancel my plan.
+codes    9.2 s  My order is O R D 1 0 4 2, and I see the error E 3 0 8 6.
+names    3.4 s  Does Zentrada Sync work with Kivo Boards?
+german   2.5 s  Wie lange kann ich mein Geld zurückbekommen?
+hindi    2.4 s  मुझे अपना पैसा वापस कब मिलेगा?
+
+about 0.0115 USD
+other    4.3 s  My order is O R D 1 0 3 8.
