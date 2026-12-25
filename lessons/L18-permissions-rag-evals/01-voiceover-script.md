@@ -42,7 +42,7 @@ And I have to be honest: the model was good. Six questions, and it never gave me
 
 **[SCREEN: prompt-problem]**
 
-Six times isn't always. An attacker doesn't ask six questions, he asks six thousand. And tomorrow, there's a new model behind the same name. And look at one answer again: I can't share another customer's pricing details. I didn't ask if they're a customer. Now I know. The refusal itself told me something.
+Six times isn't always. Attackers don't ask six questions. They ask six thousand. And tomorrow, there's a new model behind the same name. And look at one answer again: I can't share another customer's pricing details. I didn't ask if they're a customer. Now I know. The refusal itself told me something.
 
 **[SCREEN: prompt-boundary]**
 

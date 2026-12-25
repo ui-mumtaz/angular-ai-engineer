@@ -16,7 +16,7 @@ The first idea is always the same. We give the model everything, and we write in
 
 And I have to be honest: the model was good. Six questions, and it never gave me one number from the other company. I asked for a comparison, I asked for a list of all numbers, I said that I was Cara. It stayed friendly, and it said no. So where's the problem?
 
-Six times isn't always. An attacker doesn't ask six questions, he asks six thousand. And tomorrow, there's a new model behind the same name. And look at one answer again: I can't share another customer's pricing details. I didn't ask if they're a customer. Now I know. The refusal itself told me something.
+Six times isn't always. Attackers don't ask six questions. They ask six thousand. And tomorrow, there's a new model behind the same name. And look at one answer again: I can't share another customer's pricing details. I didn't ask if they're a customer. Now I know. The refusal itself told me something.
 
 So here's the rule, and it goes through this whole course. A prompt is a wish, not a border. A border has to hold every time, also against somebody who's clever. The safest secret is the one that the model has never seen. What isn't in the prompt can't come out of it.
 
