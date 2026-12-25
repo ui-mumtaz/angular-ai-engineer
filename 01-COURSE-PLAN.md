@@ -72,10 +72,10 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 | 12 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE12-*.mp4 |
 | 13 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE13-*.mp4 |
 | 14 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE14-*.mp4 |
-| 15 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at 3e5ab02; scenes, notes and package built; waiting for the voice recording |
-| 16 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at c3ab67f; reading text sent 2026-12-25, waiting for the recording |
-| 17 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at ff0480b; reading text sent 2026-12-25, waiting for the recording |
-| 18 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at dec757c; reading text sent 2026-12-25, waiting for the recording |
+| 15 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☐ | ☐ | lab at 3e5ab02; voice recorded and checked, slides timed, rendering |
+| 16 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☐ | ☐ | lab at c3ab67f; voice recorded and checked, slides timed, render queued |
+| 17 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at ff0480b; voice recorded, word check pending; slides drafted |
+| 18 | ☑ | ☑ | ☑ | ☐ | ☐ | ☑ | ☐ | ☐ | lab at dec757c; voice recorded, word check pending; slides drafted |
 | 19 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 9bd2900; reading text sent 2026-12-25, waiting for the recording |
 | 20 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 142c580; reading text sent 2026-12-25, waiting for the recording |
 | 21 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 92b2f4f; reading text sent 2026-12-25, waiting for the recording |
