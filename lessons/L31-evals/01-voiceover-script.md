@@ -158,7 +158,7 @@ The second idea: the prompt is too long. Our schema explains everything anyway. 
 
 **[SCREEN: candidate-two-honest]**
 
-Maybe a part of it is. But please be careful here. Pass doesn't mean that it's just as good. It means: my 34 cases didn't show a difference. We deleted the rule about instructions inside of a ticket, and I have only one attack in my list. That's not enough to remove a protection. So first, I'd write more cases.
+So were all those rules useless? Maybe some of them. But please be careful here. Pass doesn't mean that it's just as good. It means: my 34 cases didn't show a difference. We deleted the rule about instructions inside of a ticket, and I have only one attack in my list. That's not enough to remove a protection. So first, I'd write more cases.
 
 **[SCREEN: candidate-three]**
 

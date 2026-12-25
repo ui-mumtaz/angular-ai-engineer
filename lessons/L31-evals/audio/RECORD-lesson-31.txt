@@ -74,7 +74,7 @@ These two have names, and you'll hear them in interviews. Recall means: of all r
 
 The second idea: the prompt is too long. Our schema explains everything anyway. So we delete all the rules, and only one sentence is left. I was sure that this one fails. But no. It passed! Refunds, 99 percent. The same priority as before. And it needs fewer tokens.
 
-Maybe a part of it is. But please be careful here. Pass doesn't mean that it's just as good. It means: my 34 cases didn't show a difference. We deleted the rule about instructions inside of a ticket, and I have only one attack in my list. That's not enough to remove a protection. So first, I'd write more cases.
+So were all those rules useless? Maybe some of them. But please be careful here. Pass doesn't mean that it's just as good. It means: my 34 cases didn't show a difference. We deleted the rule about instructions inside of a ticket, and I have only one attack in my list. That's not enough to remove a protection. So first, I'd write more cases.
 
 And the third idea is the one that we need. We finally write down what our priorities mean. Urgent: a whole company can't work, or an account was taken over. High: one customer can't work, or loses money by our mistake. And so on. Four lines, and they contain no trick. It's just the rule that was missing.
 
