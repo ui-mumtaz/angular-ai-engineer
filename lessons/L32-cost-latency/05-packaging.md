@@ -1,6 +1,6 @@
 # Packaging — Lesson 32: Cost and latency: know what every answer costs
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE32-Cost-Latency.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE32-Cost-Latency.mp4` (19:28)
 **Thumbnail:** `lessons/L32-cost-latency/thumbnail/AAE32_thumb.png` (1280×720, from `t_l32.html`)
 **Thumbnail text:** "MY CACHE COST 25% MORE" (real run: `lab/runs/l32-cache.txt` (input cost))
 
@@ -33,7 +33,23 @@ What you'll see, from runs on 25 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint dcba501). Start without a key: npm run l32 -- retries
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 The cache that saved nothing
+0:38 Lesson 32: cost and latency
+1:14 A ledger for every call
+3:00 Who used what?
+3:52 A budget, and 10 requests at once
+4:46 Reserve, then call
+6:15 What makes a call slow?
+7:50 Less thinking
+9:07 The cache at the provider
+9:42 Why mine saved nothing
+11:32 A cache for answers
+12:55 Similar isn’t the same
+13:49 Limits and retries
+15:05 A fuse for the provider
+16:39 Tests and limits
+17:14 Mistakes, interview questions, challenge
+18:44 Recap and next: observability
 
 #LLMCost #PromptCaching #OpenAI #Angular #AIEngineering
 
