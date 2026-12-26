@@ -28,7 +28,9 @@ What you'll see, from PulseDesk AI as it was on 26 December 2026:
 • One file that builds the whole application, also in a test
 • Why this answer comes in one piece, and not word by word
 
-⚠️ Honest note: PulseDesk is a demo project for this course. Its customers and payments are invented, and it has never run on the internet.
+⚠️ Honest note: PulseDesk is a demo project for this course. Its customers and payments are invented, and its server has never run on the internet.
+
+🌐 Look at the pages of PulseDesk AI: https://ui-mumtaz.github.io/angular-ai-engineer/ (runs in your browser with prepared answers, without a server or a model)
 
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 62b0799). Start without a key: npm test (in capstone/pulsedesk/server)
 

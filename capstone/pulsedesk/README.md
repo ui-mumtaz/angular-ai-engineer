@@ -3,7 +3,10 @@
 A support desk for a small SaaS company, with an assistant that reads, asks and prepares, and with people who decide.
 It is the final project of the course **Angular AI Engineer** (lessons 34 to 36). It was started new on 26 December 2026 from the code of lessons 1 to 33.
 
-**It is a demo project.** The customers are invented, the payments are invented (`DemoPayments`), and it has never run on the public internet.
+**It is a demo project.** The customers are invented, the payments are invented (`DemoPayments`), and the server has never run on the public internet.
+
+**Look at the pages online:** https://ui-mumtaz.github.io/angular-ai-engineer/
+That demo has no server, no database and no model. The same Angular app runs with `client/src/demo`, which answers inside your browser, with invented data. So it shows the pages and the steps, and not the quality of the AI or the security of the server. The normal build knows nothing about it. `.github/workflows/pulsedesk-demo.yml` publishes it.
 
 ## What it does
 | Who | What |
@@ -51,7 +54,7 @@ The demo users are in `server/db/seed/demo-accounts.ts`. Never load them into a 
 |---|---|---|
 | `npm test` | 27 tests | nothing |
 | `npm run test:db` | 24 tests of the whole application, with a scripted model | the database |
-| `npm test` in `client/` | 26 tests of the pages | nothing |
+| `npm test` in `client/` | 31 tests: 26 of the pages, 5 of the online demo | nothing |
 | `npm run audit:app` | attacks the application on this computer | the database |
 | `npm run switch` | the first provider is down, the second one answers (both networks are simulated) | the database |
 | `npm run follow` | one question on its way through all layers, and the same data over MCP | your key, less than 0.001 USD |

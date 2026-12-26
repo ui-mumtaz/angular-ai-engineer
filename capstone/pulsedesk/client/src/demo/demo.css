@@ -1,0 +1,7 @@
+.demo-bar { padding:12px 24px; border-bottom:1px solid var(--warn); font-size:14px; }
+.demo-bar p { margin:0 0 8px; color:var(--warn); }
+.demo-bar div { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.demo-bar button { padding:4px 10px; font-size:14px; }
+/* No password field on a public page: somebody could type a real password. */
+app-sign-in form { display:none !important; }
+app-sign-in::after { content:'Choose a person at the top of the page. This demo needs no password.'; }

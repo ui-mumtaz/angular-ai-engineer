@@ -10,7 +10,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | `research/` | Dated technology verification notes and reference-video notes |
 | `lab/` | Course lab: Node + Express backend (OpenAI primary, Claude secondary) and Angular 22 client. See `lab/README.md` |
 | `lessons/` | Per-lesson scripts, scene sources, thumbnails, packaging |
-| `capstone/pulsedesk/` | PulseDesk AI, the final project of lessons 34 to 36. See its `README.md` |
+| `capstone/pulsedesk/` | PulseDesk AI, the final project of lessons 34 to 36. See its `README.md`, or [look at the pages online](https://ui-mumtaz.github.io/angular-ai-engineer/) (invented data, no server, no model) |
 
 ## Lessons
 | # | Lesson | Folder | Code checkpoint | Status |

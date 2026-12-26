@@ -1,0 +1,39 @@
+# The online demo of PulseDesk AI: https://ui-mumtaz.github.io/angular-ai-engineer/
+# Pages serves only files. So this build has no server, no database, no key and no model: src/demo answers inside the browser.
+name: pulsedesk demo
+on:
+  push:
+    branches: [main]
+    paths: [capstone/pulsedesk/client/**, capstone/pulsedesk/knowledge/**, .github/workflows/pulsedesk-demo.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run: { working-directory: capstone/pulsedesk/client }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: capstone/pulsedesk/client/package-lock.json }
+      - run: npm ci
+      - run: npx ng test
+      - run: npx ng build --configuration production,demo --output-path dist/demo
+      - run: cp dist/demo/browser/index.html dist/demo/browser/404.html # deep links go to the app, too
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: capstone/pulsedesk/client/dist/demo/browser }
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -33,5 +33,5 @@ export class Auth {
     this.reload();
     return '';
   }
-  reload() { location.assign('/sign-in'); }
+  reload() { location.assign(new URL('sign-in', document.baseURI)); /* the app may live in a folder */ }
 }
