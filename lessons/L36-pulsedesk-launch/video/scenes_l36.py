@@ -2,6 +2,7 @@
 # Runs: capstone/pulsedesk/runs/ (2026-12-26): audit (scripted model), eval-*, cost, check-* (live). Code: commit 62b0799 (trimmed).
 exec(open("common.py", encoding="utf-8").read())
 LEAD = {  # large heading while the first item is still to come
+ "check-wrong": "Then my own check was wrong", "audit-model-result": "What gets through?",
     "cold-quotes": "The application was finished",
     "audit-doors": "First, the doors",
     "audit-cara": "Third: Cara",
@@ -69,7 +70,7 @@ SL("start-small", "Don’t open the door for everybody", [("Your own team", "", 
 CR("portfolio-title", "Let’s talk about you now", V, [("A project that can do more than most demos", "", G, "✓", "You've got a project"), ("Five minutes: how do you show it?", "", AM, "5", "How do you show"), ("Most people show the chat first", "look, it answers!", C, "…", "Most people show the"), ("What makes you interesting? Not that", "", R, "✗", "That's not what makes")])
 CR("portfolio-show", "Show what happens when something goes wrong", G, [("Turn off the provider, and ask a question", "", R, "1", "Turn off the provider"), ("Sign in as Ben, and try to get a refund", "", AM, "2", "Or sign in as"), ("Open the table with the 29 doors", "", C, "3", "Or open the table")])
 SL("portfolio-readme", "Your read me file is your first interview", [("What is it, in one sentence?", "", C, "What is it in"), ("What can it do, and for whom?", "", V, "What can it do"), ("Which rules can't be broken?", "", R, "Which rules can't be"), ("How do I start it?", "", AM, "How do I start"), ("What do the numbers say, and what's missing?", "", G, "What do the numbers")], V)
-T2("portfolio-numbers", "Only numbers that you can prove", AM, [("“my assistant is very accurate”", "20 questions, three tries each, and here's the file", "my assistant is very"), ("“it saves 80 percent of the costs”", "only if you've measured that", "it saves 80 percent"), ("one wrong number", "nobody believes the other ones", "One wrong number and")])
+CR("portfolio-numbers", "Only numbers that you can prove", AM, [("“My assistant is very accurate”", "better: 20 questions, three tries each, and here's the file", C, "1", "my assistant is very"), ("“It saves 80 percent of the costs”", "only if you've measured that", AM, "2", "it saves 80 percent"), ("One wrong number", "and nobody believes the other ones", R, "✗", "One wrong number and")])
 CR("portfolio-honest", "Say what’s not yours", C, [("This project comes from a course: say that", "", C, "1", "This project comes from"), ("Then show what you've changed", "a challenge, or your own feature", V, "2", "Then show what you've"), ("One part that you've understood", "is worth more than 10 that you've copied", G, "✓", "In an interview one")])
 CR("portfolio-story", "Have a story ready: what went wrong?", V, [("The lock that was open after a crash", "", R, "1", "The lock that was"), ("The test that was wrong, and not the program", "", AM, "2", "The test that was"), ("The two quotation marks", "", C, "3", "The two quotation marks"), ("Four sentences: saw, why, changed, proved", "", G, "4", "Tell it in four")])
 CR("course-look-back", "Let’s look back for a moment", V, [("Lesson 1: one small server, one question", "", C, "1", "In lesson 1 we"), ("Forms, streaming, tools, a search with proof", "", V, "2", "Then came forms that"), ("Agents with limits, MCP, pictures and voice", "", AM, "3", "Then agents with limits"), ("Safe, cheap, and visible", "", G, "4", "And then everything that")])
@@ -85,7 +86,7 @@ SL("recap", "Recap", [("Attack your own application first", "write down what's s
 
 def LAST():
     bi, d = S("next")
-    body = (f'<div style="text-align:center;align-self:center"><div class="kicker" id="nx-k" style="color:{V}">Angular AI Engineer · 36 lessons</div><div id="nx-h" class="h1" style="font-size:112px;margin-top:20px;line-height:1.1">Now build something of your own</div>'
+    body = (f'<div style="text-align:center;align-self:center"><div class="kicker" id="nx-k" style="color:{V}">Angular AI Engineer · 36 lessons</div><div id="nx-h" class="h1" style="font-size:112px;margin-top:20px;line-height:1.1">Build something of your own</div>'
             '<div id="nx-s" class="body" style="font-size:38px;margin-top:22px">start with one sentence about what the model may do</div></div>')
     plain(bi, d, "next", body, rv("#nx-k", 0.3) + flip("#nx-h", A(bi, "Now build something of", 1.5)) + rv("#nx-s", A(bi, "And start with one", 4)))
 
