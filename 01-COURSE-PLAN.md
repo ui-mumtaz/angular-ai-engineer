@@ -81,7 +81,7 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 | 21 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE21-*.mp4 |
 | 22 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE22-*.mp4 |
 | 23 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE23-*.mp4 |
-| 24 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at 359614a; voice recorded 2026-12-25, word check passed, render queued |
+| 24 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE24-*.mp4 |
 | 25 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at 1e71657; voice recorded 2026-12-25, word check passed, render queued |
 | 26 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 1bcff15; voice recorded 2026-12-26, slides and package written |
 | 27 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 7c416a9; voice recorded 2026-12-26, slides and package written |

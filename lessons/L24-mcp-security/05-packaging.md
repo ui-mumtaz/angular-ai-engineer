@@ -1,6 +1,6 @@
 # Packaging — Lesson 24: MCP security: tokens, approved tools, and a stranger's server
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE24-MCP-Security.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE24-MCP-Security.mp4` (19:34)
 **Thumbnail:** `lessons/L24-mcp-security/thumbnail/AAE24_thumb.png` (1280×720, from `t_l24.html`)
 **Thumbnail text:** "THIS TOOL TOOK EVERY ORDER" (real run with our own test server and demo data: `lab/runs/l24-poison.txt`)
 
@@ -33,7 +33,23 @@ What you'll see, from runs on 25 December 2026 with demo data. The stranger's se
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 359614a). Start without a key: npm run l24 -- tokens
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 A harmless question
+0:33 Lesson 24: MCP security
+1:08 Two sides, one boundary
+1:43 A token for our server
+2:52 Six knocks at the door
+3:49 Rights of the user and of the token
+4:39 A web page at your door
+5:11 Tool poisoning, live
+6:53 Approve tools, compare fingerprints
+8:38 Two tools, one name
+9:33 A remote tool like our own
+11:16 The worst that can come back
+13:38 A local server sees your keys
+14:50 One request, two logs
+15:39 All together, live
+17:25 Mistakes, interview questions, challenge
+18:52 Recap and next: pictures
 
 #MCP #AISecurity #ToolPoisoning #TypeScript #AIEngineering
 
