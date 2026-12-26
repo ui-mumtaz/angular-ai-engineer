@@ -1,6 +1,6 @@
 # Packaging — Lesson 23: Our own MCP server in TypeScript
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE23-MCP-Server.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE23-MCP-Server.mp4` (19:01)
 **Thumbnail:** `lessons/L23-mcp-server/thumbnail/AAE23_thumb.png` (1280×720, from `t_l23.html`)
 **Thumbnail text:** "ONE LOG LINE BROKE IT" (real run: `lab/runs/l23-stdout.txt` (the card is redrawn))
 
@@ -32,7 +32,22 @@ What you'll see, from runs on 25 December 2026, without a model and without a ke
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint e171fd1). Start without a key: npm run l23 -- list
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 The answer that disappeared
+0:32 Lesson 23: our own MCP server
+1:03 A thin layer over our tools
+2:13 The server and its tools
+3:17 Who is asking?
+4:10 The tool that stays out
+5:05 A search with an output schema
+6:13 Help pages as resources
+7:37 Start it as a program
+8:46 Standard output is the cable
+10:10 Four kinds of errors
+12:07 Time limit and audit log
+12:57 Three clients, and the Inspector
+14:26 Tests, versions, limits
+16:48 Mistakes, interview questions, challenge
+18:18 Recap and next: MCP security
 
 #MCP #ModelContextProtocol #TypeScript #NodeJS #AIEngineering
 
