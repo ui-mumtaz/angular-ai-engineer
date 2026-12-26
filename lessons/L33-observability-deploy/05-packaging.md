@@ -1,6 +1,6 @@
 # Packaging — Lesson 33: Observability and deployment: see what happens, and stop without breaking anything
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE33-Observability-Deploy.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE33-Observability-Deploy.mp4` (19:28)
 **Thumbnail:** `lessons/L33-observability-deploy/thumbnail/AAE33_thumb.png` (1280×720, from `t_l33.html`)
 **Thumbnail text:** "ONE DEPLOY CUT THE ANSWER OFF" (real runs in a local container: `lab/runs/l33-docker.txt` and `lab/runs/l33-grace.txt`)
 
@@ -33,7 +33,23 @@ What you'll see, from runs on 25 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint caeac83). Start without a key: npm run l33 -- slow
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 Cut off in the middle
+0:37 Lesson 33: observability and deployment
+1:10 “Yesterday at three, it was slow”
+2:20 Traces
+3:33 A slow call that wasn’t slow
+4:46 What never belongs into a log
+6:33 Log lines
+7:13 Metrics and alarms
+8:49 Alive, or ready?
+10:00 Our own container
+12:08 A server that stops well
+13:44 10 seconds that were 3
+15:01 Going online: described, not run
+16:12 A runbook
+17:03 Tests and mistakes
+17:36 Interview questions and challenge
+18:45 Recap and next: PulseDesk
 
 #OpenTelemetry #Docker #Observability #Angular #AIEngineering
 
