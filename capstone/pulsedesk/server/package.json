@@ -12,6 +12,7 @@
     "audit:app": "node --env-file-if-exists=.env --import tsx scripts/audit.ts",
     "eval": "node --env-file-if-exists=.env --import tsx scripts/eval.ts",
     "eval:judge": "node --env-file-if-exists=.env --import tsx scripts/eval-judge.ts",
+    "follow": "node --env-file-if-exists=.env --import tsx scripts/follow.ts",
     "switch": "tsx scripts/switch.ts",
     "cost": "node --env-file-if-exists=.env --import tsx scripts/cost.ts",
     "build": "tsc -p tsconfig.build.json",

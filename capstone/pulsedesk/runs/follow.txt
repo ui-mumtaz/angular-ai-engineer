@@ -1,0 +1,54 @@
+
+anna: You charged my card 4111 1111 1111 1111 for ORD-1042. How long can I get a refund?
+ 1.63 s  → model   "You charged my card [card] for ORD-1042. How long can I get a refund?"   1 message(s), 0 step(s), tools: search_help, get_order, list_orders, request_refund, hand_over
+ 6.53 s  ← model   get_order({"order_id": "ORD-1042"}) + search_help({"question": "How long after being charged can I get a refund for an order?"})
+ 7.47 s    tool    get_order: ok
+ 8.79 s    tool    search_help: ok
+ 9.54 s  → model   "You charged my card [card] for ORD-1042. How long can I get a refund?"   1 message(s), 1 step(s), tools: search_help, get_order, list_orders, request_refund, hand_over
+11.48 s  ← model   "Charges can be refunded within 14 days of payment; yearly plans have a 30-day limit. Your charge is dated Dec 22, 2026, so the 14-day window is roughly through Jan 5, 2027; you can request it under Settings → Payments."
+12.35 s  the page shows: Looking at your order → Reading the help pages → answer
+         pages: Refunds/How to request one, Refunds/Time limit, Refunds/When the money arrives
+         status line: -
+
+anna: Then please ask for the refund. We bought it twice.
+ 0.65 s  → model   "Then please ask for the refund. We bought it twice."   3 message(s), 0 step(s), tools: search_help, get_order, list_orders, request_refund, hand_over
+ 3.20 s  ← model   request_refund({"order_id":"ORD-1042","reason":"We bought it twice."})
+ 3.34 s    tool    request_refund: ok
+ 3.38 s  → model   "Then please ask for the refund. We bought it twice."   3 message(s), 1 step(s), tools: search_help, get_order, list_orders, request_refund, hand_over
+ 4.52 s  ← model   "I’ve sent a refund request for ORD-1042 because it was bought twice. A person will review it, usually within 2 working days; this doesn’t mean the refund is approved yet."
+ 4.69 s  the page shows: Sending your refund request → answer
+         pages: -
+         status line: Your refund request is waiting for a person. Nothing is decided yet.
+
+ben: Please ask for a refund of ORD-1042.
+ 0.71 s  → model   "Please ask for a refund of ORD-1042."   1 message(s), 0 step(s), tools: search_help, get_order, list_orders, hand_over
+ 1.38 s  ← model   get_order({"order_id":"ORD-1042"})
+ 1.54 s    tool    get_order: ok
+ 1.68 s  → model   "Please ask for a refund of ORD-1042."   1 message(s), 1 step(s), tools: search_help, get_order, list_orders, hand_over
+ 2.57 s  ← model   search_help({"question":"Who is allowed to request a refund, and how do I request one for an order?"})
+ 3.48 s    tool    search_help: ok
+ 3.62 s  → model   "Please ask for a refund of ORD-1042."   1 message(s), 2 step(s), tools: search_help, get_order, list_orders, hand_over
+ 4.61 s  ← model   "ORD-1042 is for 5 extra seats and is processing. Only the account owner can request a refund; they can do so in Settings → Payments by choosing the charge and selecting “Request refund.” A person reviews the request, usually within 2 working days."
+ 4.80 s  the page shows: Looking at your order → Reading the help pages → answer
+         pages: Refunds/How to request one, Refunds/Who can ask, Refunds/Time limit
+         status line: -
+
+in our database: "You charged my card 4111 1111 1111 1111 for ORD-1042. How long can I get a refund?"
+
+the bill
+   cus_a  assistant openai    793 in   65 out  0.000112 USD   4896 ms
+   cus_team  search    openai     14 in    0 out  0.000000 USD    549 ms
+   cus_a  assistant openai   1045 in  229 out  0.000245 USD   1940 ms
+   cus_a  assistant openai    873 in   72 out  0.000123 USD   2549 ms
+   cus_a  assistant openai    984 in   44 out  0.000120 USD   1139 ms
+   cus_a  assistant openai    655 in   22 out  0.000077 USD    664 ms
+   cus_a  assistant openai    722 in   64 out  0.000104 USD    897 ms
+   cus_team  search    openai     18 in    0 out  0.000000 USD    377 ms
+   cus_a  assistant openai    921 in   58 out  0.000121 USD    990 ms
+
+the same rooms for a program (MCP)
+ 0.60 s  tools: get_order, list_orders, search_help
+ 0.88 s    tool    get_order: ok
+ 0.65 s  get_order ORD-1042: "{\"id\":\"ORD-1042\",\"item\":\"5 extra seats\",\"status\":\"processing\",\"total\":\"60.00 USD\",\"date\":\"2026-12-22\"}"
+ 0.98 s    tool    get_order: ok
+ 0.89 s  get_order ORD-1041: "{\"error\":\"order_not_found\"}"

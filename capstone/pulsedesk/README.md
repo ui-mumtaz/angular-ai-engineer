@@ -54,6 +54,7 @@ The demo users are in `server/db/seed/demo-accounts.ts`. Never load them into a 
 | `npm test` in `client/` | 26 tests of the pages | nothing |
 | `npm run audit:app` | attacks the application on this computer | the database |
 | `npm run switch` | the first provider is down, the second one answers (both networks are simulated) | the database |
+| `npm run follow` | one question on its way through all layers, and the same data over MCP | your key, less than 0.001 USD |
 | `npm run eval -- assistant` | 20 questions, 3 times each, with a gate | your key, about 0.014 USD |
 | `npm run eval -- triage` / `knowledge` | the same for sorting tickets and for quoted answers | your key, less than 0.01 USD |
 | `npm run cost` | asks 18 questions and prints the bill | your key, about 0.01 USD |

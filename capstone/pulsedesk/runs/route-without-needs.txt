@@ -1,0 +1,2 @@
+src/zz-proof.ts(2,32): error TS2345: Argument of type '{ method: "GET"; path: string; handle(): Promise<never[]>; }' is not assignable to parameter of type 'Omit<Route, "params" | "body" | "handle"> & { params?: ZodType<Record<string, never>, unknown, $ZodTypeInternals<Record<string, never>, unknown>> | undefined; body?: ZodType<...> | undefined; handle(x: Asked<...>): Promise<...>; }'.
+  Property 'needs' is missing in type '{ method: "GET"; path: string; handle(): Promise<never[]>; }' but required in type 'Omit<Route, "params" | "body" | "handle">'.

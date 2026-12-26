@@ -91,7 +91,9 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 | 31 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 5c79f83; voice recorded 2026-12-26, slides and package written |
 | 32 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at dcba501; voice recorded 2026-12-26, slides and package written |
 | 33 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at caeac83; voice recorded 2026-12-26, slides and package written |
-| 34–36 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | blocked: PulseDesk repo |
+| 34 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | `capstone/pulsedesk`; script and reading text ready 2026-12-26, waiting for the recording |
+| 35 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | `capstone/pulsedesk`; script and reading text ready 2026-12-26, waiting for the recording |
+| 36 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | `capstone/pulsedesk`; script and reading text ready 2026-12-26, waiting for the recording |
 
 ### Decisions log
 - 2026-12-20: the course lab is the build vehicle for L1–33, and PulseDesk is used for L34–36 (ADR-0001).
