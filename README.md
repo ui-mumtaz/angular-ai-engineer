@@ -40,7 +40,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 22 | MCP from the inside: hosts, clients, servers | `lessons/L22-mcp-architecture/` | `cb47bc8` | video done |
 | 23 | Build our own MCP server in TypeScript | `lessons/L23-mcp-server/` | `e171fd1` | video done |
 | 24 | Connect to MCP servers safely | `lessons/L24-mcp-security/` | `359614a` | video done |
-| 25 | Image understanding: from a screenshot to a checked ticket | `lessons/L25-image-understanding/` | `1e71657` | code and script done, video in production |
+| 25 | Image understanding: from a screenshot to a checked ticket | `lessons/L25-image-understanding/` | `1e71657` | video done |
 | 26 | Voice: ask by speaking, listen to the answer | `lessons/L26-voice/` | `1bcff15` | code and script done, in production |
 | 27 | Scanned documents, and a conversation about them | `lessons/L27-multimodal-documents/` | `7c416a9` | code and script done, in production |
 | 28 | Prompt injection and data leaks | `lessons/L28-prompt-injection/` | `b30fc1b` | code and script done, in production |

@@ -1,6 +1,6 @@
 # Packaging — Lesson 25: Pictures as input: a screenshot becomes a checked ticket
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE25-Image-Understanding.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE25-Image-Understanding.mp4` (19:47)
 **Thumbnail:** `lessons/L25-image-understanding/thumbnail/AAE25_thumb.png` (1280×720, from `t_l25.html`)
 **Thumbnail text:** "IT MADE UP THE CODE" (real runs: `lab/runs/l25-forced.txt` and `lab/runs/l25-blur.txt`)
 
@@ -33,7 +33,23 @@ What you'll see, from live runs on 25 December 2026 with invented pictures:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 1e71657). Start without a key: npm run l25 -- files
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 “See the picture”
+0:33 Lesson 25: image understanding
+1:03 How a model sees, and the price
+2:44 Check the file first
+4:06 The model reads, it does not decide
+5:29 Bad screenshots, invented codes
+6:57 A mistake in my own code
+7:32 Is the reading true?
+8:59 Whose order is that?
+9:33 Instructions inside of a picture
+11:00 Private data in a screenshot
+12:01 A draft, not a ticket
+13:03 One line made it unreadable
+14:12 Size, tokens, and detail
+15:39 What pictures are bad for
+17:39 Mistakes, interview questions, challenge
+19:04 Recap and next: voice
 
 #AIVision #MultimodalAI #Angular #OpenAI #AIEngineering
 
