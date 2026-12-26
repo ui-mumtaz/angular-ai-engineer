@@ -83,7 +83,7 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 | 23 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE23-*.mp4 |
 | 24 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE24-*.mp4 |
 | 25 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE25-*.mp4 |
-| 26 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 1bcff15; voice recorded 2026-12-26, slides and package written |
+| 26 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE26-*.mp4 |
 | 27 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 7c416a9; voice recorded 2026-12-26, slides and package written |
 | 28 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at b30fc1b; voice recorded 2026-12-26, slides and package written |
 | 29 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 5ac0466; voice recorded 2026-12-26, slides and package written |
@@ -91,9 +91,9 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 | 31 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 5c79f83; voice recorded 2026-12-26, slides and package written |
 | 32 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at dcba501; voice recorded 2026-12-26, slides and package written |
 | 33 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at caeac83; voice recorded 2026-12-26, slides and package written |
-| 34 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | `capstone/pulsedesk`; script and reading text ready 2026-12-26, waiting for the recording |
-| 35 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | `capstone/pulsedesk`; script and reading text ready 2026-12-26, waiting for the recording |
-| 36 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | `capstone/pulsedesk`; script and reading text ready 2026-12-26, waiting for the recording |
+| 34 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | `capstone/pulsedesk`; voice recorded 2026-12-26, slides and package written |
+| 35 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | `capstone/pulsedesk`; voice recorded 2026-12-26, slides and package written |
+| 36 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | `capstone/pulsedesk`; voice recorded 2026-12-26, slides and package written |
 
 ### Decisions log
 - 2026-12-20: the course lab is the build vehicle for L1–33, and PulseDesk is used for L34–36 (ADR-0001).
