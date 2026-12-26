@@ -1,6 +1,6 @@
 # Packaging — Lesson 21: Reliable agents: saved runs, crashes, budgets and memory
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE21-Reliable-Agents.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE21-Reliable-Agents.mp4` (19:52)
 **Thumbnail:** `lessons/L21-agent-reliability/thumbnail/AAE21_thumb.png` (1280×720, from `t_l21.html`)
 **Thumbnail text:** "I KILLED THE SERVER" (real run: `lab/runs/l21-crash.txt`)
 
@@ -33,7 +33,20 @@ What you'll see, from runs on 25 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 92b2f4f). Start without a key: npm run l21 -- nested
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 The server dies
+0:36 Lesson 21: reliable agents
+1:09 Why agents need this
+1:26 Save every step
+3:32 A crash, and a second server
+5:46 What may be repeated?
+6:31 A crash in the middle of a refund
+8:30 Retries, and two layers of them
+10:28 A budget for one run
+13:03 An agent in a circle
+13:53 Memory, and who owns it
+16:42 Every reason to stop, and tests
+17:41 Mistakes, interview questions, challenge
+19:09 Recap and next: MCP
 
 #AIAgents #PostgreSQL #TypeScript #Reliability #AIEngineering
 
