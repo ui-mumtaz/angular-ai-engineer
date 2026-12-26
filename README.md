@@ -49,7 +49,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 31 | Evaluations and a gate before changes go live | `lessons/L31-evals/` | `5c79f83` | video done |
 | 32 | Cost, caching, budgets, rate limits | `lessons/L32-cost-latency/` | `dcba501` | video done |
 | 33 | Traces, logs, health checks, container, runbook | `lessons/L33-observability-deploy/` | `caeac83` | video done |
-| 34 | PulseDesk AI: the architecture | `lessons/L34-pulsedesk-architecture/` | `62b0799` | code and script done, in production |
+| 34 | PulseDesk AI: the architecture | `lessons/L34-pulsedesk-architecture/` | `62b0799` | video done |
 | 35 | PulseDesk AI: when good parts meet | `lessons/L35-pulsedesk-integration/` | `62b0799` | code and script done, in production |
 | 36 | PulseDesk AI: attack it, measure it, show it | `lessons/L36-pulsedesk-launch/` | `62b0799` | code and script done, in production |
 

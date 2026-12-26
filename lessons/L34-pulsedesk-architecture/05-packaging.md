@@ -1,6 +1,6 @@
 # Packaging — Lesson 34: PulseDesk AI: the architecture of a complete AI application
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE34-PulseDesk-Architecture.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE34-PulseDesk-Architecture.mp4` (19:01)
 **Thumbnail:** `lessons/L34-pulsedesk-architecture/thumbnail/AAE34_thumb.png` (1280×720, from `t_l34.html`)
 **Thumbnail text:** "I CLOSED THE PAGE, THE ANSWER CAME" (seen in the running container on 2026-12-26; the card is a drawing)
 
@@ -36,7 +36,23 @@ What you'll see, from PulseDesk AI as it was on 26 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 62b0799). Start without a key: npm test (in capstone/pulsedesk/server)
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 I closed the page
+0:33 Lesson 34: PulseDesk AI
+1:26 Four people, and what the AI may do
+2:52 Six rules on one page
+3:28 One server, or eight?
+5:01 17 tables
+6:18 A question that arrives twice
+7:29 Save the ticket first
+8:43 29 addresses in one list
+10:32 One door to the models
+11:56 One file builds everything
+12:50 The Angular part
+14:37 You can close the page
+15:11 The bug that no test found
+15:47 What to build first, and the numbers
+16:57 Mistakes, interview questions, challenge
+18:21 Recap and next
 
 #AIArchitecture #Angular #NodeJS #PostgreSQL #AIEngineering
 
