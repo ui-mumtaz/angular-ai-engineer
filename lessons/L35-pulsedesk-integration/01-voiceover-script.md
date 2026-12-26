@@ -271,3 +271,5 @@ In lesson 36, the last one, we attack our own application with everything we've 
 **[SCREEN: brand-ending]**
 
 If this lesson helped you, give it a like, subscribe to AI Learning Stack, and ask your questions in the comments. I'll see you in lesson 36.
+
+---

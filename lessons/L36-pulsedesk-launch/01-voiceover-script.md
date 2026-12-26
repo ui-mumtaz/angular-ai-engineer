@@ -263,3 +263,5 @@ And that's the end of the course. If you've followed all of it, from the first r
 **[SCREEN: brand-ending]**
 
 If this course helped you, give it a like, subscribe to AI Learning Stack, and tell me in the comments what you're going to build. Thank you for watching, and good luck.
+
+---
