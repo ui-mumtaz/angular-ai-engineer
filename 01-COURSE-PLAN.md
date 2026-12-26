@@ -83,14 +83,14 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 | 23 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE23-*.mp4 |
 | 24 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at 359614a; voice recorded 2026-12-25, word check passed, render queued |
 | 25 | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ | ☑ | ☐ | lab at 1e71657; voice recorded 2026-12-25, word check passed, render queued |
-| 26 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 1bcff15; reading text sent 2026-12-25, waiting for the recording |
-| 27 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 7c416a9; reading text sent 2026-12-25, waiting for the recording |
-| 28 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at b30fc1b; reading text sent 2026-12-25, waiting for the recording |
-| 29 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 5ac0466; reading text sent 2026-12-25, waiting for the recording |
-| 30 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at ec1f1d6; reading text sent 2026-12-25, waiting for the recording |
-| 31 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 5c79f83; reading text sent 2026-12-25, waiting for the recording |
-| 32 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at dcba501; reading text sent 2026-12-25, waiting for the recording |
-| 33 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at caeac83; reading text sent 2026-12-25, waiting for the recording |
+| 26 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 1bcff15; voice recorded 2026-12-26, slides and package written |
+| 27 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 7c416a9; voice recorded 2026-12-26, slides and package written |
+| 28 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at b30fc1b; voice recorded 2026-12-26, slides and package written |
+| 29 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 5ac0466; voice recorded 2026-12-26, slides and package written |
+| 30 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at ec1f1d6; voice recorded 2026-12-26, slides and package written |
+| 31 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at 5c79f83; voice recorded 2026-12-26, slides and package written |
+| 32 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at dcba501; voice recorded 2026-12-26, slides and package written |
+| 33 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | lab at caeac83; voice recorded 2026-12-26, slides and package written |
 | 34–36 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | blocked: PulseDesk repo |
 
 ### Decisions log
