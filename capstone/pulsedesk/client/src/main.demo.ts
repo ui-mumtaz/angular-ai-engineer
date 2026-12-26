@@ -18,7 +18,8 @@ function bar() {
   const button = (label: string, click: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'quiet'; b.textContent = label; b.addEventListener('click', click); row.append(b); };
   for (const p of PEOPLE) button(`${p.name}, ${p.role}`, () => { server.signInAs(p.id); sessionStorage.clear(); location.assign(document.baseURI); });
   button('Start over', () => { localStorage.removeItem(KEY); sessionStorage.clear(); location.assign(document.baseURI); });
-  const link = document.createElement('a'); link.href = 'https://github.com/ui-mumtaz/angular-ai-engineer/tree/main/capstone/pulsedesk'; link.textContent = 'The real project, with server and AI'; row.append(link);
+  const real = document.createElement('a'); real.href = 'https://pulsedesk-ai-demo.onrender.com/'; real.textContent = 'Try it with real AI (it may need a minute to wake up)'; row.append(real);
+  const link = document.createElement('a'); link.href = 'https://github.com/ui-mumtaz/angular-ai-engineer/tree/main/capstone/pulsedesk'; link.textContent = 'The code'; row.append(link);
   el.append(text, row); document.body.prepend(el);
 }
 bar();

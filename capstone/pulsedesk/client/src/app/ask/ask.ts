@@ -1,6 +1,9 @@
 import { Component, ElementRef, afterRenderEffect, inject, signal, viewChild } from '@angular/core';
 import { AskStore } from './ask.store';
 
+/** Models like to write **bold**, also when we ask for simple text. We show text and never HTML, so we only take the stars away. */
+export const plain = (text: string) => text.replace(/\*\*(\S(?:.*?\S)?)\*\*/g, '$1');
+
 @Component({
   selector: 'app-ask',
   providers: [AskStore],
@@ -20,7 +23,7 @@ import { AskStore } from './ask.store';
         @for (m of store.messages(); track m.id) {
           <article [class]="m.role">
             <h2>{{ m.role === 'user' ? 'You' : 'Assistant' }}</h2>
-            <p class="text">{{ m.text }}</p>
+            <p class="text">{{ m.role === 'assistant' ? plain(m.text) : m.text }}</p>
             @if (m.detail.status) { <p class="status">{{ m.detail.status }}</p> }
             @if (m.detail.linksRemoved) { <p class="soft">We have removed {{ m.detail.linksRemoved }} link(s) to pages that we don't know.</p> }
             @if (m.detail.pages?.length) {
@@ -56,6 +59,7 @@ import { AskStore } from './ask.store';
   `,
 })
 export class Ask {
+  protected readonly plain = plain;
   protected readonly store = inject(AskStore);
   protected readonly draft = signal('');
   private readonly box = viewChild.required<ElementRef<HTMLElement>>('box');

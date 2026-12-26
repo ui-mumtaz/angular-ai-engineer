@@ -1,6 +1,6 @@
 # Lesson 36 voiceover script — PulseDesk AI: attack it, measure it, show it
 
-Runs: `capstone/pulsedesk/runs/` (2026-12-26). `audit` attacks the application on this computer with a scripted model. `eval-*`, `cost` and `check-1` are live runs with gpt-6-luna (three tries for each case) and text-embedding-3-small. The container was built and run locally with Docker; nothing was deployed to the internet, and no real customer has used it. The cost for a month is calculated from measured prices per question, and not measured.
+Runs: `capstone/pulsedesk/runs/` (2026-12-26). `audit` attacks the application on this computer with a scripted model. `eval-*`, `cost` and `check-1` are live runs with gpt-6-luna (three tries for each case) and text-embedding-3-small. The container was built and run locally with Docker; no real customer has used it. (Later on the same day, a small public demo with invented data went online: https://pulsedesk-ai-demo.onrender.com/. The recording was made before that, so one sentence was cut.) The cost for a month is calculated from measured prices per question, and not measured.
 
 ## Narration script
 
@@ -182,7 +182,7 @@ And there's the page for the night, the runbook from lesson 33. It got a new lin
 
 **[SCREEN: missing-title]**
 
-Could you put PulseDesk on the internet tomorrow? No, and I think that's an important answer. It has never run anywhere else than on my computer. So let me show you the list of what's missing. It's in the read me file, and I'd do these things in this order.
+Could you put PulseDesk on the internet tomorrow? No, and I think that's an important answer. So let me show you the list of what's missing. It's in the read me file, and I'd do these things in this order.
 
 **[SCREEN: missing-list]**
 

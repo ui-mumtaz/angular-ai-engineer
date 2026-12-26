@@ -30,7 +30,8 @@ What you'll see, from runs on 26 December 2026:
 
 ⚠️ Honest note: I have no key for Claude, so the real Claude has never answered here. That part uses the real libraries with a made-up network.
 
-🌐 Look at the pages of PulseDesk AI: https://ui-mumtaz.github.io/angular-ai-engineer/ (runs in your browser with prepared answers, without a server or a model)
+🌐 Try PulseDesk AI yourself, with real AI: https://pulsedesk-ai-demo.onrender.com/ (invented data; it may need a minute to wake up, and it has a small daily limit)
+🌐 The same pages without a server or a model: https://ui-mumtaz.github.io/angular-ai-engineer/
 
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 62b0799). Start without a key: npm run switch (in capstone/pulsedesk/server)
 

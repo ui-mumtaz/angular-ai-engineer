@@ -28,9 +28,10 @@ What you'll see, from runs on 26 December 2026:
 • A smoke test that asks the finished container
 • A portfolio with numbers that you can prove
 
-⚠️ Honest note: PulseDesk has never had a real customer, and its server has never run on the internet. The evals are small, and Claude was only tested with a made-up network.
+⚠️ Honest note: PulseDesk has never had a real customer, and on the internet there is only a small demo of it, made after this recording. The evals are small, and Claude was only tested with a made-up network.
 
-🌐 Look at the pages of PulseDesk AI: https://ui-mumtaz.github.io/angular-ai-engineer/ (runs in your browser with prepared answers, without a server or a model)
+🌐 Try PulseDesk AI yourself, with real AI: https://pulsedesk-ai-demo.onrender.com/ (invented data; it may need a minute to wake up, and it has a small daily limit)
+🌐 The same pages without a server or a model: https://ui-mumtaz.github.io/angular-ai-engineer/
 
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 62b0799). Start without a key: npm run audit:app (in capstone/pulsedesk/server)
 

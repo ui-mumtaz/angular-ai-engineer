@@ -18,7 +18,12 @@ export interface FrontOptions { ipHeader?: string; newRooms?: RateLimit; request
 /** The door of the public demo. It finds the room of a visitor, and everything behind it is the normal application. */
 export function createFront(rooms: Rooms, health: Health, o: FrontOptions = {}) {
   const newRooms = o.newRooms ?? new RateLimit({ burst: 6, perMinute: 0.1 }), requests = o.requests ?? new RateLimit({ burst: 120, perMinute: 240 });
-  const visitor = (req: Request) => (o.ipHeader && req.get(o.ipHeader)) || req.ip || 'unknown'; // only in memory, for the limits. Never in a log and never in a table
+  let told = false;
+  const visitor = (req: Request) => {
+    const address = o.ipHeader && req.get(o.ipHeader);
+    if (o.ipHeader && !address && !told) { told = true; logEvent('warn', 'visitor_address_missing'); } // then all visitors share one limit, and somebody has to know
+    return address || req.ip || 'unknown';
+  }; // only in memory, for the limits. Never in a log and never in a table
   const slow = (limit: RateLimit, key: string, message: string) => { const wait = limit.take(key); if (wait) throw new Problem(429, 'too_many', message, true); };
 
   const app = express();

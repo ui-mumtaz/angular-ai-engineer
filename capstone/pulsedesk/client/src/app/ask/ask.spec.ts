@@ -1,10 +1,15 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { Api, ApiError } from '../api';
-import { Ask } from './ask';
+import { Ask, plain } from './ask';
 
 const answer = { id: 'm1', role: 'assistant', text: 'You have <b>14</b> days.', detail: { pages: [{ title: 'Refunds', section: 'Time limit', own: false }] }, helpful: null };
 const stream = (...events: object[]) => new Response(events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join(''));
+
+it('takes only the stars of bold text away', () => {
+  expect(plain('Go to **Settings → Members** and **Invite**.')).toBe('Go to Settings → Members and Invite.');
+  expect(plain('2 ** 3 and **')).toBe('2 ** 3 and **');
+});
 
 describe('assistant page', () => {
   let fixture: ComponentFixture<Ask>, el: HTMLElement, sent: { question: string; requestId: string }[], open: () => Promise<Response>;
