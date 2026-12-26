@@ -1,6 +1,6 @@
 # Packaging — Lesson 26: Voice: ask by speaking, and listen to the answer
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE26-Voice.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE26-Voice.mp4` (19:08)
 **Thumbnail:** `lessons/L26-voice/thumbnail/AAE26_thumb.png` (1280×720, from `t_l26.html`)
 **Thumbnail text:** "IT DIDN'T READ, IT ANSWERED" (real run: `lab/runs/l26-actor.txt`; the second line is shortened)
 
@@ -33,7 +33,23 @@ What you'll see, from live runs on 25 December 2026 with test clips:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 1bcff15). Start without a key: npm run l26 -- ending
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 It answered instead of reading
+0:31 Lesson 26: voice
+1:03 Speech to speech, or text in between
+1:35 Models that end soon
+2:27 From speech to text
+3:24 Names and codes
+5:07 A noisy room
+5:58 The person checks first
+7:24 Reading an answer aloud
+8:52 Check the words before you play
+10:00 A version for the ear
+10:49 The connection and the sound
+12:15 One round: time and price
+13:43 The microphone in Angular
+16:04 Privacy, tests, limits
+16:57 Mistakes, interview questions, challenge
+18:26 Recap and next: documents
 
 #VoiceAI #SpeechToText #Angular #OpenAI #AIEngineering
 
