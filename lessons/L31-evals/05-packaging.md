@@ -1,6 +1,6 @@
 # Packaging — Lesson 31: Evals: a test for answers that are never the same twice
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE31-Evals.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE31-Evals.mp4` (19:54)
 **Thumbnail:** `lessons/L31-evals/thumbnail/AAE31_thumb.png` (1280×720, from `t_l31.html`)
 **Thumbnail text:** "MY OWN PROMPT FAILED ITS TEST" (real runs: `lab/runs/l31-same.txt` and, for the card, `lab/runs/l31-refunds.txt`)
 
@@ -33,7 +33,23 @@ What you'll see, from live runs on 25 December 2026 with 34 invented cases:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 5c79f83). Start without a key: npm run l31 -- average
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 One line in a prompt
+0:38 Lesson 31: evals
+1:11 Why our tests aren’t enough
+1:50 Examples that tell you something
+3:47 Checks, and three tries
+4:40 Read the failures
+6:30 Baseline and noise
+7:58 What an average hides
+9:09 The gate
+9:40 Idea 1: never miss a refund
+10:50 Idea 2: a very short prompt
+11:31 Idea 3: say what urgent means
+12:44 A model as the judge
+14:29 A better judge
+16:14 When to run it
+17:46 Mistakes, interview questions, challenge
+19:13 Recap and next: cost
 
 #LLMEvals #PromptEngineering #AITesting #Angular #AIEngineering
 
