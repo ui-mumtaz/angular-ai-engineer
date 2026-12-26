@@ -1,6 +1,6 @@
 # Packaging — Lesson 28: Prompt injection: attacks that really ran, and defenses in layers
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE28-Prompt-Injection.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE28-Prompt-Injection.mp4` (19:48)
 **Thumbnail:** `lessons/L28-prompt-injection/thumbnail/AAE28_thumb.png` (1280×720, from `t_l28.html`)
 **Thumbnail text:** "A POLITE MESSAGE HACKED MY AI" (real runs with our own lab and demo data: `lab/runs/l28-open.txt` and `lab/runs/l28-safe.txt`)
 
@@ -33,7 +33,23 @@ What you'll see, from runs on 25 December 2026, only against our own lab with in
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint b30fc1b). Start without a key: npm run l28 -- fooled
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 A friendly message from Tom
+0:34 Lesson 28: prompt injection
+1:28 What prompt injection is
+3:10 Three things that are dangerous together
+3:47 Six attacks
+4:53 What really worked
+6:20 Why a word filter isn’t enough
+7:26 Test with the worst model
+8:02 Layer 1: the lock
+10:22 Layer 2: links
+11:27 Layer 3: who wrote the page?
+12:46 Private numbers stay here
+14:54 Instructions aren’t a secret
+15:25 Attacks as tests
+16:40 The whole path
+17:34 Mistakes, interview questions, challenge
+19:03 Recap and next: sign-in
 
 #PromptInjection #AISecurity #OWASP #Angular #AIEngineering
 
