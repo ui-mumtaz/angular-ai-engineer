@@ -37,7 +37,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 19 | What an agent is: a loop with hard limits | `lessons/L19-agent-fundamentals/` | `9bd2900` | video done |
 | 20 | A support agent that knows what it may do | `lessons/L20-support-agent/` | `142c580` | video done |
 | 21 | Reliable agents: saved runs, budgets, retries and memory | `lessons/L21-agent-reliability/` | `92b2f4f` | video done |
-| 22 | MCP from the inside: hosts, clients, servers | `lessons/L22-mcp-architecture/` | `cb47bc8` | code and script done, video in production |
+| 22 | MCP from the inside: hosts, clients, servers | `lessons/L22-mcp-architecture/` | `cb47bc8` | video done |
 | 23 | Build our own MCP server in TypeScript | `lessons/L23-mcp-server/` | `e171fd1` | code and script done, video in production |
 | 24 | Connect to MCP servers safely | `lessons/L24-mcp-security/` | `359614a` | code and script done, video in production |
 | 25 | Image understanding: from a screenshot to a checked ticket | `lessons/L25-image-understanding/` | `1e71657` | code and script done, video in production |

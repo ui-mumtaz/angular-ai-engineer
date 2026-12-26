@@ -1,6 +1,6 @@
 # Packaging — Lesson 22: Model Context Protocol: what really goes over the wire
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE22-MCP-Architecture.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE22-MCP-Architecture.mp4` (19:38)
 **Thumbnail:** `lessons/L22-mcp-architecture/thumbnail/AAE22_thumb.png` (1280×720, from `t_l22.html`)
 **Thumbnail text:** "WHAT MCP REALLY SENDS" (real run: `lab/runs/l22-cost.txt`)
 
@@ -32,7 +32,22 @@ What you'll see, from runs on 25 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint cb47bc8). Start without a key: npm run l22 -- hello
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 A model reads a file
+0:36 Lesson 22: MCP architecture
+1:08 Which problem does it solve?
+2:19 Host, client, server
+3:29 Tools, resources, prompts
+4:03 A server and one small folder
+5:46 The first messages
+7:29 The list of tools, and its price
+9:26 A tool call, and the full circle
+10:15 Can it leave the folder?
+12:00 Delete, but ask first
+13:07 No memory, versions, old clients
+14:38 Resources and prompts
+15:28 When to use MCP, and when not
+17:22 Mistakes, interview questions, challenge
+18:52 Recap and next: our own server
 
 #MCP #ModelContextProtocol #AIAgents #TypeScript #AIEngineering
 
