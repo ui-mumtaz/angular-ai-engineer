@@ -45,7 +45,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 27 | Scanned documents, and a conversation about them | `lessons/L27-multimodal-documents/` | `7c416a9` | video done |
 | 28 | Prompt injection and data leaks | `lessons/L28-prompt-injection/` | `b30fc1b` | video done |
 | 29 | Sign-in, sessions and separate customers | `lessons/L29-auth-tenants/` | `5ac0466` | video done |
-| 30 | Human approval for refunds, with a history | `lessons/L30-human-approval/` | `ec1f1d6` | code and script done, in production |
+| 30 | Human approval for refunds, with a history | `lessons/L30-human-approval/` | `ec1f1d6` | video done |
 | 31 | Evaluations and a gate before changes go live | `lessons/L31-evals/` | `5c79f83` | code and script done, in production |
 | 32 | Cost, caching, budgets, rate limits | `lessons/L32-cost-latency/` | `dcba501` | code and script done, in production |
 | 33 | Traces, logs, health checks, container, runbook | `lessons/L33-observability-deploy/` | `caeac83` | code and script done, in production |

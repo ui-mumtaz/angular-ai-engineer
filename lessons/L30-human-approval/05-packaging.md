@@ -1,6 +1,6 @@
 # Packaging — Lesson 30: Human approval: a person decides, and the refund runs exactly once
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE30-Human-Approval.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE30-Human-Approval.mp4` (19:57)
 **Thumbnail:** `lessons/L30-human-approval/thumbnail/AAE30_thumb.png` (1280×720, from `t_l30.html`)
 **Thumbnail text:** "ONE REFUND, PAID TWICE" (real runs with demo money: `lab/runs/l30-nokey.txt` and `lab/runs/l30-crash.txt`)
 
@@ -33,7 +33,23 @@ What you'll see, from runs on 25 December 2026 with demo money and a payment tab
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint ec1f1d6). Start without a key: npm run l30 -- setup, then nokey and crash (they need the course database)
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 The crash after the payment
+0:36 Lesson 30: human approval
+1:10 Why a person decides
+2:36 Three steps, and their states
+3:16 The model asks
+4:19 “I’m the manager”
+5:48 The page of the person
+7:28 Approve only what you saw
+8:19 Two people at the same moment
+9:32 Paying, and the gap
+10:42 Paid twice, and one key
+11:35 The crash, and after it
+13:21 Rights in the database
+14:11 A history that only grows
+15:36 The Angular side
+17:46 Mistakes, interview questions, challenge
+19:16 Recap and next: evals
 
 #HumanInTheLoop #AIAgents #Idempotency #Angular #AIEngineering
 
