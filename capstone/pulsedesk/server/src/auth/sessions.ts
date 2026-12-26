@@ -39,10 +39,15 @@ export class Accounts {
     const ok = await checkPassword(password, user?.password_hash ?? NOBODY); // both ways take the same time
     if (!user || !ok) return 'wrong';
     this.guesses.clear(email);
+    return { token: await this.start(user.id) };
+  }
+
+  /** A session without a password. Only for our own code that already knows who this is: the sign-in above, and the public demo with its invented people. */
+  async start(userId: string): Promise<string> {
     const token = randomBytes(32).toString('base64url');
     await this.pool.query('delete from sessions where expires_at < now()');
-    await this.pool.query('insert into sessions (token_hash, user_id, expires_at) values ($1, $2, now() + make_interval(hours => $3))', [hash(token), user.id, MAX_HOURS]);
-    return { token };
+    await this.pool.query('insert into sessions (token_hash, user_id, expires_at) values ($1, $2, now() + make_interval(hours => $3))', [hash(token), userId, MAX_HOURS]);
+    return token;
   }
 
   /** Asks the database for every request, so a removed permission, a disabled user and a sign-out count at once. */

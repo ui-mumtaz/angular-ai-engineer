@@ -30,6 +30,12 @@ const Env = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3200),
   /** The most that one customer can cost us in one day. */
   DAILY_USD: z.coerce.number().positive().max(100).default(0.05),
+  /** "on": strangers may use it. Every visitor gets an own copy of everything, nobody types a password, and there is one limit for all of them together. */
+  PUBLIC_DEMO: z.enum(['on', 'off']).default('off'),
+  /** The most that all visitors together can cost us in one day. */
+  PUBLIC_DAILY_USD: z.coerce.number().positive().max(5).default(0.25),
+  /** Behind a proxy: the header in which it writes the real address of the visitor, for example cf-connecting-ip. Only if the proxy always overwrites it. */
+  CLIENT_IP_HEADER: empty(z.string().regex(/^[a-z-]+$/).optional()),
   APP_VERSION: z.string().default('dev'),
   OTEL_EXPORTER_OTLP_ENDPOINT: empty(z.url().optional()),
   METRICS_PORT: empty(z.coerce.number().int().min(1).max(65535).optional()),

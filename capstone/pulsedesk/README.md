@@ -33,6 +33,7 @@ That demo has no server, no database and no model. The same Angular app runs wit
 | `server/src/http/routes.ts` | every address of the server in one list, with the permission that it needs |
 | `server/src/{agent,rag,knowledge,tools,approvals,auth,security,usage,mcp,telemetry,evals,prompts,triage}` | from the lessons |
 | `server/db/migrations/` | the tables |
+| `server/src/public/` | the public demo with real AI: an own copy of everything for each visitor |
 | `client/` | the Angular app |
 | `runs/` | saved outputs of real runs |
 | `runbook.md` | what to do when something is wrong |
@@ -53,7 +54,7 @@ The demo users are in `server/db/seed/demo-accounts.ts`. Never load them into a 
 | Command (in `server/`) | What | Needs |
 |---|---|---|
 | `npm test` | 27 tests | nothing |
-| `npm run test:db` | 24 tests of the whole application, with a scripted model | the database |
+| `npm run test:db` | 35 tests: 24 of the whole application, 11 of the public demo, all with a scripted model | the database |
 | `npm test` in `client/` | 31 tests: 26 of the pages, 5 of the online demo | nothing |
 | `npm run audit:app` | attacks the application on this computer | the database |
 | `npm run switch` | the first provider is down, the second one answers (both networks are simulated) | the database |
@@ -68,6 +69,23 @@ The demo users are in `server/db/seed/demo-accounts.ts`. Never load them into a 
 docker build -t pulsedesk .
 node --env-file=server/.env run-image.mjs
 ```
+
+## The public demo with real AI
+The same server with `PUBLIC_DEMO=on`. It is made for strangers, so a few things are different:
+- **An own copy for every visitor.** One click on a person creates a new schema in the database, with the same tables and the same rules. Dana may see every customer, but in her copy there is only one visitor. A copy is deleted after 2 hours without use, and after a day at the latest.
+- **Three limits for the money:** one invented company (`DAILY_USD`), so one visitor can use at most three times this, and all visitors together (`PUBLIC_DAILY_USD`, 0.25 USD). When the total is used up, the assistant pauses until the next day, and everything else still works.
+- **Switched off:** the sign-in with a password, uploads, and the access for other programs.
+- **Limits against scripts:** new copies for one address, requests, changes in one copy, and 30 copies in total.
+- **What it can't stop:** somebody with many addresses can use up the budget of a day. Then the assistant is away until tomorrow, and the bill is still 0.25 USD.
+
+Questions go to OpenAI, and the page says so. Try it on your own computer, as small as a free server (512 MB, a tenth of a processor core):
+```bash
+docker compose up -d --wait
+docker build --build-arg CLIENT_BUILD=production,public -t pulsedesk-public .
+node --env-file=server/.env run-public.mjs     # http://localhost:3210
+node run-public.mjs stop
+```
+`render.yaml` in the root of the repository describes the server for Render. It needs a PostgreSQL database with `vector`, for example at Neon (the direct address, without `-pooler`), and your OpenAI key. You type both in the dashboard of Render. Set a spending limit in your OpenAI project as well: our own limit is code, and code can have mistakes.
 
 ## What is missing for real customers
 - Real payments, a real mail service, and a page to create accounts. Today, accounts come from the demo data.

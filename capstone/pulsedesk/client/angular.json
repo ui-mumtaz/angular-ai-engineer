@@ -94,6 +94,13 @@
                 "src/styles.css",
                 "src/demo/demo.css"
               ]
+            },
+            "public": {
+              "browser": "src/main.public.ts",
+              "styles": [
+                "src/styles.css",
+                "src/demo/demo.css"
+              ]
             }
           },
           "defaultConfiguration": "production"

@@ -1,0 +1,32 @@
+# PulseDesk AI for everybody, with real AI: one free web service on Render, and the database at Neon.
+# A free service sleeps after 15 minutes without a visitor, and it needs about a minute to wake up.
+# Two values are secret. You type them in the dashboard of Render, and they never go into this repository.
+services:
+  - type: web
+    name: pulsedesk-ai-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./capstone/pulsedesk/Dockerfile
+    dockerContext: ./capstone/pulsedesk
+    dockerCommand: node dist/bundle/main.js # the packed server: it starts faster on a tenth of a processor core
+    healthCheckPath: /livez # not /readyz: that one asks the database, and would never let it sleep
+    buildFilter:
+      paths: [capstone/pulsedesk/**, render.yaml]
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DATABASE_URL # the direct address of Neon, without "-pooler"
+        sync: false
+      - key: PUBLIC_DEMO # an own copy for every visitor, no passwords, no uploads
+        value: "on"
+      - key: PUBLIC_DAILY_USD # all visitors together, in one day
+        value: "0.25"
+      - key: DAILY_USD # one invented company of one visitor
+        value: "0.02"
+      - key: CLIENT_BUILD # an argument for the Dockerfile
+        value: production,public
+      - key: CLIENT_IP_HEADER # Render is behind Cloudflare, which always writes this header itself
+        value: cf-connecting-ip
+      - key: PUBLIC_URL
+        value: https://pulsedesk-ai-demo.onrender.com

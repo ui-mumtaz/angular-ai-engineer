@@ -1,5 +1,3 @@
-import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import express from 'express';
 import type { Pool } from 'pg';
@@ -13,6 +11,7 @@ import { Assistant } from './desk/assistant.js';
 import { Conversations } from './desk/conversations.js';
 import { Tickets } from './desk/tickets.js';
 import { headers, ownPagesOnly, whoIs } from './http/door.js';
+import { pages } from './http/pages.js';
 import { mount, onProblem } from './http/route.js';
 import { routes } from './http/routes.js';
 import { Documents } from './knowledge/documents.js';
@@ -43,7 +42,6 @@ export interface DeskOptions {
   proxies?: number;
   limit?: RateLimit;
 }
-const PAGES = fileURLToPath(new URL('../../client/dist/client/browser/', import.meta.url));
 
 /** The whole application, put together in one place. Everything comes in from outside, so a test can build the same one with other parts. */
 export async function createDesk(o: DeskOptions) {
@@ -72,10 +70,7 @@ export async function createDesk(o: DeskOptions) {
   app.use(ownPagesOnly, whoIs(accounts));
   mount(app, list, o.limit);
   app.use('/api', (_req, res) => { res.status(res.locals.who ? 404 : 401).json({ code: 'unknown', message: 'There is nothing here.', retryable: false }); });
-  if (existsSync(PAGES)) {
-    app.use(express.static(PAGES, { index: false, maxAge: '1h' }));
-    app.get('/{*page}', (_req, res) => { res.setHeader('Cache-Control', 'no-cache'); res.sendFile('index.html', { root: PAGES }); }); // the router of Angular finds the page
-  }
+  pages(app);
   app.use(onProblem);
 
   /** At the start, and every minute: everything that a crash or a tired provider has left behind. */
