@@ -42,7 +42,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 24 | Connect to MCP servers safely | `lessons/L24-mcp-security/` | `359614a` | video done |
 | 25 | Image understanding: from a screenshot to a checked ticket | `lessons/L25-image-understanding/` | `1e71657` | video done |
 | 26 | Voice: ask by speaking, listen to the answer | `lessons/L26-voice/` | `1bcff15` | video done |
-| 27 | Scanned documents, and a conversation about them | `lessons/L27-multimodal-documents/` | `7c416a9` | code and script done, in production |
+| 27 | Scanned documents, and a conversation about them | `lessons/L27-multimodal-documents/` | `7c416a9` | video done |
 | 28 | Prompt injection and data leaks | `lessons/L28-prompt-injection/` | `b30fc1b` | code and script done, in production |
 | 29 | Sign-in, sessions and separate customers | `lessons/L29-auth-tenants/` | `5ac0466` | code and script done, in production |
 | 30 | Human approval for refunds, with a history | `lessons/L30-human-approval/` | `ec1f1d6` | code and script done, in production |

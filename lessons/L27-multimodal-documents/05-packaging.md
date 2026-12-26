@@ -1,6 +1,6 @@
 # Packaging — Lesson 27: Multimodal documents: talk with a scanned contract
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE27-Multimodal-Documents.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE27-Multimodal-Documents.mp4` (19:42)
 **Thumbnail:** `lessons/L27-multimodal-documents/thumbnail/AAE27_thumb.png` (1280×720, from `t_l27.html`)
 **Thumbnail text:** "THE AI READ A COFFEE STAIN" (real runs: `lab/runs/l27-whole.txt` and `lab/runs/l27-read.txt`, with a demo contract that I made)
 
@@ -33,7 +33,23 @@ What you'll see, from live runs on 25 December 2026 with a demo contract that I 
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 7c416a9). Start without a key: npm run l27 -- plan
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 30 days, and a coffee stain
+0:34 Lesson 27: multimodal documents
+1:09 Which pages need a model?
+3:10 One page, one call
+3:39 Copy, don’t summarize
+5:29 The page with the stain
+6:34 Can we trust the reading?
+7:42 A picture that is too small
+9:42 Ask the first question
+10:18 “And when is it?”
+11:19 A bad rewrite, and the fix
+12:39 The stain question again
+13:49 Or send the whole file?
+14:37 Show the original page
+15:45 Attacks, HTTP, Claude, Word
+17:28 Mistakes, interview questions, challenge
+18:58 Recap and next: attacks
 
 #DocumentAI #RAG #PDF #Angular #AIEngineering
 
