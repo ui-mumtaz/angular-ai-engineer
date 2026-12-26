@@ -162,7 +162,7 @@ What you get is like an onion. You see one model, but there are layers around it
 
 **[SCREEN: onion-in]**
 
-Then comes the bill: it keeps some money ready, and writes down the real price afterwards. Then the fuse, which stops calling a provider that's down. Then the recorder for the times. And in the middle, there's the real library of OpenAI, or of Claude. The assistant doesn't know any of that.
+Then comes the bill: it keeps some money ready, and writes down the real price afterwards. Then the fuse, which stops calling a provider that's down. And in the middle, there's the real library of OpenAI, or of Claude. The assistant doesn't know any of that.
 
 **[SCREEN: onion-order]**
 

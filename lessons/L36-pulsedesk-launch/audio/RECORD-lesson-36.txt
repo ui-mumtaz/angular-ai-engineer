@@ -86,7 +86,7 @@ That's why there's one more script. It's called a smoke test. It takes the runni
 
 And there's the page for the night, the runbook from lesson 33. It got a new line about the quotation marks. That's how a page like that grows. Not in a meeting, but after each evening that went wrong. Write down what you saw, and what helped. The next person will be very thankful, and maybe it's you.
 
-Could you put PulseDesk on the internet tomorrow? No, and I think that's an important answer. It has never run anywhere else than on my computer. So let me show you the list of what's missing. It's in the read me file, and I'd do these things in this order.
+Could you put PulseDesk on the internet tomorrow? No, and I think that's an important answer. So let me show you the list of what's missing. It's in the read me file, and I'd do these things in this order.
 
 First, a real way to create accounts, and a connection with a certificate. Then backups, and not only making them. Somebody has to try to bring one back. Then the second lock for the last four tables. Then a test with many users at the same time. And only at the end, the real payments.
 

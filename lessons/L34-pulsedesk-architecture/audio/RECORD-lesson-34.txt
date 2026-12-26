@@ -76,7 +76,7 @@ It's a small class with one important function. You have to say two things: for 
 
 What you get is like an onion. You see one model, but there are layers around it, and you know all of them from the last lessons. The outer layer removes private numbers from the text. The next one chooses the provider. If the first one is down, it takes the second one.
 
-Then comes the bill: it keeps some money ready, and writes down the real price afterwards. Then the fuse, which stops calling a provider that's down. Then the recorder for the times. And in the middle, there's the real library of OpenAI, or of Claude. The assistant doesn't know any of that.
+Then comes the bill: it keeps some money ready, and writes down the real price afterwards. Then the fuse, which stops calling a provider that's down. And in the middle, there's the real library of OpenAI, or of Claude. The assistant doesn't know any of that.
 
 The order isn't a matter of taste. The bill has to be inside of the choice. If it were outside, a call that Claude has answered would be on the bill of OpenAI, with the wrong price. And the fuse is shared by all customers, because a provider is down for everybody. But the budget is separate for each one.
 
