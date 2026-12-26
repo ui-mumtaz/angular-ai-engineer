@@ -1,0 +1,4 @@
+not ok 1 - the lock survives a crash: the server that goes on knows that a document was read
+  expected: 0
+  actual: 1
+(run on 2026-12-26, before the fix)

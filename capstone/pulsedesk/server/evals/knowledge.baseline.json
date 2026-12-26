@@ -1,0 +1,10 @@
+{
+  "prompt": "knowledge-answer@2",
+  "model": "gpt-6-luna",
+  "date": "2026-12-26",
+  "cases": "8343aa57846a",
+  "scores": {
+    "outcome": 0.9,
+    "judged": 0.875
+  }
+}

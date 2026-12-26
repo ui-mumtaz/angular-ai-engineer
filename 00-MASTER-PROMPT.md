@@ -49,7 +49,7 @@ Paste this file into every new working session for this playlist. It overrides o
 36 lessons in 12 modules. The canonical list and status are in `01-COURSE-PLAN.md`. Don't skip or reorder lessons silently. Adjust details only when APIs change, and keep the outcomes and the OpenAI-primary strategy.
 
 ## 7. Capstone — PulseDesk AI
-"Enterprise AI Support & Operations Platform". **The repository was not available on 2026-12-20.** Before planning capstone lessons, get the repo from the user, inspect its branches, docs, features and backend, and write `capstone/REPO-INSPECTION.md`, mapping what exists, what is reusable and what must be built. Never claim a PulseDesk feature exists without having seen it. Target capabilities (not claims) are listed in the source file and in `01-COURSE-PLAN.md`.
+"Enterprise AI Support & Operations Platform". **On 2026-12-26 the user decided to start it new.** It lives in `capstone/pulsedesk/`, built from the code of lessons 1 to 33 (ADR-0004). Never claim a PulseDesk feature exists without having seen it. Target capabilities (not claims) are listed in the source file and in `01-COURSE-PLAN.md`.
 
 ## 8. Lesson delivery standard
 - **Every lesson is at least 18 minutes** (aim for 18–22; capstone lessons can run longer). No filler and no repetition to reach the runtime.

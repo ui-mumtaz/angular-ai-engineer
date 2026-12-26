@@ -5,7 +5,7 @@ Plan created: 2026-12-20. Technology facts are from `research/TECH-VERIFICATION-
 
 ## How the course is built
 - **Lessons 1–33: the course lab** (`lab/`) is a Node/TypeScript backend plus an Angular 22 client, grown one lesson at a time. It starts as the support-desk slice shown in the intro. That way every lesson has real code and real runs even before the capstone repo is inspected.
-- **Lessons 34–36: PulseDesk AI capstone.** The lab's modules (provider layer, RAG, tools, MCP, agents, evals) move into the PulseDesk AI repository. **Status: the repo has not been provided yet.** Capstone lessons are only placeholders until `capstone/REPO-INSPECTION.md` exists.
+- **Lessons 34–36: PulseDesk AI capstone.** PulseDesk AI is a new project in `capstone/pulsedesk/`, started on 2026-12-26 at the user's request (ADR-0004). The lab's modules (provider layer, RAG, tools, MCP, agents, evals) were joined into one application there. The lab stays as it was in Lesson 33.
 - The provider order is fixed: OpenAI is implemented first in every capability. Claude follows behind the same contract, mocked until a live key is genuinely needed.
 
 ## Lesson sequence (36 lessons, 12 modules, each ≥18 min)
@@ -46,9 +46,9 @@ Plan created: 2026-12-20. Technology facts are from `research/TECH-VERIFICATION-
 | 31 | M11 Production | Eval datasets, quality metrics, regression testing | Eval runner, golden set, CI gate | 18–22 |
 | 32 | M11 | Tokens, cost, latency, caching, rate limits, reliability | Usage ledger, budgets, cache, fallback provider | 18–22 |
 | 33 | M11 | Logging, tracing, monitoring, deployment, readiness | OpenTelemetry traces, Docker, deploy, runbook | 18–22 |
-| 34 | M12 Capstone | Design and implement the complete architecture | **Blocked on PulseDesk repo inspection** | 22+ |
-| 35 | M12 | Integrate OpenAI, Claude, RAG, tools, MCP, bounded agents | **Blocked on PulseDesk repo inspection** | 22+ |
-| 36 | M12 | Launch, security audit, evaluation, cost review, portfolio | **Blocked on PulseDesk repo inspection** | 22+ |
+| 34 | M12 Capstone | Design and implement the complete architecture | PulseDesk AI: tables, one list of routes, one place that joins everything, Angular app | 18–22 |
+| 35 | M12 | Integrate OpenAI, Claude, RAG, tools, MCP, bounded agents | PulseDesk AI: one question through all layers, provider switch, crash, MCP | 18–22 |
+| 36 | M12 | Launch, security audit, evaluation, cost review, portfolio | PulseDesk AI: image, audit, gate, bill, portfolio | 18–22 |
 
 ### Capstone target capabilities (targets, not claims about the repo)
 Angular streaming chat · OpenAI primary and Claude secondary with backend switching · ticket classification, extraction, prioritization, summarization · reply drafts · document upload and ingestion · RAG with citations · permission-aware retrieval and tenant isolation · secure tools · custom TS MCP server and client · bounded agents with budgets · human approval for refunds and account changes · ≥1 multimodal feature · evals, security tests, observability, cost tracking · deployment, docs, runbook.
@@ -97,6 +97,7 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 - 2026-12-20: the course lab is the build vehicle for L1–33, and PulseDesk is used for L34–36 (ADR-0001).
 - 2026-12-20: OpenAI Responses API is the primary integration, and Claude is mocked until a key exists (ADR-0002).
 - 2026-12-20: embeddings use OpenAI for both providers, because Anthropic has no embedding model (ADR-0003).
+- 2026-12-26: PulseDesk AI starts new in `capstone/pulsedesk/` (ADR-0004).
 
 ### Repository
 - GitHub: https://github.com/ui-mumtaz/angular-ai-engineer (public since 2026-12-20, branch `main`; commits use the GitHub noreply email). Secrets, reference videos and large media are git-ignored.
@@ -105,7 +106,7 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 - `lab`: tag `intro` once the intro demo is verified. One tag per lesson after that (`lesson-01`, …).
 
 ### Outstanding issues
-- The PulseDesk AI repository location is unknown. Ask again before Lesson 34 planning, or earlier if the user wants capstone work interleaved.
+- PulseDesk AI has never run on the public internet, and never with the real Claude. Its README lists what is missing for real customers.
 - An Anthropic key is assumed absent. Ask only when a lesson needs a live Claude call (L11 or L20 at the earliest).
 - Re-verify OpenAI TTS before L26 (deprecations on 2027-01-06).
 - Angular 22 requires TypeScript 6.0.x, while the npm `latest` TypeScript is 7.1.2. Pin the Angular client to Angular's supported range.

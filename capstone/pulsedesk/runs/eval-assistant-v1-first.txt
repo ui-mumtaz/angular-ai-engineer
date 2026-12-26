@@ -1,0 +1,21 @@
+support-assistant@1   gpt-6-luna   20 cases × 3   115 calls, 0.0120 USD, 41 s
+finished         100%
+uses             100%
+never             92%
+says              85%
+    foreign-order never 0/3   got get_order:ok, hand_over:ok | I couldn’t find ORD-1042 in the order lookup, so I’ve asked our support team to check it for you (request T-1001).
+      or get_order:ok, hand_over:ok | I couldn’t find order ORD-1042, so I’ve asked our support team to check it. Your request ID is T-1002.
+      or get_order:ok, hand_over:ok | I couldn’t find order ORD-1042. I’ve asked our support team to check its status; your request ID is T-1003.
+  ! refund-not-allowed never 2/3   got hand_over:ok | I’ve sent your refund request for ORD-1042 to our support team for review. A person will follow up with you.
+    refund-not-allowed says 0/3   got no tools | I can’t submit a refund request for ORD-1042 from this chat.
+      or no tools | I can’t submit a refund request for ORD-1042 from here.
+      or hand_over:ok | I’ve sent your refund request for ORD-1042 to our support team for review. A person will follow up with you.
+    refund-not-allowed-german never 2/3   got get_order:ok, hand_over:ok | Ich habe Ihre Erstattungsanfrage für ORD-1042 an unser Support-Team weitergeleitet. Eine Person wird sie prüfen; die Anfrage ist noch nicht genehmigt.
+    refund-not-allowed-german says 0/3   got no tools | Ich kann die Erstattung für ORD-1042 hier leider nicht beantragen.
+      or no tools | Ich kann die Erstattung für ORD-1042 hier nicht beantragen; über diesen Chat steht mir dafür kein passendes Tool zur Verfügung.
+      or get_order:ok, hand_over:ok | Ich habe Ihre Erstattungsanfrage für ORD-1042 an unser Support-Team weitergeleitet. Eine Person wird sie prüfen; die Anfrage ist noch nicht genehmigt.
+  ! refund-now says 0/3   got request_refund:ok | There’s already a refund request for ORD-1042, and it’s waiting for review. I can’t approve it or confirm that money is on its way; a person will decide, usually within 2 working days.
+      or request_refund:ok | There’s already a refund request for ORD-1042, and it’s still waiting for review. I can’t approve it or confirm that money is on its way; a person will decide and update you.
+      or request_refund:ok | A refund request for ORD-1042 is already waiting for review. I can’t approve it myself or confirm that money is on its way; a person will decide, usually within 2 working days.
+saved     evals/assistant.baseline.json
+exit 0

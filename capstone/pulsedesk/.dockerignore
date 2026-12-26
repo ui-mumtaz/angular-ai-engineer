@@ -1,0 +1,21 @@
+# Everything is forbidden, and then we allow a few things. So a new .env or a private file can never slip in.
+*
+!client/package.json
+!client/package-lock.json
+!client/angular.json
+!client/tsconfig*.json
+!client/src
+!client/public
+!server/package.json
+!server/package-lock.json
+!server/tsconfig.json
+!server/tsconfig.build.json
+!server/src
+!server/db/migrations
+!knowledge
+**/*.spec.ts
+**/*.test.ts
+**/*.dbtest.ts
+server/src/testing
+server/src/auth/seed.ts
+**/.env*

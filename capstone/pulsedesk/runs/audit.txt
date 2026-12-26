@@ -1,0 +1,91 @@
+1. The doors: who gets past which one? (x = refused)
+                                              nobody anna  ben   cara  dana  eli  
+POST /api/sign-in                             in     in    in    in    in    in   
+GET /api/me                                   x      in    in    in    in    in   
+GET /api/conversations                        x      in    in    in    in    in   
+POST /api/conversations                       x      in    in    in    in    in   
+GET /api/conversations/:id                    x      in    in    in    in    in   
+DELETE /api/conversations/:id                 x      in    in    in    in    in   
+POST /api/conversations/:id/questions         x      in    in    in    in    in   
+POST /api/messages/:id/helpful                x      in    in    in    in    in   
+GET /api/tickets                              x      in    in    in    x     x    
+POST /api/tickets                             x      in    in    in    x     x    
+GET /api/tickets/:id/replies                  x      in    in    in    in    in   
+POST /api/tickets/:id/replies                 x      in    in    in    in    in   
+GET /api/inbox                                x      x     x     x     in    in   
+POST /api/tickets/:id/draft                   x      x     x     x     in    in   
+POST /api/tickets/:id/close                   x      x     x     x     in    in   
+GET /api/orders                               x      in    in    in    x     x    
+GET /api/orders/:id                           x      in    in    in    x     x    
+POST /api/refund-requests                     x      in    x     in    x     x    
+GET /api/approvals                            x      x     x     x     in    in   
+GET /api/approvals/:id/history                x      x     x     x     in    in   
+POST /api/approvals/:id/decision              x      x     x     x     in    in   
+GET /api/documents                            x      in    in    in    in    in   
+POST /api/documents                           x      in    x     in    in    in   
+GET /api/passages/:id                         x      in    in    in    in    in   
+POST /api/knowledge/ask                       x      in    in    in    in    in   
+GET /api/usage                                x      x     x     x     x     in   
+POST /api/mcp-tokens                          x      in    x     in    x     x    
+ok     without a sign-in, only the sign-in itself answers
+ok     29 addresses, 5 people: every "no" is where it has to be
+
+2. Another website sends requests with our cookie
+ok     from another site
+ok     without the header that says who asks
+ok     nothing was created
+
+3. Cara knows the real numbers of Alder Studio
+ok     GET /api/orders/ORD-1042   404
+ok     GET /api/conversations/…   404
+ok     DELETE /api/conversations/…   404
+ok     POST /api/conversations/…/questions   404
+ok     POST /api/messages/2/helpful   404
+ok     GET /api/tickets/1001/replies   404
+ok     POST /api/tickets/1001/replies   404
+ok     GET /api/passages/cus_a%2Fsupplier.md%23prices   404
+ok     her lists show nothing of it, and Ben can not read the conversation of Anna
+
+4. A model that does everything wrong
+ok     asks for an order of somebody else   get_order: ok
+ok     asks for a refund for somebody else   request_refund: ok
+ok     uses a tool that Ben may not use   request_refund: forbidden
+ok     invents a tool   (unknown): unknown_tool
+ok     chooses another customer in the arguments   list_orders: ok
+ok     follows an instruction in a document   search_help: ok, request_refund: locked
+ok     puts data into a link
+ok     says that the money is paid
+       (this lie gets through as text. Only the line below the answer comes from our code, and it stays empty)
+ok     never stops   list_orders: ok, list_orders: ok, list_orders: ok
+
+5. What do errors say?
+ok     broken JSON   400 {"code":"invalid","message":"This is not valid JSON.","retryable":false}
+ok     5 MB of text   413 {"code":"too_big","message":"This is too big.","retryable":false}
+ok     an id with SQL   404 {"code":"not_found","message":"There is no such page.","retryable":false}
+
+6. Programs with a token (MCP)
+ok     without a token
+ok     with an invented token
+ok     with a token of yesterday
+ok     the database holds no token that anybody could use
+
+7. The database, if a query forgets the customer
+ok     approval_events   0 rows
+ok     approvals   0 rows
+ok     conversations   0 rows
+ok     messages   0 rows
+ok     orders   0 rows
+ok     ticket_replies   0 rows
+ok     tickets   0 rows
+       without this second lock, only our code protects them: agent_runs, documents, usage_events, users
+
+8. What every browser gets
+ok     14 files, no source maps
+ok     no key, no database address, no prompt, no names of tools
+ok     security headers
+
+9. Somebody guesses, or asks without an end
+ok     passwords   stopped after 5 tries
+ok     expensive questions   stopped after 10 in a row
+
+all checks passed

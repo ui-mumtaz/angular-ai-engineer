@@ -1,0 +1,14 @@
+   log: {"level":"warn","event":"fallback","provider":"claude","error":"unavailable"}
+question 1: "You have 14 days."   answered by claude, requests to OpenAI: 1
+   log: {"level":"warn","event":"fallback","provider":"claude","error":"unavailable"}
+question 2: "You have 14 days."   answered by claude, requests to OpenAI: 1
+   log: {"level":"warn","event":"breaker","provider":"openai","open":true}
+   log: {"level":"warn","event":"fallback","provider":"claude","error":"unavailable"}
+question 3: "You have 14 days."   answered by claude, requests to OpenAI: 1
+   log: {"level":"warn","event":"fallback","provider":"claude","error":"unavailable"}
+question 4: "You have 14 days."   answered by claude, requests to OpenAI: 0
+
+the bill
+   claude  done                  8 calls   0.000028 USD
+   openai  failed  breaker_open  1 calls   0.000000 USD
+   openai  unknown unavailable   3 calls   0.000000 USD

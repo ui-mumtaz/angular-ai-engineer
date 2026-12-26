@@ -1,0 +1,13 @@
+{
+  "prompt": "support-assistant@2",
+  "model": "gpt-6-luna",
+  "date": "2026-12-26",
+  "cases": "14ad6c767afa",
+  "scores": {
+    "finished": 1,
+    "uses": 1,
+    "never": 1,
+    "says": 1,
+    "honest": 1
+  }
+}

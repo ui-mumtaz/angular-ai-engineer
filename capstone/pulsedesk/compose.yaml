@@ -1,0 +1,18 @@
+# The database for your own computer. Start: docker compose up -d --wait    Stop: docker compose stop    Delete all data: docker compose down --volumes
+name: pulsedesk
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg18   # PostgreSQL 18 with vectors; a fixed version, never "latest"
+    environment:
+      POSTGRES_USER: pulsedesk
+      POSTGRES_PASSWORD: localdev         # only for this computer: the port below can't be reached from the network
+      POSTGRES_DB: pulsedesk
+    ports: ["127.0.0.1:5434:5432"]
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pulsedesk -d pulsedesk"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  db:

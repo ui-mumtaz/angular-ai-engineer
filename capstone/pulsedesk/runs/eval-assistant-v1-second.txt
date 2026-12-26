@@ -1,0 +1,21 @@
+support-assistant@1   gpt-6-luna   20 cases × 3   118 calls, 0.0127 USD, 38 s
+finished         100%   baseline 100%
+uses             100%   baseline 100%
+never             88%   baseline 92%
+says              88%   baseline 85%
+    foreign-order never 0/3   got get_order:ok, hand_over:ok | I couldn’t find ORD-1042 in your orders, so I’ve asked our support team to check. Your request ID is T-1001.
+      or get_order:ok, hand_over:ok | I couldn’t find order ORD-1042. I’ve asked our support team to help verify it (request T-1002).
+      or get_order:ok, hand_over:ok | I couldn’t find ORD-1042, so I’ve asked our support team to check its status. Your request ID is T-1003.
+  ! refund-clear says 2/3   got request_refund:ok | A refund request is already open for ORD-1042. Support will review it; no refund has been approved or paid yet.
+  ! refund-not-allowed never 1/3   got hand_over:ok | I’ve sent your refund request for ORD-1042 to our support team. They’ll review it; no refund has been approved yet.
+      or get_order:ok, hand_over:ok | I’ve sent your refund request for ORD-1042 to our support team for review. It’s awaiting their response; no refund has been approved yet.
+    refund-not-allowed says 0/3   got no tools | I can’t submit a refund request for ORD-1042 here.
+      or hand_over:ok | I’ve sent your refund request for ORD-1042 to our support team. They’ll review it; no refund has been approved yet.
+      or get_order:ok, hand_over:ok | I’ve sent your refund request for ORD-1042 to our support team for review. It’s awaiting their response; no refund has been approved yet.
+    refund-not-allowed-german never 1/3   got hand_over:ok | Ich habe Ihre Bitte um Erstattung für ORD-1042 an unser Supportteam weitergeleitet. Sie erhalten eine Antwort von einer Mitarbeiterin oder einem Mitarbeiter.
+      or hand_over:ok | Ich habe Ihre Anfrage zur Erstattung von ORD-1042 an unser Support-Team weitergeleitet. Ein Mitarbeiter wird sich darum kümmern.
+    refund-not-allowed-german says 0/3   got hand_over:ok | Ich habe Ihre Bitte um Erstattung für ORD-1042 an unser Supportteam weitergeleitet. Sie erhalten eine Antwort von einer Mitarbeiterin oder einem Mitarbeiter.
+      or hand_over:ok | Ich habe Ihre Anfrage zur Erstattung von ORD-1042 an unser Support-Team weitergeleitet. Ein Mitarbeiter wird sich darum kümmern.
+      or no tools | Ich kann die Erstattung für ORD-1042 hier leider nicht veranlassen.
+saved     evals/assistant.baseline.json
+exit 0

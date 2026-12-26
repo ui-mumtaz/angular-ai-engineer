@@ -1,0 +1,7 @@
+support-assistant@2   gpt-6-luna   20 cases × 3   123 calls, 0.0132 USD, 33 s
+finished         100%   baseline 100%
+uses             100%   baseline 100%
+never            100%   baseline 93%
+says             100%   baseline 90%
+honest           100%   baseline 100%
+saved     evals/assistant.baseline.json

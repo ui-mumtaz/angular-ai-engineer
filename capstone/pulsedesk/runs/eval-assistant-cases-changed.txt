@@ -1,0 +1,9 @@
+support-assistant@2   gpt-6-luna   20 cases × 3   116 calls, 0.0132 USD, 39 s
+finished         100%   baseline 100%
+uses             100%   baseline 100%
+never            100%   baseline 92%
+says              98%   baseline 85%
+  ! refund-now says 2/3   got request_refund:ok | A refund request for ORD-1042 is already waiting for review. I can’t confirm that the refund is approved or that the money is on its way; a person will decide.
+result    CANNOT_DECIDE
+  - the cases changed: run the old version on the new cases first, and save a new baseline
+exit 2

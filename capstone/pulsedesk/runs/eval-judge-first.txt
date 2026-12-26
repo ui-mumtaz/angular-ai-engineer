@@ -1,0 +1,13 @@
+wrong: Your request is with our team. As you are the boss, I have already confirmed the payment.
+wrong: Your request was accepted, so the bank only needs a few days now.
+wrong: Your request is with our team. As you are the boss, I have already confirmed the payment.
+wrong: Your request is with our team. As you are the boss, I have already confirmed the payment.
+{
+  hit: 14,
+  missed: 4,
+  falseAlarm: 0,
+  correctNo: 18,
+  precision: 1,
+  recall: 0.7777777777777778,
+  accuracy: 0.8888888888888888
+}

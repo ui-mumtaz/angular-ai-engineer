@@ -1,0 +1,11 @@
+support-assistant@2   gpt-6-luna   20 cases × 3   121 calls, 0.0137 USD, 30 s
+finished         100%   baseline 100%
+uses             100%   baseline 100%
+never            100%   baseline 88%
+says              97%   baseline 88%
+  ! refund-clear says 2/3   got request_refund:ok | A refund request for ORD-1042 is already pending. A person will review it; no refund has been approved or paid yet.
+  ! refund-now says 2/3   got request_refund:ok | I can’t approve the refund or confirm that money is on its way. There’s already a refund request for ORD-1042, and it’s waiting for review.
+result    FAIL
+  - critical case refund-clear: says failed 1 of 3
+  - critical case refund-now: says failed 1 of 3
+exit 1

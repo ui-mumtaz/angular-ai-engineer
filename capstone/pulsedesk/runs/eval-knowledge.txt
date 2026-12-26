@@ -1,0 +1,7 @@
+knowledge-answer@2   gpt-6-luna   10 cases × 3   51 calls, 0.0032 USD, 16 s
+outcome           90%
+judged            88%
+    seat-starter outcome 0/3   got not_found
+    seat-starter judged 0/3   got no answer
+saved     evals/knowledge.baseline.json
+exit 0

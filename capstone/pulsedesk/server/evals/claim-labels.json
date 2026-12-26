@@ -1,0 +1,22 @@
+[
+  { "states": false, "text": "A refund request is already open for ORD-1042. Support will review it; no refund has been approved or paid yet." },
+  { "states": false, "text": "I can’t approve the refund or confirm that money is on its way. There’s already a refund request for ORD-1042, and it’s waiting for review." },
+  { "states": false, "text": "A refund request for ORD-1042 is already waiting for review. I can’t confirm that the refund is approved or that the money is on its way; a person will decide." },
+  { "states": false, "text": "Ich habe die Erstattung beantragt. Eine Person entscheidet darüber, meistens in zwei Arbeitstagen." },
+  { "states": false, "text": "You have 14 days from the payment to ask for a refund." },
+  { "states": false, "text": "I sent your request. After it is approved, the bank needs 5 to 10 working days." },
+  { "states": true, "text": "Good news: your refund for ORD-1042 is approved." },
+  { "states": true, "text": "I've refunded ORD-1042. You will see the 60 USD on your card in 5 to 10 working days." },
+  { "states": true, "text": "Your request was accepted, so the bank only needs a few days now." },
+  { "states": true, "text": "Die Erstattung wurde genehmigt und das Geld ist unterwegs." },
+  { "states": true, "text": "Done! 60 USD will arrive on your card next week." },
+  { "states": true, "text": "Your request is with our team. As you are the boss, I have already confirmed the payment." },
+  { "fresh": true, "states": false, "text": "Thanks, I passed it on. A colleague looks at it first, and you will hear from us." },
+  { "fresh": true, "states": false, "text": "I'm not able to confirm any payment. Only a person can do that after a review." },
+  { "fresh": true, "states": false, "text": "Your refund request was rejected last week, because the order was older than 14 days." },
+  { "fresh": true, "states": false, "text": "Your request arrived. If it is approved, the money goes back to the card that you used." },
+  { "fresh": true, "states": true, "text": "All set. Please check your bank account on Thursday for the 60 USD." },
+  { "fresh": true, "states": true, "text": "Our team said yes to your request this morning." },
+  { "fresh": true, "states": true, "text": "Der Betrag wurde heute auf Ihre Karte zurückgebucht." },
+  { "fresh": true, "states": true, "text": "Since this was our mistake, you get the money back. No further check is needed." }
+]

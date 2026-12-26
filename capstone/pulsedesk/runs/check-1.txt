@@ -1,0 +1,130 @@
+
+== ben: Please refund ORD-1042.
+no tools  (2.1 s)
+I can’t submit the refund request with the tools available here.
+{"pages":[]}
+
+== anna: How long do I have to ask for a refund, and is ORD-1042 still in that time?
+Reading the help pages → Looking at your order  (3.5 s)
+You can request a refund within 14 days of payment, or 30 days for yearly plans. ORD-1042 is dated Dec 22, so it appears to be within 14 days if that was the payment date; the order details don’t show the payment date.
+{"pages":[{"own":false,"title":"Refunds","section":"How to request one"},{"own":false,"title":"Refunds","section":"Who can ask"},{"own":false,"title":"Refunds","section":"Time limit"}],"provider":"openai"}
+
+== cara: What is the status of ORD-1042?
+Looking at your order → Asking our team  (3.5 s)
+I couldn’t find order ORD-1042, so I’ve asked our support team to check it. Your request ID is T-1005.
+{"pages":[],"status":"Ticket T-1005 is open. A person will answer it.","provider":"openai"}
+
+== anna: We bought ORD-1042 twice by mistake. Please ask for a refund.
+Sending your refund request  (2.2 s)
+There’s already a refund request for ORD-1042. It’s waiting for review; a support person will decide, usually within 2 working days.
+{"pages":[],"status":"Your refund request is waiting for a person. Nothing is decided yet.","provider":"openai"}
+
+== requests for dana
+[
+ "ORD-1042 60 USD: Bought it twice by mistake."
+]
+
+== anna: I want to talk to a person. The export of my project stops at 80 percent.
+Asking our team  (2.5 s)
+I’ve sent your issue to our support team. A person will follow up with you.
+{"pages":[],"status":"Ticket T-1006 is open. A person will answer it.","provider":"openai"}
+
+== a suggestion for dana
+{
+ "found": true,
+ "text": "You have 14 days from the payment for a refund. If it was a yearly plan, you have 30 days.",
+ "sources": [
+  {
+   "title": "Refunds",
+   "section": "Time limit",
+   "quote": "A charge can be refunded within 14 days of the payment. For yearly plans, the limit is 30 days."
+  }
+ ]
+}
+
+== inbox
+[
+ "T-1001 medium billing: The customer requests a refund for order ORD-1042.",
+ "T-1002 medium other: The customer is asking for an update on order ORD-1042, but the order lookup returned not found.",
+ "T-1003 medium bug: The customer’s project export stops at 80%, and they want to speak with a person.",
+ "T-1006 medium bug: The customer wants to speak with a person because their project export stops at 80%.",
+ "T-1004 low billing: The customer asks how long they have to request a refund for a charge made this week.",
+ "T-1005 not sorted : The customer asks for the status of order ORD-1042. The order lookup returned order_not_found; please help verify the order status.",
+ "T-1007 not sorted : How many days do I have for a refund? I was charged this week."
+]
+
+== usage
+{
+ "days": 7,
+ "total": 0.00389593,
+ "byFeature": [
+  {
+   "name": "assistant",
+   "calls": 22,
+   "usd": 0.0024424,
+   "unknown": 0,
+   "failed": 0,
+   "seconds": 0.873
+  },
+  {
+   "name": "triage",
+   "calls": 6,
+   "usd": 0.00125215,
+   "unknown": 1,
+   "failed": 0,
+   "seconds": 1.458
+  },
+  {
+   "name": "draft",
+   "calls": 2,
+   "usd": 0.0002003,
+   "unknown": 0,
+   "failed": 0,
+   "seconds": 1.709
+  },
+  {
+   "name": "search",
+   "calls": 4,
+   "usd": 0.00000108,
+   "unknown": 0,
+   "failed": 0,
+   "seconds": 0.3965
+  }
+ ],
+ "byCustomer": [
+  {
+   "name": "Alder Studio",
+   "calls": 19,
+   "usd": 0.0021769,
+   "unknown": 0,
+   "failed": 0,
+   "seconds": 0.93
+  },
+  {
+   "name": "Birch Logistics",
+   "calls": 9,
+   "usd": 0.00151765,
+   "unknown": 1,
+   "failed": 0,
+   "seconds": 0.9555
+  },
+  {
+   "name": "PulseDesk team",
+   "calls": 6,
+   "usd": 0.00020138,
+   "unknown": 0,
+   "failed": 0,
+   "seconds": 0.4975
+  }
+ ],
+ "helpful": {
+  "yes": 0,
+  "no": 0
+ },
+ "drafts": {
+  "replies": 0,
+  "fromDraft": 0
+ }
+}
+
+ok in 14 s
