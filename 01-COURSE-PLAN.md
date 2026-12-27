@@ -93,7 +93,7 @@ Angular streaming chat · OpenAI primary and Claude secondary with backend switc
 | 33 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE33-*.mp4 |
 | 34 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE34-*.mp4 |
 | 35 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE35-*.mp4 |
-| 36 | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | `capstone/pulsedesk`; voice recorded 2026-12-26, slides and package written |
+| 36 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | video done, exported as AAE36-*.mp4 |
 
 ### Decisions log
 - 2026-12-20: the course lab is the build vehicle for L1–33, and PulseDesk is used for L34–36 (ADR-0001).

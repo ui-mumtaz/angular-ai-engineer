@@ -1,6 +1,6 @@
 # Packaging — Lesson 36: PulseDesk AI: attack it, measure it, show it
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE36-PulseDesk-Launch.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE36-PulseDesk-Launch.mp4` (19:41)
 **Thumbnail:** `lessons/L36-pulsedesk-launch/thumbnail/AAE36_thumb.png` (1280×720, from `t_l36.html`)
 **Thumbnail text:** "ALL TESTS GREEN, THE AI WAS DEAD" (a real problem on 2026-12-26; the key in the picture is invented)
 
@@ -36,7 +36,23 @@ What you'll see, from runs on 26 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 62b0799). Start without a key: npm run audit:app (in capstone/pulsedesk/server)
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 All green, and no answer
+0:35 Lesson 36: the last one
+1:10 Attack your own application
+2:45 A model that does everything wrong
+4:00 The second lock, and what is open
+5:19 Is it any good?
+6:52 A better prompt
+7:29 My test was wrong
+8:45 A gate before the release
+9:42 What does it cost?
+11:20 Pack it
+11:56 The two characters
+13:26 What’s missing for real customers
+14:15 Show your project
+16:05 Looking back at 36 lessons
+17:23 Mistakes, interview questions, challenge
+18:55 Recap, and goodbye
 
 #AIEngineer #Portfolio #LLM #Angular #AIEngineering
 

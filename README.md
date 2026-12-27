@@ -51,7 +51,7 @@ Course workspace for the AI Learning Stack playlist: **Build Production-Grade Ge
 | 33 | Traces, logs, health checks, container, runbook | `lessons/L33-observability-deploy/` | `caeac83` | video done |
 | 34 | PulseDesk AI: the architecture | `lessons/L34-pulsedesk-architecture/` | `62b0799` | video done |
 | 35 | PulseDesk AI: when good parts meet | `lessons/L35-pulsedesk-integration/` | `62b0799` | video done |
-| 36 | PulseDesk AI: attack it, measure it, show it | `lessons/L36-pulsedesk-launch/` | `62b0799` | code and script done, in production |
+| 36 | PulseDesk AI: attack it, measure it, show it | `lessons/L36-pulsedesk-launch/` | `62b0799` | video done |
 
 ## Quick start
 ```bash
