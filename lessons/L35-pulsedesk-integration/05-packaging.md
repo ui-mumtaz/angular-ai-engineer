@@ -1,6 +1,6 @@
 # Packaging — Lesson 35: PulseDesk AI: integration, failover, and a hole between two good parts
 
-**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE35-PulseDesk-Integration.mp4` ({{RUNTIME}})
+**File:** `C:\AI\AI Video Editor\Export\Angular-AI-Engineer\AAE35-PulseDesk-Integration.mp4` (19:49)
 **Thumbnail:** `lessons/L35-pulsedesk-integration/thumbnail/AAE35_thumb.png` (1280×720, from `t_l35.html`)
 **Thumbnail text:** "A CRASH OPENED MY SAFETY LOCK" (real test run: `capstone/pulsedesk/runs/lock-bug-before.txt`)
 
@@ -36,7 +36,23 @@ What you'll see, from runs on 26 December 2026:
 ✅ Code: github.com/ui-mumtaz/angular-ai-engineer (checkpoint 62b0799). Start without a key: npm run switch (in capstone/pulsedesk/server)
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 Two good parts, one hole
+0:34 Lesson 35: integration
+1:09 One question, step by step
+2:20 Tools, search, and the answer
+3:49 “Please ask for the refund”
+5:18 Five gaps
+6:57 The pattern behind them
+7:34 OpenAI is down
+8:50 And in the middle of a run?
+9:42 Our own server dies
+10:53 The hole in the lock
+12:26 A log that sounded too good
+12:48 The other side of the desk
+14:59 MCP: programs as guests
+16:10 Limits, order of work, tests
+17:45 Mistakes, interview questions, challenge
+19:09 Recap and next
 
 #AIAgents #OpenAI #Claude #Angular #AIEngineering
 
